@@ -1,0 +1,6 @@
+{
+ "name": "on-s-y-met-fil",
+ "private": true,
+ "type": "module",
+ "dependencies": { "fast-xml-parser": "5.12.1" }
+}

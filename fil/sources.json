@@ -1,0 +1,13 @@
+{
+  "_note": "Flux du fil d'Actualité (liste « Flux RSS du fil » de presentation-projet-appli.md, 5 décembre 2026). filtre : mots cherchés dans le titre et le résumé ; un mot tout en majuscules respecte la casse.",
+  "jours": 30,
+  "maximum": 60,
+  "sources": [
+    { "nom": "Victoires Populaires", "url": "https://victoirespopulaires.fr/rss" },
+    { "nom": "Bon Pote", "url": "https://bonpote.com/tag/presidentielle2027/feed/" },
+    { "nom": "Bon Pote", "url": "https://bonpote.com/categories/politique/feed/", "filtre": ["RN", "Rassemblement national", "Le Pen", "Bardella"] },
+    { "nom": "ONED", "url": "https://oned-fr.org/feed.xml" },
+    { "nom": "StreetPress", "url": "https://www.streetpress.com/rss.xml", "filtre": ["RN", "Rassemblement national", "Le Pen", "Bardella"] },
+    { "nom": "On a déjà essayé", "url": "https://www.mediacites.fr/on-a-deja-essaye/feed/" }
+  ]
+}

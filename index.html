@@ -279,6 +279,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 </style>
 <script src="push.js" defer></script>
+<script src="actualite.js" defer></script>
 </head>
 <body>
 <nav id="menu" aria-label="Les écrans"><p class="marque">On s'y met</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Semaine" data-n="Semaine">Ta semaine</a></li><li><a href="#Hebdo" data-n="Hebdo">Ta semaine commence</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Convaincre" data-n="Convaincre" class=tete>Discuter</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Vp" data-n="Vp">Page de Victoires Populaires</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li><li><a href="#Parcourir" data-n="Parcourir">Prépare ta semaine</a></li><li><a href="#RendezVous" data-n="RendezVous">Mes rendez-vous</a></li></ul><ul><li><a href="#Former" data-n="Former" class=tete>Ressources</a></li><li><a href="#Chiffres" data-n="Chiffres">Chiffres clés</a></li><li><a href="#Exemples" data-n="Exemples">Ils l&#x27;ont fait</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
@@ -2497,9 +2498,18 @@ componentDidMount() {
 var self = this;
 this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
 try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
+this.suivreFil = function () { self.setState({ fil: Date.now() }); };
+try { window.addEventListener('osm-actualite', this.suivreFil); } catch (e) {}
 }
 componentWillUnmount() {
 try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); } catch (e) {}
+try { window.removeEventListener('osm-actualite', this.suivreFil); } catch (e) {}
+}
+// Fil en ligne (5 décembre) : actualite.js le dépose ici, refait toutes les 3 heures. Sans lui, la liste écrite plus bas.
+lireFil() {
+try { if (window.osmActualite && window.osmActualite.length) return window.osmActualite; } catch (e) {}
+try { var t = window.memoireDemo.getItem('osm-actualite'); if (t) { var f = JSON.parse(t); if (f && f.length) return f; } } catch (e) {}
+return null;
 }
 garder(x) {
 var self = this;
@@ -2544,7 +2554,7 @@ self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.
 }
 renderVals() {
 var self = this;
-var articles = [
+var articles = this.lireFil() || [
 { source: 'Bon Pote', date: '24 novembre', titre: 'Délinquance : que se passe-t-il dans les villes où le RN est au pouvoir ?', url: 'https://bonpote.com/delinquance-que-se-passe-t-il-dans-les-villes-ou-le-rn-est-au-pouvoir/' },
 { source: 'StreetPress', date: '24 novembre', titre: 'L’amendement intéressé du député RN pro-passoires thermiques', url: 'https://www.streetpress.com/1795455894-amendement-interesse-depute-rassemblement-national-marine-lepen-frederic-falcon-pro-passoires-thermiques/' },
 { source: 'Victoires Populaires', date: '17 novembre', titre: 'Mélenchon peut battre Le Pen au second Tour', url: 'https://www.victoirespopulaires.fr/melenchon-peut-battre-le-pen-au-second-tour/' },
