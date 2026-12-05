@@ -284,7 +284,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <script src="actualite.js" defer></script>
 </head>
 <body>
-<nav id="menu" aria-label="Les écrans"><p class="marque">On s'y met</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Semaine" data-n="Semaine">Ta semaine</a></li><li><a href="#Hebdo" data-n="Hebdo">Ta semaine commence</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Convaincre" data-n="Convaincre" class=tete>Discuter</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Vp" data-n="Vp">Page de Victoires Populaires</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li><li><a href="#Parcourir" data-n="Parcourir">Prépare ta semaine</a></li><li><a href="#RendezVous" data-n="RendezVous">Mes rendez-vous</a></li></ul><ul><li><a href="#Former" data-n="Former" class=tete>Ressources</a></li><li><a href="#Chiffres" data-n="Chiffres">Chiffres clés</a></li><li><a href="#Exemples" data-n="Exemples">Ils l&#x27;ont fait</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
+<nav id="menu" aria-label="Les écrans"><p class="marque">On s'y met</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Semaine" data-n="Semaine">Ta semaine</a></li><li><a href="#Hebdo" data-n="Hebdo">Ta semaine commence</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Convaincre" data-n="Convaincre" class=tete>Discuter</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Vp" data-n="Vp">Page de Victoires Populaires</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li><li><a href="#Jeux" data-n="Jeux">Jeux</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li><li><a href="#Parcourir" data-n="Parcourir">Prépare ta semaine</a></li><li><a href="#RendezVous" data-n="RendezVous">Mes rendez-vous</a></li></ul><ul><li><a href="#Former" data-n="Former" class=tete>Ressources</a></li><li><a href="#Chiffres" data-n="Chiffres">Chiffres clés</a></li><li><a href="#Exemples" data-n="Exemples">Ils l&#x27;ont fait</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
@@ -501,9 +501,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a> <h1 class="titre-ecran grand">Ta semaine</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <a href="Hebdo.dc.html" onClick="{{ changer }}" aria-label="{{ resumeAria }}" style="flex: none; min-height: 44px; display: flex; align-items: center; gap: 12px; color: #10312B; text-decoration: none"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25">{{ resume }}</span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeAction }}</span></a>
 <a href="Parcourir.dc.html" class="bouton fonce"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="16" rx="3"></rect><path d="M4 7v10a3 3 0 003 3h8"></path></svg><span style="flex: 1">Prépare ta semaine</span><span aria-hidden="true">→</span></a>
-<div role="tablist" class="onglets moments sur-fond">
-<sc-for list="{{onglets}}" as="o" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for>
-</div>
 <p style="{{ styleAide }}">{{ aide }}</p>
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{actions}}" as="a" hint-placeholder-count="5">
@@ -512,11 +509,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <span style="{{ a.styleTitre }}">{{ a.titre }} <span aria-hidden="true" style="font-weight: 400">{{ a.fleche }}</span></span>
 <span style="font-size: 14px; line-height: 1.3; color: #47695F">{{ a.detail }}<span class="bulle sortie" style="{{ a.styleSortie }}">{{ a.sortie }}</span></span>
 </a>
-<button type="button" onClick="{{ a.remettre }}" aria-label="Remettre dans les propositions : {{ a.titre }}" style="{{ a.styleRemettre }}">Remettre</button>
+<button type="button" onClick="{{ a.remettre }}" aria-label="Retirer de ta semaine : {{ a.titre }}" style="{{ a.styleRemettre }}">Retirer</button>
 <button type="button" onClick="{{ a.basculer }}" aria-pressed="{{ a.fait }}" aria-label="{{ a.aria }}" class="case" style="{{ a.styleRond }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></button>
 </div>
 <a href="Vp.dc.html" onClick="{{ a.ouvrirGuide }}" style="{{ a.styleGuide }}">Le guide de Victoires Populaires <span aria-hidden="true">→</span></a>
 </sc-for>
+<div style="{{ styleVide }}">
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Ta semaine est encore vide.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">Dans Prépare ta semaine, touche « Je le fais cette semaine » : l’action s’ajoute ici.</p>
+</div>
 </div>
 <div role="status" class="partage" style="{{ stylePartage }}">
 <p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35">{{ partageMessage }}</p>
@@ -957,7 +958,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <h1 class="titre-ecran">Discuter</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{faits}}" as="f" hint-placeholder-count="2"><a href="{{ f.url }}" aria-label="{{ f.aria }}" class="carte pilule"><span class="carte-titre">{{ f.titre }} <span aria-hidden="true" style="font-weight: 400">→</span></span></a></sc-for></div>
+<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{faits}}" as="f" hint-placeholder-count="2"><a href="{{ f.url }}" aria-label="{{ f.aria }}" class="carte pilule" style="{{ f.style }}"><span class="carte-titre">{{ f.titre }} <span aria-hidden="true" style="font-weight: 400">→</span></span></a></sc-for></div>
 <div class="recherche" style="{{ styleChercher }}"><svg aria-hidden="true" class="recherche-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.500 16.500L21 21"></path></svg><input id="chercher-discuter" type="text" role="searchbox" enterkeyhint="search" aria-label="Chercher une phrase entendue" value="{{ motsCherches }}" onChange="{{ ecrire }}" placeholder="Chercher une phrase entendue" autocomplete="off" class="champ cherche"><button type="button" onClick="{{ effacer }}" aria-label="Effacer la recherche" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
 <p style="{{ styleNbRes }}">{{ nbRes }}</p>
 <div data-corps class="en-articles defile">
@@ -1104,6 +1105,30 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div>
+</div></template>
+<template id="t-Jeux"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+
+<div class="entete">
+<a hidden href="Convaincre.dc.html" aria-label="Retour à Discuter" class="rond">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</a>
+<h1 class="titre-ecran">Jeux</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+
+<p style="flex: none; margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">Tu réponds d’abord avec ton avis ou ton estimation. Puis tu compares avec les vrais chiffres, sources à l’appui.</p>
+
+<div class="defile">
+<h2 class="titre-section">Thématiques</h2>
+<sc-for list="{{jeux}}" as="j" hint-placeholder-count="1">
+<a href="{{ j.url }}" aria-label="{{ j.aria }}" style="flex: none; margin-top: 10px; box-sizing: border-box; padding: 20px 20px 18px; border-radius: 26px; background: #10312B; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">{{ j.titre }}</span>
+<span style="font-size: 16px; line-height: 1.35; color: #CFE3D8">{{ j.detail }}</span>
+<span style="margin-top: 4px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.1); font-size: 17px; font-weight: 600; line-height: 1.35">{{ j.question }}</span>
+<span style="margin-top: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="min-height: 46px; padding: 0 20px; border-radius: 999px; background: #FFCB3D; color: #10312B; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px">Jouer <span aria-hidden="true">↗</span></span><span style="font-size: 14px; color: #CFE3D8">{{ j.duree }}</span></span>
+</a>
+</sc-for>
+<p style="flex: none; margin: 16px 0 0; font-size: 14px; line-height: 1.35; color: #47695F">D’autres thématiques suivront.</p>
+</div>
+
 </div></template>
 <template id="t-Agir"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
@@ -1642,7 +1667,7 @@ function demarrer(){
   taille();selonAdresse();
 }
 
-var ORDRE=["Main", "Actualite", "Suivre", "Semaine", "Hebdo", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Convaincre", "Programme", "Vp", "Reponses", "Agir", "Parcourir", "RendezVous", "Former", "Chiffres", "Exemples", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Semaine": "Ta semaine", "Hebdo": "Ta semaine commence", "Reglages": "Ton compagnon", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Convaincre": "Discuter", "Programme": "Le programme", "Vp": "Page de Victoires Populaires", "Reponses": "Réponses", "Agir": "Agir", "Parcourir": "Prépare ta semaine", "RendezVous": "Mes rendez-vous", "Former": "Ressources", "Chiffres": "Chiffres clés", "Exemples": "Ils l'ont fait", "Financer": "Financer"},E={};
+var ORDRE=["Main", "Actualite", "Suivre", "Semaine", "Hebdo", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Convaincre", "Programme", "Vp", "Reponses", "Jeux", "Agir", "Parcourir", "RendezVous", "Former", "Chiffres", "Exemples", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Semaine": "Ta semaine", "Hebdo": "Ta semaine commence", "Reglages": "Ton compagnon", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Convaincre": "Discuter", "Programme": "Le programme", "Vp": "Page de Victoires Populaires", "Reponses": "Réponses", "Jeux": "Jeux", "Agir": "Agir", "Parcourir": "Prépare ta semaine", "RendezVous": "Mes rendez-vous", "Former": "Ressources", "Chiffres": "Chiffres clés", "Exemples": "Ils l'ont fait", "Financer": "Financer"},E={};
 E["Main"]=(function(){
 (function () {
 if (window.osmGlisser) return; window.osmGlisser = true;
@@ -2763,11 +2788,13 @@ var titres = {}; CAT.forEach(function (a) { titres[a.id] = a.titre; });
 var resteEssentiel = CAT.some(function (a) { return a.type === 'essentiel' && !o.faits[a.id] && !o.refus[a.id] && (!a.dates[1] || auj <= a.dates[1]); });
 var onglet = s.onglet || (resteEssentiel ? 'essentiel' : 'terrain');
 var pil = 'min-height:46px;padding:0 4px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;';
-var liste = CAT.filter(function (a) { return a.type === onglet && (onglet === 'essentiel' || rang[a.temps] <= rang[temps]) && (!a.dates[1] || auj <= a.dates[1]); });
+// Seulement les actions gardées pour cette semaine, et celles faites cette semaine (maquette du 5 décembre).
 o.gardes = o.gardes || {};
-var cle = function (a) { return (o.faits[a.id] || o.refus[a.id] ? 4 : o.plusTard[a.id] >= lundi ? 2 : o.gardes[a.id] >= lundi ? -1 : 0) + (facon && a.facon.indexOf(facon) < 0 ? 1 : 0); };
+var prevue = function (a) { return o.gardes[a.id] >= lundi && !o.refus[a.id]; }, faiteSemaine = function (a) { return o.faits[a.id] >= lundi; };
+var liste = CAT.filter(function (a) { return prevue(a) || faiteSemaine(a); });
+var cle = function (a) { return o.faits[a.id] ? 1 : 0; };
 liste = liste.map(function (a, i) { return [a, i]; }).sort(function (x, y) { return cle(x[0]) - cle(y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
-var cocher = onglet !== 'apprendre';
+var nAFaire = liste.filter(function (a) { return !o.faits[a.id]; }).length, nFaites = liste.length - nAFaire;
 var prepare = r.tempsPour >= lundi || r.tempsLe >= lundi, enPause = prepare && r.pause >= lundi, nEnvies = (r.envies || [1, 2, 3, 4, 5]).length;
 var nomTemps = r.dureeNom || { jour: '5 min par jour', heure: '1 h', soiree: 'une soirée' }[temps];
 var resume = !prepare ? 'Ton temps et tes envies' : enPause ? 'Pause cette semaine' : nomTemps.charAt(0).toUpperCase() + nomTemps.slice(1) + ' · ' + nEnvies + (nEnvies > 1 ? ' envies' : ' envie');
@@ -2776,12 +2803,13 @@ changer: function () { try { window.memoireDemo.setItem('osm-hebdo-depuis', 'sem
 resume: resume, resumeAction: prepare ? 'Changer →' : 'Choisir →', resumeAria: (prepare ? 'Changer ton temps et tes envies. ' : 'Choisir ton temps et tes envies. ') + resume,
 temps: [['jour', '5 min/jour'], ['heure', '1 h'], ['soiree', 'Une soirée']].map(function (x) { return { nom: x[1], actif: temps === x[0], style: pil + (temps === x[0] ? 'background:#10312B;color:#FFFFFF' : 'background:#FFFFFF;color:#10312B'), choisir: function () { var n = self.lire('osm-reglages'); n.temps = x[0]; n.tempsLe = auj; self.ecrire('osm-reglages', n); } }; }),
 onglets: [['essentiel', 'Essentiel'], ['terrain', 'Terrain'], ['ligne', 'En ligne'], ['apprendre', 'Apprendre']].map(function (x) { return { nom: x[1], actif: onglet === x[0], choisir: function () { self.setState({ onglet: x[0], partage: null }); } }; }),
-styleAide: 'flex:none;margin:-4px 0 0;font-size:14px;line-height:1.35;color:#47695F;display:' + (onglet === 'essentiel' ? 'none' : 'block'),
-aide: AIDE[onglet] + (onglet === 'essentiel' ? '' : ' Selon ton temps : ' + liste.length + (liste.length > 1 ? ' idées.' : ' idée.')),
+styleAide: 'flex:none;margin:-4px 0 0;font-size:14px;line-height:1.35;color:#47695F;display:' + (liste.length ? 'block' : 'none'),
+aide: nAFaire ? nAFaire + ' à faire' + (nFaites ? ', ' + nFaites + (nFaites > 1 ? ' faites' : ' faite') : '') + ' cette semaine.' : 'Tout est fait cette semaine : ' + nFaites + (nFaites > 1 ? ' actions.' : ' action.'),
+styleVide: 'flex-direction:column;gap:6px;padding:8px 2px;display:' + (liste.length ? 'none' : 'flex'),
 actions: liste.map(function (a) {
 var f = !!o.faits[a.id], non = !f && !!o.refus[a.id], tard = !f && !non && o.plusTard[a.id] >= lundi, garde = !f && !non && !tard && o.gardes[a.id] >= lundi;
 var manque = a.avant.filter(function (x) { return !o.faits[x]; });
-var detail = non ? 'Pas pour moi' : tard ? 'Pas cette semaine' : garde ? 'Je le fais cette semaine' : manque.length ? 'D’abord : ' + titres[manque[0]] : a.dates[0] && auj < a.dates[0] ? 'À partir du ' + Number(a.dates[0].slice(8)) + ' mars.' : a.detail;
+var detail = non ? 'Pas pour moi' : tard ? 'Pas cette semaine' : manque.length ? 'D’abord : ' + titres[manque[0]] : a.dates[0] && auj < a.dates[0] ? 'À partir du ' + Number(a.dates[0].slice(8)) + ' mars.' : a.detail;
 return {
 titre: a.titre, detail: detail, sortie: sortie(a.url), styleSortie: 'display:' + (a.url.indexOf('http') === 0 ? 'inline-block' : 'none'), ouvrirPage: function () { if (a && a.page) { try { window.memoireDemo.setItem('osm-vp-voulue', a.page); } catch (e) {} } }, url: a.url, fait: f, fleche: a.url.indexOf('http') === 0 ? '' : '→',
 aria: (f ? 'Fait : ' : 'Marquer comme fait : ') + a.titre,
@@ -2791,9 +2819,9 @@ partager: function () { partagerAction(self, a); },
 g: (function () { var g = self.garder({ id: 'action-' + a.id, titre: a.titre, source: a.repere, url: a.url, action: a }); return g; })(),
 styleGuide: 'align-self:flex-start;min-height:40px;margin:-4px 0 0 14px;color:#10312B;font-size:15px;font-weight:600;line-height:1.3;text-underline-offset:3px;align-items:center;gap:5px;display:' + (a.guide ? 'flex' : 'none'), ouvrirGuide: function () { try { window.memoireDemo.setItem('osm-vp-voulue', a.guide); } catch (e) {} },
 styleTitre: 'font-size:16px;font-weight:600;line-height:1.2;' + (f ? 'text-decoration:line-through;color:#47695F' : non ? 'color:#47695F' : ''),
-styleRond: 'display:' + (cocher ? 'grid' : 'none'),
-styleRemettre: 'flex:none;min-height:44px;padding:0 4px;border:0;background:transparent;color:#10312B;font-family:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:' + (non || tard ? 'block' : 'none'),
-remettre: function () { var p = self.lire('osm-suivi'); p.refus = p.refus || {}; p.plusTard = p.plusTard || {}; delete p.refus[a.id]; delete p.plusTard[a.id]; self.ecrire('osm-suivi', p); },
+styleRond: 'display:grid' + (a.type !== 'apprendre' || f ? '' : ';visibility:hidden'),
+styleRemettre: 'flex:none;min-height:44px;padding:0 4px;border:0;background:transparent;color:#10312B;font-family:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:' + (f ? 'none' : 'block'),
+remettre: function () { var p = self.lire('osm-suivi'); p.gardes = p.gardes || {}; delete p.gardes[a.id]; self.ecrire('osm-suivi', p); },
 basculer: function () { var p = self.lire('osm-suivi'); p.faits = p.faits || {}; p.refus = p.refus || {}; if (p.faits[a.id]) delete p.faits[a.id]; else { p.faits[a.id] = auj; delete p.refus[a.id]; } if (p.courant === a.id) p.courant = ''; self.ecrire('osm-suivi', p); }
 }; }),
 panneau: self.panneau()
@@ -3606,7 +3634,8 @@ var R = [["Idées reçues sur l’économie", "Vp.dc.html", "Guide", "Victoires 
 var THEMES = ["Économie, impôts", "LFI, Mélenchon", "Immigration", "Sécurité, justice", "Programme", "Élections", "International", "Racisme, islam", "Écologie", "Féminisme", "Extrême droite", "Médias", "Autre"];
 var FAITS = [
 { t: 'Chiffres clés', d: 'À retenir, avec sources et limites', u: 'Chiffres.dc.html', aria: 'Chiffres clés, 6 chiffres' },
-{ t: 'Ils l’ont fait', d: 'En France et à l’étranger', u: 'Exemples.dc.html', aria: 'Ils l’ont fait, 7 exemples' }];
+{ t: 'Ils l’ont fait', d: 'En France et à l’étranger', u: 'Exemples.dc.html', aria: 'Ils l’ont fait, 7 exemples' },
+{ t: 'Jeux : vérifier ce qu’on entend', d: 'Vérifier ce qu’on entend, en jouant', u: 'Jeux.dc.html', aria: 'Jeux, 1 thématique', large: true }];
 var liste = [];
 if (mots || filtre) {
 var rang = function (r) { return r[5] === 'Victoires Populaires' ? 0 : r[8] ? 1 : r[5] === 'Bon Pote' ? 2 : r[5] === 'Gessia Waltz' ? 3 : 4; };
@@ -3617,7 +3646,7 @@ vus.forEach(function (r) { liste.push({ a: { t: r[0], u: r[1], d: r[2], s: r[3],
 var nb = {}; R.forEach(function (r) { r[4].forEach(function (t) { nb[t] = (nb[t] || 0) + 1; }); });
 var defile = function () { var z = document.querySelector('[data-corps]'); if (z) z.scrollTop = 0; };
 return {
-faits: FAITS.map(function (a) { return { titre: a.t, detail: a.d, url: a.u, aria: a.aria }; }),
+faits: FAITS.map(function (a) { return { titre: a.t, detail: a.d, url: a.u, aria: a.aria, style: a.large ? 'grid-column:1 / -1' : '' }; }),
 styleThemes: 'flex:none;flex-direction:column;' + montre(!mots && !filtre, 'flex'),
 themes: THEMES.filter(function (t) { return nb[t]; }).map(function (t) { return { nom: t, n: nb[t], aria: t + ', ' + nb[t] + (nb[t] > 1 ? ' contenus' : ' contenu'), choisir: function () { defile(); self.setState({ filtre: t }); } }; }),
 styleTheme: 'flex:none;flex-direction:column;gap:2px;' + montre(!mots && !!filtre, 'flex'),
@@ -3937,6 +3966,18 @@ return {
   filtres: filtres.map(function (x) { var actif = (filtre || '') === x[0]; return { nom: x[1], n: x[2], actif: actif, choisir: function () { self.setState({ filtre: x[0] }); try { var l = document.querySelector('[data-liste]'); if (l) l.scrollTop = 0; } catch (e) {} } }; }),
   articles: vus.map(function (a) { return Object.assign({}, a, { mini: a.mini || '', styleMini: a.mini ? 'flex:none;width:54px;height:72px;border-radius:6px;object-fit:cover;background:#F3D3C6;box-shadow:0 0 0 1px rgba(16,49,43,.08)' : 'display:none', styleLigne: a.ligne ? 'min-width:0;font-size:14px;line-height:1.2;color:#47695F' : 'display:none', g: self.garder({ id: a.url, titre: a.titre, source: a.source, url: a.url }) }); }),
   panneau: this.panneau()
+};
+}
+}
+return Component;
+})();
+E["Jeux"]=(function(){
+var JEUX = [
+{ titre: 'Travail, mérite et solidarité', detail: 'Ce qu’on entend sur la pauvreté, le travail et les aides, vérifié en chiffres.', question: '« La société ne devrait être solidaire qu’avec les personnes les plus méritantes. » Et toi, qu’en penses-tu ?', duree: 'Environ 20 minutes', url: 'https://feedlibre.github.io/jeux/travail-merite-solidarite/' }];
+class Component extends DCLogic {
+renderVals() {
+return {
+jeux: JEUX.map(function (j) { return { titre: j.titre, detail: j.detail, question: j.question, duree: j.duree, url: j.url, aria: 'Jouer à « ' + j.titre + ' », ' + j.duree.toLowerCase() + ', sur le site des jeux' }; })
 };
 }
 }
