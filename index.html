@@ -415,6 +415,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -465,6 +466,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -534,6 +536,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
 <div class="deux-colonnes">
@@ -838,7 +841,20 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <span role="img" aria-label="{{ p.ariaNombre }}" style="{{ p.styleNombre }}">{{ p.nombre }}</span>
 </button>
 </sc-for>
-<div class="articles-fin"><button type="button" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Ajouter un prénom</button></div>
+<p data-proches-vide style="{{ styleVideProches }}">Ta liste est vide. Ajoute les personnes à qui tu veux parler de l’élection.</p>
+<div class="articles-fin" style="{{ styleBoutonAjout }}"><button type="button" data-ajouter onClick="{{ ouvrirAjout }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Ajouter une personne</button></div>
+<div data-ajout class="encart" style="{{ styleAjout }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="nouveau-prenom" style="font-size: 14px; font-weight: 600; line-height: 1.3">Prénom</label>
+<input type="text" id="nouveau-prenom" value="{{ nouveauPrenom }}" onChange="{{ ecrireNouveau }}" onKeyDown="{{ toucheNouveau }}" autocomplete="off" autocapitalize="words" maxlength="40" aria-describedby="erreur-ajout" class="champ blanc">
+<p id="erreur-ajout" aria-live="polite" style="{{ styleErreurAjout }}">{{ texteErreurAjout }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p id="titre-etape" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Prochaine étape avec cette personne</p>
+<div role="group" aria-labelledby="titre-etape" class="pastilles pastilles-rangs blanches"><sc-for list="{{etapesAjout}}" as="e" hint-placeholder-count="4"><button type="button" onClick="{{ e.choisir }}" aria-pressed="{{ e.actif }}" class="pastille">{{ e.nom }}</button></sc-for></div>
+</div>
+<div class="deux-colonnes"><button type="button" onClick="{{ fermerAjout }}" class="bouton contour">Annuler</button><button type="button" data-valider-ajout onClick="{{ validerAjout }}" class="bouton fonce">Ajouter</button></div>
+</div>
 </div>
 <div data-guide style="{{ styleGuide }}">
 <div role="tablist" aria-label="Moments de la conversation" class="onglets moments"><sc-for list="{{temps}}" as="o" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for></div>
@@ -947,6 +963,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div>
+<div data-retirer style="{{ styleRetirer }}">
+<button type="button" onClick="{{ demanderRetrait }}" class="bouton contour seul" style="{{ styleBoutonRetirer }}">{{ texteBoutonRetirer }}</button>
+<div class="encart" style="{{ styleConfirmerRetrait }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.4">{{ texteRetrait }}</p>
+<div class="deux-colonnes"><button type="button" onClick="{{ annulerRetrait }}" class="bouton contour">Annuler</button><button type="button" data-confirmer-retrait onClick="{{ confirmerRetrait }}" class="bouton rouge">Retirer</button></div>
+</div>
+</div>
 </div>
 </div>
 </div></template>
@@ -982,6 +1005,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -1018,6 +1042,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -1048,6 +1073,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
 <div class="deux-colonnes">
@@ -1098,6 +1124,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -1174,6 +1201,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
 <div class="deux-colonnes">
@@ -1388,6 +1416,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -1428,6 +1457,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <div class="deux-colonnes">
 <a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
@@ -1498,7 +1528,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <p style="{{ styleAvis }}">Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.</p>
 </div></template>
 <script>
-window.memoireDemo=(function(){var m={},s=null;try{s=window.localStorage;s.setItem('on-s-y-met-essai','1');s.removeItem('on-s-y-met-essai')}catch(e){s=null}return s||{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})();
+window.memoireDemo=(function(){var m={},s=null;try{s=window.localStorage;s.setItem('on-s-y-met-essai','1');s.removeItem('on-s-y-met-essai')}catch(e){s=null}return s||{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})();if(!window.osmExemples){window.osmProchesVide=true;try{if(!window.memoireDemo.getItem('on-s-y-met-a-lui-dire'))window.aLuiDire=[]}catch(e){}}
 function DCLogic(props){this.props=props||{};this.state={};}
 DCLogic.prototype.setState=function(p){
   if(typeof p==='function')p=p(this.state,this.props);
@@ -2451,7 +2481,9 @@ lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; 
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -2596,7 +2628,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -2763,7 +2797,9 @@ fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
 envoyer: function () { var act = x && x.action; self.setState({ choisi: null }); if (act) partagerAction(self, act); },
 styleEnvoyer: 'display:' + (x && x.action && x.action.url.indexOf('http') === 0 ? 'flex' : 'none'),
-gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -3233,17 +3269,39 @@ E["Proches"]=(function(){
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.liste = [
-{ id: 'n', prenom: 'Jeanne', etape: "Vérifier l'inscription", message: "Salut Jeanne, l'inscription pour voter, c'est jusqu'au 12 mars. Si tu veux, on peut vérifier la tienne ensemble. Ça te dit ?" },
-{ id: 't', prenom: 'Malik', etape: 'Prévoir une procuration', message: 'Salut Malik, seras-tu là les 18 avril et 2 mai ? Sinon, on peut préparer une procuration.' },
-{ id: 'i', prenom: 'Inès', etape: 'Choisir une heure pour voter', message: 'Salut Inès, tu penses aller voter à quelle heure le 18 avril ? On peut y aller ensemble.' },
-{ id: 'k', prenom: 'Karim', etape: 'Prendre des nouvelles', message: "Salut Karim, comment vas-tu ? J'aimerais bien qu'on se parle cette semaine." }
-];
 this.nettoyer();
-this.state = { propos: {}, remplacer: null, direOuvert: null, partie: 'proches', choix: null, textes: {}, idee: '', vue: 'preparer', temps: 'avant', situation: null, emotion: null, guideOuvert: false, recits: this.lireObjet('osm-recits'), touche: this.lireObjet('osm-touche') };
+this.state = { propos: {}, remplacer: null, direOuvert: null, partie: 'proches', choix: null, textes: {}, idee: '', vue: 'preparer', temps: 'avant', situation: null, emotion: null, guideOuvert: false, ajout: false, nouveauPrenom: '', nouvelleEtape: 'Prendre des nouvelles', erreurAjout: '', retrait: false, recits: this.lireObjet('osm-recits'), touche: this.lireObjet('osm-touche') };
 }
 cleListe() { return 'on-s-y-met-a-lui-dire'; }
+// Mes proches (5 décembre) : la liste est gardée sur le téléphone (osm-proches). Sans liste gardée : les quatre exemples sur la toile,
+// une liste vide sur le téléphone (window.osmProchesVide, posé par construit_mobile.py).
+exemples() { return [{ id: 'n', prenom: 'Jeanne', etape: "Vérifier l'inscription" }, { id: 't', prenom: 'Malik', etape: 'Prévoir une procuration' }, { id: 'i', prenom: 'Inès', etape: 'Choisir une heure pour voter' }, { id: 'k', prenom: 'Karim', etape: 'Prendre des nouvelles' }]; }
+etapes() { return ["Vérifier l'inscription", 'Prévoir une procuration', 'Choisir une heure pour voter', 'Prendre des nouvelles']; }
+messageEtape(etape, p) {
+if (etape === "Vérifier l'inscription") return 'Salut ' + p + ", l'inscription pour voter, c'est jusqu'au 12 mars. Si tu veux, on peut vérifier la tienne ensemble. Ça te dit ?";
+if (etape === 'Prévoir une procuration') return 'Salut ' + p + ', seras-tu là les 18 avril et 2 mai ? Sinon, on peut préparer une procuration.';
+if (etape === 'Choisir une heure pour voter') return 'Salut ' + p + ', tu penses aller voter à quelle heure le 18 avril ? On peut y aller ensemble.';
+return 'Salut ' + p + ", comment vas-tu ? J'aimerais bien qu'on se parle cette semaine.";
+}
+lireProches() {
+var l = null, self = this;
+try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {}
+if (!Array.isArray(l)) l = window.osmProchesVide ? [] : this.exemples();
+return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { var e = self.etapes().indexOf(p.etape) >= 0 ? p.etape : 'Prendre des nouvelles'; return { id: String(p.id), prenom: String(p.prenom), etape: e, message: self.messageEtape(e, String(p.prenom)) }; });
+}
+ecrireProches(l) {
+try { window.memoireDemo.setItem('osm-proches', JSON.stringify(l.map(function (p) { return { id: p.id, prenom: p.prenom, etape: p.etape }; }))); } catch (e) {}
+try { window.dispatchEvent(new Event('osm-proches')); } catch (e) {}
+}
+// Une personne retirée ne laisse rien : contenus gardés, ce qu'elle a dit, récit.
+effacerAutres(ids) {
+var garde = ids.concat(['moi']);
+try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) { var l = JSON.parse(t) || [], f = l.filter(function (x) { return garde.indexOf(x.pour) >= 0; }); if (f.length !== l.length) { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(f)); try { window.aLuiDire = f; } catch (e) {} } } } catch (e) {}
+var self = this;
+['osm-touche', 'osm-recits'].forEach(function (c) { var o = self.lireObjet(c), change = false; Object.keys(o).forEach(function (k) { if (garde.indexOf(k) < 0) { delete o[k]; change = true; } }); if (change) self.ecrireObjet(c, o); });
+}
 nettoyer() {
+this.effacerAutres(this.lireProches().map(function (p) { return p.id; }));
 try { window.memoireDemo.removeItem('osm-ou'); window.memoireDemo.removeItem('osm-hesite'); } catch (e) {}
 var o = this.lireObjet('osm-touche'), n = {}, change = false;
 Object.keys(o).forEach(function (k) { var x = o[k] || {}; if (x.texte) n[k] = { texte: x.texte }; if (!x.texte || Object.keys(x).length > 1) change = true; });
@@ -3270,8 +3328,29 @@ componentDidMount() {
 var self = this;
 var v = null; try { v = window.memoireDemo.getItem('osm-proches-voulu'); window.memoireDemo.removeItem('osm-proches-voulu'); } catch (e) {}
 if (v === 'liste' && this.state.choix) this.setState({ choix: null, idee: '' });
+if (v === 'ajouter') this.ouvrirAjout();
 this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
 try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
+}
+ouvrirAjout() {
+this.setState({ choix: null, partie: 'proches', ajout: true, nouveauPrenom: '', nouvelleEtape: 'Prendre des nouvelles', erreurAjout: '' });
+setTimeout(function () { try { var c = document.getElementById('nouveau-prenom'); c.focus(); c.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
+}
+validerAjout() {
+var s = this.state, p = String(s.nouveauPrenom || '').replace(/\s+/g, ' ').trim();
+if (!p) { this.setState({ erreurAjout: 'Écris d’abord un prénom.' }); try { document.getElementById('nouveau-prenom').focus(); } catch (e) {} return; }
+var l = this.lireProches();
+l.push({ id: 'p' + Date.now().toString(36), prenom: p, etape: s.nouvelleEtape });
+this.ecrireProches(l);
+this.setState({ ajout: false, nouveauPrenom: '', erreurAjout: '' });
+}
+retirerProche(id) {
+var s = this.state, l = this.lireProches().filter(function (p) { return p.id !== id; });
+this.ecrireProches(l);
+try { if (!window.memoireDemo.getItem(this.cleListe())) this.ecrireListe(this.lireListe()); } catch (e) {}
+this.effacerAutres(l.map(function (p) { return p.id; }));
+var t = Object.assign({}, s.textes), q = Object.assign({}, s.propos); delete t[id]; delete q[id];
+this.setState({ choix: null, retrait: false, idee: '', textes: t, propos: q, liste: this.lireListe(), touche: this.lireObjet('osm-touche'), recits: this.lireObjet('osm-recits') });
 }
 remonterGuide() {
 // la rangée des moments est collée : la zone remonte au début du guide
@@ -3290,8 +3369,9 @@ renderVals() {
 var self = this;
 var s = this.state;
 var tout = this.lireListe();
-var id = s.choix || 'n';
-var personne = id === 'moi' ? { id: 'moi', prenom: 'À lire plus tard', etape: 'Pour toi', message: '' } : this.liste.filter(function (p) { return p.id === id; })[0];
+var proches = this.lireProches();
+var id = s.choix || (proches[0] ? proches[0].id : 'moi');
+var personne = id === 'moi' ? { id: 'moi', prenom: 'À lire plus tard', etape: 'Pour toi', message: '' } : (proches.filter(function (p) { return p.id === id; })[0] || { id: id, prenom: '', etape: '', message: '' });
 var aLire = tout.filter(function (l) { return l.pour === 'moi' && !l.dit; }).length;
 var bloc = 'height:100%;flex-direction:column;display:';
 var changer = function (l, n) { self.ecrireListe(tout.map(function (x) { return x === l ? n : x; }).filter(Boolean)); };
@@ -3351,15 +3431,35 @@ styleRetourPreparer: 'display:' + (s.partie === 'preparer' ? 'grid' : 'none'),
 styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-0.02em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
 styleTitreProches: 'min-width:0;flex-direction:column;gap:2px;display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 stylePrenoms: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'proches' ? 'flex' : 'none'),
-styleAide: 'margin:0;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' ? 'block' : 'none'),
+styleAide: 'margin:0;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
+styleVideProches: 'margin:0;font-size:16px;line-height:1.4;display:' + (proches.length ? 'none' : 'block'),
+styleBoutonAjout: 'display:' + (s.ajout ? 'none' : 'flex'),
+styleAjout: 'display:' + (s.ajout ? 'flex' : 'none'),
+ouvrirAjout: function () { self.ouvrirAjout(); },
+fermerAjout: function () { self.setState({ ajout: false, nouveauPrenom: '', erreurAjout: '' }); },
+validerAjout: function () { self.validerAjout(); },
+nouveauPrenom: s.nouveauPrenom,
+ecrireNouveau: function (e) { self.setState({ nouveauPrenom: e.target.value, erreurAjout: '' }); },
+toucheNouveau: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.validerAjout(); } if (e.key === 'Escape') self.setState({ ajout: false }); },
+texteErreurAjout: s.erreurAjout,
+styleErreurAjout: 'margin:0;font-size:14px;line-height:1.35;color:#C9281E;font-weight:600;display:' + (s.erreurAjout ? 'block' : 'none'),
+etapesAjout: this.etapes().map(function (e) { return { nom: e, actif: s.nouvelleEtape === e, choisir: function () { self.setState({ nouvelleEtape: e }); } }; }),
+styleRetirer: 'flex:none;flex-direction:column;gap:12px;padding-top:8px;display:' + (id === 'moi' ? 'none' : 'flex'),
+styleBoutonRetirer: 'display:' + (s.retrait ? 'none' : 'flex'),
+texteBoutonRetirer: 'Retirer ' + personne.prenom + ' de mes proches',
+styleConfirmerRetrait: 'display:' + (s.retrait ? 'flex' : 'none'),
+texteRetrait: 'Retirer ' + personne.prenom + ' de tes proches ? Ce que tu as noté pour ' + personne.prenom + ' et les contenus gardés pour ' + personne.prenom + ' seront effacés de ton téléphone.',
+demanderRetrait: function () { self.setState({ retrait: true }); },
+annulerRetrait: function () { self.setState({ retrait: false }); },
+confirmerRetrait: function () { self.retirerProche(id); },
 styleGuide: 'flex:none;flex-direction:column;gap:16px;display:' + (s.partie === 'preparer' ? 'flex' : 'none'),
 styleAllerLoin: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'preparer' ? 'flex' : 'none'),
 styleFiche: bloc + (s.choix ? 'flex' : 'none') + ';gap:16px',
-proches: this.liste.map(function (p) {
+proches: proches.map(function (p) {
 var n = tout.filter(function (l) { return l.pour === p.id && !l.dit; }).length;
 return {
 prenom: p.prenom, etape: p.etape, initiale: p.prenom.charAt(0), styleHesite: 'padding:2px 9px;border-radius:999px;background:#FFCB3D;color:#10312B;font-size:12px;font-weight:700;line-height:1.3;display:none', nombre: n || '', ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
-choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null }); },
+choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false }); },
 styleNombre: 'position:absolute;top:-8px;right:-4px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:14px;font-weight:700;line-height:26px;text-align:center;display:' + (n ? 'block' : 'none')
 };
 }),
@@ -3613,7 +3713,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -3731,7 +3833,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -3833,7 +3937,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -3927,7 +4033,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4078,7 +4186,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4384,7 +4494,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4551,7 +4663,9 @@ if (!x) return;
 self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
 }
 };
-})[0]), gens: [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']].map(function (g) {
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
