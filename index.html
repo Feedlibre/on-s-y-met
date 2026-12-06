@@ -972,6 +972,19 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 <div data-retirer style="{{ styleRetirer }}">
+<button type="button" data-modifier onClick="{{ ouvrirModif }}" class="bouton contour seul" style="{{ styleBoutonModifier }}">Modifier le prénom ou l’étape</button>
+<div data-modif class="encart" style="{{ styleModif }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="modif-prenom" style="font-size: 14px; font-weight: 600; line-height: 1.3">Prénom</label>
+<input type="text" id="modif-prenom" value="{{ modifPrenom }}" onChange="{{ ecrireModif }}" onKeyDown="{{ toucheModif }}" autocomplete="off" autocapitalize="words" maxlength="40" aria-describedby="erreur-modif" class="champ blanc">
+<p id="erreur-modif" aria-live="polite" style="{{ styleErreurModif }}">{{ erreurModif }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p id="titre-etape-modif" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Prochaine étape avec cette personne</p>
+<div role="group" aria-labelledby="titre-etape-modif" class="pastilles pastilles-rangs blanches"><sc-for list="{{etapesModif}}" as="e" hint-placeholder-count="4"><button type="button" onClick="{{ e.choisir }}" aria-pressed="{{ e.actif }}" class="pastille">{{ e.nom }}</button></sc-for></div>
+</div>
+<div class="deux-colonnes"><button type="button" onClick="{{ fermerModif }}" class="bouton contour">Annuler</button><button type="button" data-valider-modif onClick="{{ validerModif }}" class="bouton fonce">Enregistrer</button></div>
+</div>
 <button type="button" onClick="{{ demanderRetrait }}" class="bouton contour seul" style="{{ styleBoutonRetirer }}">{{ texteBoutonRetirer }}</button>
 <div class="encart" style="{{ styleConfirmerRetrait }}">
 <p style="margin: 0; font-size: 16px; line-height: 1.4">{{ texteRetrait }}</p>
@@ -3350,6 +3363,12 @@ ouvrirAjout() {
 this.setState({ choix: null, partie: 'proches', ajout: true, nouveauPrenom: '', nouvelleEtape: 'Prendre des nouvelles', erreurAjout: '' });
 setTimeout(function () { try { var c = document.getElementById('nouveau-prenom'); c.focus(); c.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60);
 }
+validerModif(id) {
+var s = this.state, p = String(s.modifPrenom || '').replace(/\s+/g, ' ').trim();
+if (!p) { this.setState({ erreurModif: 'Écris d’abord un prénom.' }); try { document.getElementById('modif-prenom').focus(); } catch (e) {} return; }
+this.ecrireProches(this.lireProches().map(function (x) { return x.id === id ? { id: id, prenom: p, etape: s.modifEtape } : x; }));
+this.setState({ modif: false, modifPrenom: '', erreurModif: '' });
+}
 validerAjout() {
 var s = this.state, p = String(s.nouveauPrenom || '').replace(/\s+/g, ' ').trim();
 if (!p) { this.setState({ erreurAjout: 'Écris d’abord un prénom.' }); try { document.getElementById('nouveau-prenom').focus(); } catch (e) {} return; }
@@ -3459,11 +3478,22 @@ texteErreurAjout: s.erreurAjout,
 styleErreurAjout: 'margin:0;font-size:14px;line-height:1.35;color:#C9281E;font-weight:600;display:' + (s.erreurAjout ? 'block' : 'none'),
 etapesAjout: this.etapes().map(function (e) { return { nom: e, actif: s.nouvelleEtape === e, choisir: function () { self.setState({ nouvelleEtape: e }); } }; }),
 styleRetirer: 'flex:none;flex-direction:column;gap:12px;padding-top:8px;display:' + (id === 'moi' ? 'none' : 'flex'),
-styleBoutonRetirer: 'display:' + (s.retrait ? 'none' : 'flex'),
+styleBoutonRetirer: 'display:' + (s.retrait || s.modif ? 'none' : 'flex'),
+styleBoutonModifier: 'display:' + (s.retrait || s.modif ? 'none' : 'flex'),
+styleModif: 'display:' + (s.modif ? 'flex' : 'none'),
+ouvrirModif: function () { self.setState({ modif: true, retrait: false, modifPrenom: personne.prenom, modifEtape: personne.etape, erreurModif: '' }); setTimeout(function () { try { var c = document.getElementById('modif-prenom'); c.focus(); c.scrollIntoView({ block: 'center' }); } catch (e) {} }, 60); },
+fermerModif: function () { self.setState({ modif: false, erreurModif: '' }); },
+validerModif: function () { self.validerModif(id); },
+modifPrenom: s.modifPrenom,
+ecrireModif: function (e) { self.setState({ modifPrenom: e.target.value, erreurModif: '' }); },
+toucheModif: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.validerModif(id); } if (e.key === 'Escape') self.setState({ modif: false }); },
+erreurModif: s.erreurModif,
+styleErreurModif: 'margin:0;font-size:14px;line-height:1.35;color:#C9281E;font-weight:600;display:' + (s.erreurModif ? 'block' : 'none'),
+etapesModif: this.etapes().map(function (e) { return { nom: e, actif: s.modifEtape === e, choisir: function () { self.setState({ modifEtape: e }); } }; }),
 texteBoutonRetirer: 'Retirer ' + personne.prenom + ' de mes proches',
 styleConfirmerRetrait: 'display:' + (s.retrait ? 'flex' : 'none'),
 texteRetrait: 'Retirer ' + personne.prenom + ' de tes proches ? Ce que tu as noté pour ' + personne.prenom + ' et les contenus gardés pour ' + personne.prenom + ' seront effacés de ton téléphone.',
-demanderRetrait: function () { self.setState({ retrait: true }); },
+demanderRetrait: function () { self.setState({ retrait: true, modif: false }); },
 annulerRetrait: function () { self.setState({ retrait: false }); },
 confirmerRetrait: function () { self.retirerProche(id); },
 styleGuide: 'flex:none;flex-direction:column;gap:16px;display:' + (s.partie === 'preparer' ? 'flex' : 'none'),
@@ -3473,7 +3503,7 @@ proches: proches.map(function (p) {
 var n = tout.filter(function (l) { return l.pour === p.id && !l.dit; }).length;
 return {
 prenom: p.prenom, etape: p.etape, initiale: p.prenom.charAt(0), styleHesite: 'padding:2px 9px;border-radius:999px;background:#FFCB3D;color:#10312B;font-size:12px;font-weight:700;line-height:1.3;display:none', nombre: n || '', ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
-choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false }); },
+choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false, modif: false }); },
 styleNombre: 'position:absolute;top:-8px;right:-4px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:14px;font-weight:700;line-height:26px;text-align:center;display:' + (n ? 'block' : 'none')
 };
 }),
