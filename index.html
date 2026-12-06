@@ -3360,7 +3360,7 @@ var self = this;
 var v = null; try { v = window.memoireDemo.getItem('osm-proches-voulu'); window.memoireDemo.removeItem('osm-proches-voulu'); } catch (e) {}
 if (v === 'liste' && this.state.choix) this.setState({ choix: null, idee: '' });
 if (v === 'ajouter') this.ouvrirAjout();
-if (v === 'preparer') this.setState({ choix: null, partie: 'preparer' });
+if (v === 'preparer') this.setState({ choix: null, partie: 'preparer', situation: null, emotion: null, temps: 'avant' });
 this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
 try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
 }
@@ -3469,8 +3469,8 @@ var attente = sujets.filter(function (x) { return x.cle === s.remplacer; })[0] |
 var direOuvert = (s.direOuvert === null || s.direOuvert === undefined) ? nDire > 0 : s.direOuvert;
 return {
 styleListe: bloc + (s.choix ? 'none' : 'flex') + ';gap:16px',
-ouvrirPreparer: function () { self.setState({ partie: 'preparer' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
-retourProches: function () { self.setState({ partie: 'proches' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
+ouvrirPreparer: function () { self.setState({ partie: 'preparer', situation: null, emotion: null, temps: 'avant' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
+retourProches: function () { self.setState({ partie: 'proches', situation: null, emotion: null, temps: 'avant' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
 styleOuvrirPreparer: 'display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 styleRetourPreparer: 'display:' + (s.partie === 'preparer' ? 'grid' : 'none'),
 styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-0.02em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
@@ -3521,11 +3521,11 @@ proches: proches.map(function (p) {
 var n = tout.filter(function (l) { return l.pour === p.id && !l.dit; }).length;
 return {
 prenom: p.prenom, etape: p.etape, initiale: p.prenom.charAt(0), styleHesite: 'padding:2px 9px;border-radius:999px;background:#FFCB3D;color:#10312B;font-size:12px;font-weight:700;line-height:1.3;display:none', nombre: n || '', ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
-choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false, modif: false }); },
+choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false, modif: false, situation: null, emotion: null, temps: 'avant' }); },
 styleNombre: 'position:absolute;top:-8px;right:-4px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:14px;font-weight:700;line-height:26px;text-align:center;display:' + (n ? 'block' : 'none')
 };
 }),
-retour: function () { self.setState({ choix: null, idee: '' }); },
+retour: function () { self.setState({ choix: null, idee: '', situation: null, emotion: null, temps: 'avant' }); },
 preparerVp: function () { try { window.memoireDemo.setItem('osm-vp-voulue', 'conversation'); } catch (e) {} },
 preparerConseils: function () { try { window.memoireDemo.setItem('osm-reponses-voulue', 'c'); } catch (e) {} },
 lirePlusTard: function () { self.setState({ choix: 'moi', idee: '' }); },
