@@ -253,14 +253,21 @@ textarea.champ{height:auto;padding:12px 16px;border-radius:20px;line-height:1.4;
 /* Message posé en bas de l'écran après un partage (Agir, Ta semaine). */
 .partage{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;box-sizing:border-box;padding:14px 16px;border-radius:20px;background:#10312B;color:#FFFFFF;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(16,49,43,.25)}
 /* Tuiles « Tout explorer » de l'accueil : la couleur de chaque partie de l'appli. */
-.tuile{box-sizing:border-box;padding:8px 14px;border-radius:22px;background:#FFFFFF;color:#10312B;text-decoration:none;position:relative;display:flex;align-items:center;gap:8px}
-.tuile>svg{flex:none;order:2}
-.tuile-titre{flex:1;min-width:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:18px;line-height:1.05;letter-spacing:-0.01em}
-.tuile.rouge{background:#C9281E;color:#FFFFFF}
-.tuile.jaune{background:#FFCB3D}
-.tuile.saumon{background:#FFB9A3}
-.tuile.vert{background:#86CFA3}
-.tuile.fonce{background:#10312B;color:#FFFFFF}
+/* 6 décembre : tuiles blanches, la couleur de chaque partie passe dans le rond de l'icône. */
+.tuile{box-sizing:border-box;min-height:60px;padding:8px 12px;border-radius:16px;background:#FFFFFF;color:#10312B;text-decoration:none;position:relative;display:flex;align-items:center;gap:10px}
+.tuile>svg{flex:none;box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:50%;background:#E6F3EA}
+.tuile-titre{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.2;text-wrap:balance}
+.tuile.rouge>svg{background:#C9281E;color:#FFFFFF}
+.tuile.jaune>svg{background:#FFCB3D}
+.tuile.saumon>svg{background:#FFB9A3}
+.tuile.vert>svg{background:#86CFA3}
+/* Barre du haut de l'accueil (6 décembre) : quatre raccourcis, icône et nom. */
+.barre-haut{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px;border-radius:22px;background:#FFFFFF}
+.barre-haut>a,.barre-haut>button{min-height:52px;padding:0;border:0;border-radius:16px;background:transparent;color:#10312B;font-family:inherit;font-size:12px;font-weight:600;line-height:1.1;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.barre-ic{position:relative;display:grid}
+/* Bloc de la semaine (6 décembre) : un bloc foncé, quel que soit l'état. */
+.bloc-semaine{flex:none;box-sizing:border-box;padding:18px 20px 20px;border-radius:24px;background:#10312B;color:#FFFFFF;flex-direction:column;gap:8px}
+.semaine-titre{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-0.01em}
 /* Cartes : variantes de fond et de forme. */
 .carte.pilule{min-height:48px;padding:0 16px;border-radius:999px;justify-content:center}
 .carte.blanche{background:#FFFFFF}
@@ -288,51 +295,34 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
-<template id="t-Main"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 16px 20px 12px; display: flex; flex-direction: column; gap: 8px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Main"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.03em">On s'y met</h1>
-<span style="margin-left: auto; text-align: right; font-size: 13px; line-height: 1.2; color: #47695F"><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 16px; color: #10312B">{{ joursAvantVote }}</span> jours<br>avant le 18 avril</span>
-<a href="ALire.dc.html" aria-label="{{ ariaALire }}" style="flex: none; position: relative; width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF; color: #10312B; display: grid; place-items: center; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span aria-hidden="true" style="{{ styleNbALire }}">{{ nbALire }}</span></a>
-<a href="Reglages.dc.html" aria-label="Ton compagnon : découvrir et régler" style="flex: none; width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF; color: #10312B; display: grid; place-items: center; text-decoration: none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg></a>
-</div>
+<nav aria-label="Raccourcis" class="barre-haut">
+<button type="button" onClick="{{ ouvrirRecherche }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.500 4.500"></path></svg><span>Rechercher</span></button>
+<a href="ALire.dc.html" aria-label="{{ ariaALire }}"><span class="barre-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span aria-hidden="true" style="{{ styleNbALire }}">{{ nbALire }}</span></span><span>À lire plus tard</span></a>
+<a href="Proches.dc.html" onClick="{{ ouvrirProches }}"><span class="barre-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"></circle><path d="M2.500 20c.4-3.800 3-6 6.500-6s6.100 2.200 6.500 6"></path><path d="M15.500 4.900a3.500 3.500 0 0 1 0 6.300"></path><path d="M18 14.700c2 .8 3.200 2.700 3.500 5.300"></path></svg><span role="img" aria-label="{{ ariaNombre }}" style="{{ styleNombre }}">{{ nombre }}</span></span><span>Mes proches</span></a>
+<a href="Reglages.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg><span>Réglages</span></a>
+</nav>
 
-<div class="recherche">
+<div class="recherche" style="display: {{ montrerRecherche }}">
 <svg aria-hidden="true" class="recherche-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.500 16.500L21 21"></path></svg>
 <input id="recherche" type="text" role="searchbox" enterkeyhint="search" aria-label="Un mot, un sujet ou une phrase entendue" value="{{ mots }}" onChange="{{ ecrire }}" placeholder="Un mot, un sujet ou une phrase entendue" autocomplete="off" class="champ cherche">
-<button type="button" onClick="{{ effacer }}" aria-label="Effacer la recherche" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" onClick="{{ effacer }}" aria-label="{{ ariaEffacer }}" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 
-<div style="flex: none; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid #10312B1F; display: {{ accueil }}">
-<div style="display: flex; align-items: center; justify-content: space-between">
-<h2 class="titre-section">Actualité</h2>
-<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" style="margin: -13px -8px; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #10312B; text-underline-offset: 3px">Tout voir</a>
-</div>
-<div data-defile="" role="list" aria-label="Les cinq derniers articles" tabindex="0" style="margin: 0 -20px; padding: 0 20px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; scrollbar-width: none">
-<sc-for list="{{articles}}" as="a" hint-placeholder-count="5">
-<div role="listitem" style="flex: none; width: 312px; scroll-snap-align: start">
-<a href="{{ a.url }}" class="carte blanche vignette">
-<span style="display: flex; align-items: center; gap: 8px">
-<span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; white-space: nowrap"><span style="font-size: 14px; font-weight: 600; line-height: 1.2; color: #B3261E">{{ a.source }}</span><span style="font-size: 14px; line-height: 1.2; color: #47695F">{{ a.date }}</span></span>
-</span>
-<span style="font-size: 16px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{ a.titre }}</span>
-</a>
-</div>
-</sc-for>
-</div>
-</div>
-<div style="flex: none; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid #10312B1F; display: {{ accueil }}">
-<div style="min-height: 30px; padding: 0 2px; display: flex; align-items: center; gap: 8px">
+<div style="flex: none; display: {{ accueil }}"><h1 style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Plus que <span style="color: #2F7A5E"><span>{{ joursAvantVote }}</span> jours</span> avant le premier tour, le 18 avril.</h1></div>
+<div class="bloc-semaine" style="display: {{ accueil }}">
+<div style="{{ sugStyleEntete }}">
 <h2 class="titre-section">Ta semaine</h2>
 <span style="{{ sugStyleTemps }}">{{ sugTemps }}</span>
 
-<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" style="margin: -13px -8px -13px auto; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #10312B; text-underline-offset: 3px">Tout voir</a>
+<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" style="margin: -13px -8px -13px auto; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir</a>
 </div>
 <div style="{{ sugStyleQuestion }}">
-<a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="carte foncee"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; line-height: 1.2">Ta semaine commence</span><span style="font-size: 14px; line-height: 1.25; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span></span><span aria-hidden="true" style="flex: none; font-size: 18px">→</span></a>
+<span class="semaine-titre">Prépare ta semaine</span><span style="font-size: 16px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="align-self: flex-start; margin-top: 6px; gap: 6px">Commencer <span aria-hidden="true">→</span></a>
 </div>
-<div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #10312B; text-underline-offset: 3px">Changer d’avis →</a></div>
-<div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton fonce"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
+<div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #FFFFFF; text-underline-offset: 3px">Changer d’avis →</a></div>
+<div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton jaune" style="align-self: flex-start"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
 <div style="{{ sugStyleCorps }}">
 <div style="position: relative">
 <span aria-hidden="true" style="{{ sugStylePile }}"></span>
@@ -354,8 +344,26 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 
-<h2 class="titre-section filet" style="display: {{ accueil }}">Tout explorer</h2>
-<div style="flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 46px); gap: 8px 10px; display: {{ grille }}">
+<div style="flex: none; flex-direction: column; gap: 8px; display: {{ accueil }}">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 class="titre-section">Actualité</h2>
+<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" style="margin: -13px -8px; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #10312B; text-underline-offset: 3px">Tout voir</a>
+</div>
+<div data-defile="" role="list" aria-label="Les cinq derniers articles" tabindex="0" style="margin: 0 -20px; padding: 0 20px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; scrollbar-width: none">
+<sc-for list="{{articles}}" as="a" hint-placeholder-count="5">
+<div role="listitem" style="flex: none; width: 312px; scroll-snap-align: start">
+<a href="{{ a.url }}" class="carte blanche vignette">
+<span style="display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; white-space: nowrap"><span style="font-size: 14px; font-weight: 600; line-height: 1.2; color: #B3261E">{{ a.source }}</span><span style="font-size: 14px; line-height: 1.2; color: #47695F">{{ a.date }}</span></span>
+</span>
+<span style="font-size: 16px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{ a.titre }}</span>
+</a>
+</div>
+</sc-for>
+</div>
+</div>
+<h2 class="titre-section" style="margin: 4px 0 -8px; display: {{ accueil }}">Explorer</h2>
+<div style="flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(60px, auto); gap: 8px; display: {{ grille }}">
 <a href="Voter.dc.html" class="tuile rouge">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M9 12V4.5A1.5 1.5 0 0 1 10.500 3h5A1.500 1.500 0 0 1 17 4.500V12"></path><path d="M11.500 7.500l1.200 1.200L15 6.400"></path><path d="M9 16h6"></path></svg>
 <span class="tuile-titre">Voter</span>
@@ -366,7 +374,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <a href="Convaincre.dc.html" class="tuile saumon">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.500c0-4 3.200-7 7-7s7 3 7 7-3.200 7-7 7c-1.100 0-2.100-.2-3-.7L3.500 19l1-3.200A6.900 6.900 0 0 1 3 11.500z"></path><path d="M18.500 10.200A5.600 5.600 0 0 1 20 18l.6 2.600-2.700-.8a6 6 0 0 1-4.300.6"></path></svg>
-<span class="tuile-titre">Discuter</span>
+<span class="tuile-titre">Apprendre et argumenter</span>
+</a>
+<a href="Proches.dc.html" onClick="{{ ouvrirPreparer }}" class="tuile">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"></circle><path d="M2.500 20c.4-3.800 3-6 6.500-6s6.100 2.200 6.500 6"></path><path d="M15.500 4.900a3.500 3.500 0 0 1 0 6.300"></path><path d="M18 14.700c2 .8 3.200 2.700 3.500 5.300"></path></svg>
+<span class="tuile-titre">Préparer une conversation</span>
 </a>
 <a href="Agir.dc.html" class="tuile vert">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.500c4.700-4.600 7-8.200 7-11.200a7 7 0 0 0-14 0c0 3 2.300 6.600 7 11.200z"></path><circle cx="12" cy="10.300" r="2.600"></circle></svg>
@@ -375,10 +387,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <a href="Programme.dc.html" class="tuile">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500z"></path><path d="M4 20.500A2.500 2.500 0 0 1 6.500 18H20v3H6.500"></path></svg>
 <span class="tuile-titre">Programme</span>
-</a>
-<a href="Proches.dc.html" onClick="{{ ouvrirProches }}" class="tuile fonce">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"></circle><path d="M2.500 20c.4-3.800 3-6 6.500-6s6.100 2.200 6.500 6"></path><path d="M15.500 4.900a3.500 3.500 0 0 1 0 6.300"></path><path d="M18 14.700c2 .8 3.200 2.700 3.500 5.300"></path></svg><span role="img" aria-label="{{ ariaNombre }}" style="{{ styleNombre }}">{{ nombre }}</span>
-<span class="tuile-titre">Mes proches</span>
 </a>
 </div>
 
@@ -2344,7 +2352,7 @@ suite = suite.concat(tour.sort(function (a, b) { return rangS(a.f.source) - rang
 return suite.map(function (x) { return x.f; });
 }
 this.chercher = chercher;
-this.state = { choisi: null, mots: '', tout: false };
+this.state = { choisi: null, mots: '', tout: false, cherche: false };
 }
 suivi() {
 var o = {};
@@ -2388,8 +2396,9 @@ sugTete: retour ? 'La dernière fois, tu voulais :' : '',
 sugStylePrevue: 'align-self:flex-start;margin-bottom:3px;padding:3px 10px 3px 8px;border-radius:999px;background:#E6F3EA;color:#10312B;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;align-items:center;gap:5px;display:none',
 sugStyleTete: 'font-size:14px;line-height:1.2;color:#47695F;display:' + (retour ? 'block' : 'none'),
 sugTemps: aRedemander ? '' : '· ' + (enPause ? 'pause' : r.dureeNom || noms[temps]),
-sugStyleTemps: 'flex:none;font-size:14px;line-height:1.2;color:#47695F;display:' + (aRedemander ? 'none' : 'inline'),
+sugStyleTemps: 'flex:none;font-size:14px;line-height:1.2;color:#CFE3D8;display:' + (aRedemander ? 'none' : 'inline'),
 sugStyleQuestion: 'flex-direction:column;gap:8px;padding:2px 0 4px;display:' + (aRedemander ? 'flex' : 'none'),
+sugStyleEntete: 'min-height:30px;padding:0 2px;align-items:center;gap:8px;display:' + (aRedemander ? 'none' : 'flex'),
 sugStyleCorps: 'flex-direction:column;gap:8px;display:' + (aRedemander || enPause || !c ? 'none' : 'flex'),
 sugStyleVide: 'flex-direction:column;gap:10px;padding:2px 0 4px;display:' + (aRedemander || enPause || c ? 'none' : 'flex'),
 sugVideTexte: nPrevues ? 'Tout ce que tu avais prévu est fait.' : 'Rien de prévu pour l’instant.',
@@ -2408,16 +2417,16 @@ sugStyleSortie: 'flex:none;display:inline-block;padding:3px 9px;border-radius:99
 sugStyleFleche: 'flex:none;display:' + (c && c.url.indexOf('http') === 0 ? 'none' : 'block'),
 sugStylePile: 'position:absolute;left:14px;right:14px;bottom:-7px;height:24px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(16,49,43,.10);display:none',
 sugStyleBoutons: 'display:' + (c ? 'flex' : 'none') + ';gap:8px',
-sugStyleFait: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:#10312B;color:#FFFFFF',
-sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#10312B;box-shadow:inset 0 0 0 1.5px rgba(16, 49, 43, 0.16)',
+sugStyleFait: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:#FFCB3D;color:#10312B',
+sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
 sugLibelleFait: retour ? 'Oui, fait' : 'C’est fait',
 sugLibelleAutre: retour ? 'Pas encore' : 'Une autre',
 sugFait: function () { suite(function (p) { p.faits[c.id] = auj; p.file = p.file.filter(function (x) { return x !== c.id; }); }); },
 sugAutre: function () { if (retour) { var p = self.suivi(); p.vu = auj; self.garderSuivi(p); } else suite(function (p) { p.file = p.file.filter(function (x) { return x !== c.id; }).concat([c.id]); }); },
 sugNon: function () { suite(function (p) { p.plusTard = p.plusTard || {}; p.plusTard[c.id] = auj; if (p.gardes) delete p.gardes[c.id]; }); },
-sugStyleNon: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#10312B;box-shadow:inset 0 0 0 1.5px rgba(16, 49, 43, 0.16)',
-sugStyleUneAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#10312B;box-shadow:inset 0 0 0 1.5px rgba(16, 49, 43, 0.16);display:' + (retour || liste.length > 1 ? 'inline-block' : 'none'),
-sugStyleRappel: 'align-self:flex-start;min-height:36px;padding:0 2px;display:' + (r.rappel && r.rappel !== 'jamais' && !r.actives ? 'flex' : 'none') + ';align-items:center;gap:6px;font-size:14px;font-weight:600;color:#10312B;text-underline-offset:3px'
+sugStyleNon: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
+sugStyleUneAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);display:' + (retour || liste.length > 1 ? 'inline-block' : 'none'),
+sugStyleRappel: 'align-self:flex-start;min-height:36px;padding:0 2px;display:' + (r.rappel && r.rappel !== 'jamais' && !r.actives ? 'flex' : 'none') + ';align-items:center;gap:6px;font-size:14px;font-weight:600;color:#FFFFFF;text-underline-offset:3px'
 };
 }
 cleListe() { return 'on-s-y-met-a-lui-dire'; }
@@ -2524,9 +2533,13 @@ var nLire = this.lireListe().filter(function (l) { return l.pour === 'moi' && !l
 return Object.assign(this.suggestion(), {
 nbALire: nLire, ariaALire: nLire ? 'À lire plus tard, ' + nLire + (nLire > 1 ? ' contenus' : ' contenu') : 'À lire plus tard. Touche + sur un contenu pour le garder',
 styleAideALire: 'font-size:14px;line-height:1.3;color:#47695F;display:' + (nLire ? 'none' : 'block'),
-styleNbALire: 'position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:13px;font-weight:700;line-height:22px;text-align:center;display:' + (nLire ? 'block' : 'none'),
+styleNbALire: 'position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #FFFFFF;font-size:13px;font-weight:700;line-height:22px;text-align:center;display:' + (nLire ? 'block' : 'none'),
 styleALire: 'flex:none;box-sizing:border-box;min-height:52px;margin-top:4px;padding:8px 16px;border-radius:20px;background:transparent;color:#10312B;text-decoration:none;align-items:center;gap:12px;display:flex',
 ouvrirProches: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'liste'); } catch (e) {} },
+ouvrirPreparer: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'preparer'); } catch (e) {} },
+ouvrirRecherche: function () { self.setState({ cherche: true }); setTimeout(function () { try { document.getElementById('recherche').focus(); } catch (e) {} }, 30); },
+montrerRecherche: s.cherche || s.mots ? 'block' : 'none',
+ariaEffacer: s.mots ? 'Effacer la recherche' : 'Fermer la recherche',
 
 mots: s.mots,
 panneau: this.panneau(),
@@ -2534,8 +2547,8 @@ accueil: q ? 'none' : 'flex',
 grille: q ? 'none' : 'grid',
 trouve: q ? 'flex' : 'none',
 ecrire: function (e) { self.setState({ mots: e.target.value, tout: false }); },
-effacer: function () { self.setState({ mots: '', tout: false }); try { document.getElementById('recherche').focus(); } catch (e) {} },
-styleEffacer: 'display:' + (s.mots ? 'grid' : 'none'),
+effacer: function () { if (!self.state.mots) { self.setState({ cherche: false }); return; } self.setState({ mots: '', tout: false }); try { document.getElementById('recherche').focus(); } catch (e) {} },
+styleEffacer: 'display:' + (s.mots || s.cherche ? 'grid' : 'none'),
 etat: res.length ? res.length + (res.length > 1 ? ' résultats' : ' résultat') : q ? 'Aucun résultat. Essaie un mot plus simple.' : '',
 styleEtat: 'flex:none;margin:0;line-height:1.4;' + (res.length ? 'font-size:15px;font-weight:600' : 'font-size:17px'),
 styleProposer: 'flex: none; align-self: flex-start; min-height: 46px; padding: 0 18px 0 8px; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(16, 49, 43, 0.16); align-items: center; gap: 10px; color: #10312B; font-size: 15px; font-weight: 600; line-height: 1.2; text-decoration: none;display:' + (q && !res.length ? 'flex' : 'none'),
@@ -2553,7 +2566,7 @@ style: 'display:' + (enPlus > 0 ? 'flex' : 'none')
 },
 nombre: n || '',
 ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
-styleNombre: 'position:absolute;top:-8px;right:-8px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:14px;font-weight:700;line-height:26px;text-align:center;display:' + (n ? 'block' : 'none'),
+styleNombre: 'position:absolute;top:-6px;right:-10px;box-sizing:border-box;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #FFFFFF;font-size:13px;font-weight:700;line-height:22px;text-align:center;display:' + (n ? 'block' : 'none'),
 articles: articles
 });
 }
@@ -3329,6 +3342,7 @@ var self = this;
 var v = null; try { v = window.memoireDemo.getItem('osm-proches-voulu'); window.memoireDemo.removeItem('osm-proches-voulu'); } catch (e) {}
 if (v === 'liste' && this.state.choix) this.setState({ choix: null, idee: '' });
 if (v === 'ajouter') this.ouvrirAjout();
+if (v === 'preparer') this.setState({ choix: null, partie: 'preparer' });
 this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
 try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
 }
