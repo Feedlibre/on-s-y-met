@@ -863,6 +863,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <div class="deux-colonnes"><button type="button" onClick="{{ fermerAjout }}" class="bouton contour">Annuler</button><button type="button" data-valider-ajout onClick="{{ validerAjout }}" class="bouton fonce">Ajouter</button></div>
 </div>
+<button type="button" data-tout-effacer onClick="{{ demanderToutEffacer }}" class="bouton contour seul" style="{{ styleBoutonToutEffacer }}">Tout effacer</button>
+<div data-confirmer-tout class="encart" style="{{ styleConfirmerTout }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.4">{{ texteToutEffacer }}</p>
+<div class="deux-colonnes"><button type="button" onClick="{{ annulerToutEffacer }}" class="bouton contour">Annuler</button><button type="button" data-confirmer-tout-effacer onClick="{{ confirmerToutEffacer }}" class="bouton rouge">Tout effacer</button></div>
+</div>
 </div>
 <div data-guide style="{{ styleGuide }}">
 <div role="tablist" aria-label="Moments de la conversation" class="onglets moments"><sc-for list="{{temps}}" as="o" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for></div>
@@ -3377,6 +3382,13 @@ l.push({ id: 'p' + Date.now().toString(36), prenom: p, etape: s.nouvelleEtape })
 this.ecrireProches(l);
 this.setState({ ajout: false, nouveauPrenom: '', erreurAjout: '' });
 }
+toutEffacer() {
+this.ecrireProches([]);
+try { if (!window.memoireDemo.getItem(this.cleListe())) this.ecrireListe(this.lireListe()); } catch (e) {}
+this.effacerAutres([]);
+try { window.memoireDemo.removeItem('osm-ou'); window.memoireDemo.removeItem('osm-hesite'); } catch (e) {}
+this.setState({ choix: null, toutEffacer: false, retrait: false, modif: false, ajout: false, idee: '', textes: {}, propos: {}, liste: this.lireListe(), touche: this.lireObjet('osm-touche'), recits: this.lireObjet('osm-recits') });
+}
 retirerProche(id) {
 var s = this.state, l = this.lireProches().filter(function (p) { return p.id !== id; });
 this.ecrireProches(l);
@@ -3466,7 +3478,13 @@ styleTitreProches: 'min-width:0;flex-direction:column;gap:2px;display:' + (s.par
 stylePrenoms: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'proches' ? 'flex' : 'none'),
 styleAide: 'margin:0;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
 styleVideProches: 'margin:0;font-size:16px;line-height:1.4;display:' + (proches.length ? 'none' : 'block'),
-styleBoutonAjout: 'display:' + (s.ajout ? 'none' : 'flex'),
+styleBoutonAjout: 'display:' + (s.ajout || s.toutEffacer ? 'none' : 'flex'),
+styleBoutonToutEffacer: 'margin-top:4px;display:' + (proches.length && !s.ajout && !s.toutEffacer ? 'flex' : 'none'),
+styleConfirmerTout: 'display:' + (s.toutEffacer && proches.length ? 'flex' : 'none'),
+texteToutEffacer: (proches.length === 1 ? 'Effacer ' + proches[0].prenom + ', ses notes et les contenus gardés pour cette personne ?' : 'Effacer tes ' + proches.length + ' proches, leurs notes et les contenus gardés pour eux ?') + ' À lire plus tard reste. Rien ne pourra être récupéré.',
+demanderToutEffacer: function () { self.setState({ toutEffacer: true, ajout: false }); setTimeout(function () { try { document.querySelector('[data-confirmer-tout]').scrollIntoView({ block: 'center' }); } catch (e) {} }, 60); },
+annulerToutEffacer: function () { self.setState({ toutEffacer: false }); },
+confirmerToutEffacer: function () { self.toutEffacer(); },
 styleAjout: 'display:' + (s.ajout ? 'flex' : 'none'),
 ouvrirAjout: function () { self.ouvrirAjout(); },
 fermerAjout: function () { self.setState({ ajout: false, nouveauPrenom: '', erreurAjout: '' }); },
