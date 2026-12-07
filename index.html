@@ -285,7 +285,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche-bande{flex:none;margin:0 -20px;padding:4px 20px 16px;background:#2F7A5E;color:#FFFFFF;display:flex;flex-direction:column;gap:10px}
 .acc-affiche .barre-haut{padding:0;border-radius:0;background:transparent}
 .acc-affiche .barre-haut>a,.acc-affiche .barre-haut>button{min-height:48px;color:#FFFFFF}
-.acc-affiche .recherche .champ.cherche{box-shadow:none}
+.acc-affiche .recherche .champ.cherche{box-shadow:none;padding-right:52px}
 .acc-affiche-titre{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
 .acc-affiche-plus{grid-column:1/-1;font-size:20px;line-height:1;letter-spacing:-.01em}
 .acc-affiche-nombre{font-size:68px;line-height:.84;letter-spacing:-.045em;margin-left:-2px}
@@ -326,11 +326,24 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche .bloc-semaine.sem-encre .sem-temps{display:block!important}
 .acc-affiche .bloc-semaine.sem-encre .sem-temps::first-letter{text-transform:uppercase}
 .acc-affiche .bloc-semaine.sem-encre .sem-tout{flex:none;white-space:nowrap;gap:5px}
-.acc-affiche .bloc-semaine.sem-encre .carte.blanche{min-height:0;padding:12px 0 4px;border-top:4px solid #FFFFFF;border-radius:0;background:transparent;color:#FFFFFF;align-items:flex-start}
+.acc-affiche .bloc-semaine.sem-encre .carte.blanche{min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:#10312B;align-items:flex-start}
 .acc-affiche .bloc-semaine.sem-encre .sem-titre{font-size:21px!important;letter-spacing:-.015em!important}
-.acc-affiche .bloc-semaine.sem-encre .sem-detail{color:#CFE3D8!important;font-size:15px!important}
-.acc-affiche .bloc-semaine.sem-encre .sem-sortie{margin-top:2px;padding:5px 11px!important;background:transparent!important;color:#FFFFFF!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.acc-affiche .bloc-semaine.sem-encre .sem-detail{color:#47695F!important;font-size:15px!important}
+.acc-affiche .bloc-semaine.sem-encre .sem-sortie{margin-top:2px;padding:5px 11px!important}
 .acc-affiche .bloc-semaine.sem-encre .carte.blanche>svg{margin-top:2px}
+/* Ta semaine, pile (7 décembre) : la carte de l'action, claire, sur les bords des actions suivantes ; flèches et points de position */
+.sem-pile{position:relative;margin:6px -8px 16px}
+.sem-carte{position:relative;z-index:2;display:flex;align-items:center;padding:12px 0;border-radius:16px;background:#FFFFFF;color:#10312B}
+.sem-carte .carte.blanche{flex:1;min-width:0}
+.sem-fleche{flex:none;align-self:stretch;display:grid;place-items:center;width:40px;min-height:44px;padding:0;border:0;background:none;color:#10312B;cursor:pointer}
+.sem-fleche[aria-disabled="true"]{opacity:.25;cursor:default}
+.sem-carte[data-seule="oui"]{padding:14px 16px}
+.sem-carte[data-seule="oui"] .sem-fleche{display:none}
+.sem-couche{position:absolute;z-index:1;left:12px;right:12px;bottom:-7px;height:24px;border-radius:0 0 14px 14px;background:#B9CCC4}
+.sem-couche+.sem-couche{z-index:0;left:24px;right:24px;bottom:-14px;background:#6E8D84}
+.sem-points{justify-content:center;align-items:center;gap:6px;padding:2px 0 4px}
+.sem-points span{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.45)}
+.sem-points span[data-actif="oui"]{width:22px;background:#FFFFFF}
 .acc-affiche .bloc-semaine.sem-encre .sem-boutons{align-items:center;gap:2px!important;margin-top:4px}
 .acc-affiche .bloc-semaine.sem-encre .sem-fait{flex:none!important;margin-right:auto;padding:0 22px!important}
 .acc-affiche .bloc-semaine.sem-encre .sem-autre,.acc-affiche .bloc-semaine.sem-encre .sem-non{flex:none!important;padding:0 10px!important;background:transparent!important;box-shadow:none!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px}
@@ -380,7 +393,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="recherche" style="display: {{ montrerRecherche }}">
 <svg aria-hidden="true" class="recherche-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.500 16.500L21 21"></path></svg>
-<input id="recherche" type="text" role="searchbox" enterkeyhint="search" aria-label="Un mot, un sujet ou une phrase entendue" value="{{ mots }}" onChange="{{ ecrire }}" placeholder="Un mot, un sujet ou une phrase entendue" autocomplete="off" class="champ cherche">
+<input id="recherche" type="text" role="searchbox" enterkeyhint="search" aria-label="Un mot, un sujet ou une phrase entendue" value="{{ mots }}" onChange="{{ ecrire }}" placeholder="Un mot ou une phrase entendue" autocomplete="off" class="champ cherche">
 <button type="button" onClick="{{ effacer }}" aria-label="{{ ariaEffacer }}" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 
@@ -403,9 +416,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #FFFFFF; text-underline-offset: 3px">Changer d’avis →</a></div>
 <div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton jaune" style="align-self: flex-start"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
 <div style="{{ sugStyleCorps }}">
-<div class="sem-boite" style="position: relative">
-<span aria-hidden="true" style="{{ sugStylePile }}"></span>
-<a data-glisser href="{{ sugUrl }}" onClick="{{ sugOuvrir }}" draggable="false" class="carte blanche glissable">
+<div class="sem-boite sem-pile">
+<div data-glisser data-seule="{{ sugSeule }}" class="sem-carte glissable">
+<button type="button" class="sem-fleche" aria-label="Action précédente" aria-disabled="{{ sugPrecOff }}" onClick="{{ sugPrec }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<a href="{{ sugUrl }}" onClick="{{ sugOuvrir }}" draggable="false" class="carte blanche">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <span style="{{ sugStylePrevue }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F7A5E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prévue cette semaine</span><span class="sem-detail" style="{{ sugStyleTete }}">{{ sugTete }}</span>
 <span class="sem-titre" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em">{{ sugTitre }}</span>
@@ -413,12 +427,17 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </span>
 <span class="sem-sortie" style="{{ sugStyleSortie }}">{{ sugSortie }}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ sugStyleFleche }}"><path d="{{ sugTrace }}"></path></svg>
 </a>
+<button type="button" class="sem-fleche" aria-label="Action suivante" aria-disabled="{{ sugSuivOff }}" onClick="{{ sugSuiv }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<span aria-hidden="true" class="sem-couche" style="{{ sugStyleCouche1 }}"></span>
+<span aria-hidden="true" class="sem-couche" style="{{ sugStyleCouche2 }}"></span>
 </div>
 <div class="sem-boutons" style="{{ sugStyleBoutons }}">
 <button type="button" class="sem-fait" onClick="{{ sugFait }}" style="{{ sugStyleFait }}">{{ sugLibelleFait }}</button>
 <button type="button" class="sem-autre" data-une-autre aria-label="{{ sugAriaAutre }}" onClick="{{ sugAutre }}" style="{{ sugStyleUneAutre }}">{{ sugLibelleAutre }}</button>
 <button type="button" class="sem-non" aria-label="Retirer cette action de ma semaine" onClick="{{ sugNon }}" style="{{ sugStyleNon }}">Retirer</button>
 </div>
+<div class="sem-points" role="img" aria-label="{{ sugPosition }}" style="{{ sugStylePoints }}"><sc-for list="{{sugPoints}}" as="p" hint-placeholder-count="4"><span data-actif="{{ p.actif }}"></span></sc-for></div>
 <a href="Reglages.dc.html" style="{{ sugStyleRappel }}">Active les rappels pour ne pas perdre le fil <span aria-hidden="true">→</span></a>
 </div>
 </div>
@@ -2462,6 +2481,8 @@ var liste = CAT.map(function (a, i) { return [a, cle(a, i)]; }).filter(function 
 var c = CAT.filter(function (a) { return a.id === o.courant && ok(a) && prevu(a); })[0] || liste[0] || null;
 if (c && c.id !== o.courant) { o.courant = c.id; o.vu = auj; try { window.memoireDemo.setItem('osm-suivi', JSON.stringify(o)); } catch (e) {} }
 var retour = !!(c && o.vu && o.vu < auj);
+var ic = c ? liste.indexOf(c) : -1, nb = liste.length;
+var aller = function (j) { var p = self.suivi(); p.courant = liste[j].id; p.vu = auj; self.garderSuivi(p); };
 var prevue = !retour && !!(c && (o.gardes || {})[c.id] >= debutSemaine);
 var suite = function (n) { var p = self.suivi(); n(p); p.courant = ''; self.garderSuivi(p); };
 var pilule = 'min-height:44px;padding:0 6px;border:0;border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;line-height:1.1;cursor:pointer;';
@@ -2472,7 +2493,17 @@ versHebdo: function () { try { window.memoireDemo.removeItem('osm-hebdo-depuis')
 sugTete: retour ? 'La dernière fois, tu voulais :' : '',
 sugStylePrevue: 'align-self:flex-start;margin-bottom:3px;padding:3px 10px 3px 8px;border-radius:999px;background:#E6F3EA;color:#10312B;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;align-items:center;gap:5px;display:none',
 sugStyleTete: 'font-size:14px;line-height:1.2;color:#47695F;display:' + (retour ? 'block' : 'none'),
-sugTemps: aRedemander ? '' : (enPause ? 'pause cette semaine' : (r.dureeNom || noms[temps]) + ' à consacrer'),
+sugTemps: aRedemander ? '' : (enPause ? 'pause cette semaine' : (c ? nb + (nb > 1 ? ' actions, ' : ' action, ') : '') + (r.dureeNom || noms[temps]) + ' à consacrer'),
+sugSeule: nb > 1 ? 'non' : 'oui',
+sugPrecOff: ic > 0 ? 'false' : 'true',
+sugSuivOff: ic < nb - 1 ? 'false' : 'true',
+sugPrec: function () { if (ic > 0) aller(ic - 1); },
+sugSuiv: function () { if (ic < nb - 1) aller(ic + 1); },
+sugPosition: 'Action ' + (ic + 1) + ' sur ' + nb,
+sugPoints: liste.map(function (a, j) { return { actif: j === ic ? 'oui' : 'non' }; }),
+sugStylePoints: 'display:' + (nb > 1 ? 'flex' : 'none'),
+sugStyleCouche1: 'display:' + (nb > 1 ? 'block' : 'none'),
+sugStyleCouche2: 'display:' + (nb > 2 ? 'block' : 'none'),
 sugStyleTemps: 'flex:none;font-size:14px;line-height:1.2;color:#CFE3D8;display:' + (aRedemander ? 'none' : 'inline'),
 sugStyleQuestion: 'flex-direction:column;gap:8px;padding:2px 0 4px;display:' + (aRedemander ? 'flex' : 'none'),
 sugStyleEntete: 'min-height:30px;padding:0 2px;align-items:center;gap:8px;display:' + (aRedemander ? 'none' : 'flex'),
@@ -2491,8 +2522,7 @@ sugOuvrir: function () { if (c && c.page) { try { window.memoireDemo.setItem('os
 sugTrace: 'M5 12h14M13 6l6 6-6 6',
 sugSortie: c ? sortie(c.url) : '',
 sugStyleSortie: 'flex:none;display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(16, 49, 43, 0.09);color:#10312B;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;display:' + (c && c.url.indexOf('http') === 0 ? 'inline-block' : 'none'),
-sugStyleFleche: 'flex:none;display:' + (c && c.url.indexOf('http') === 0 ? 'none' : 'block'),
-sugStylePile: 'position:absolute;left:14px;right:14px;bottom:-7px;height:24px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(16,49,43,.10);display:none',
+sugStyleFleche: 'flex:none;display:' + ((c && c.url.indexOf('http') === 0) || nb > 1 ? 'none' : 'block'),
 sugStyleBoutons: 'display:' + (c ? 'flex' : 'none') + ';gap:8px',
 sugStyleFait: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:#FFCB3D;color:#10312B',
 sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
@@ -3280,6 +3310,13 @@ componentDidMount() {
 var el = document.querySelector('#tel [data-pages]') || document.querySelector('[data-pages]');
 if (el) el.scrollLeft = 0;
 }
+// À l'ouverture d'une ligne repliable, la ligne monte en haut de la page qui défile (7 décembre).
+amener(e) {
+var l = e && e.target && e.target.closest ? e.target.closest('button') : null;
+var z = l && l.closest('section');
+if (!z) return;
+setTimeout(function () { z.scrollTo({ top: z.scrollTop + l.getBoundingClientRect().top - z.getBoundingClientRect().top, behavior: 'smooth' }); }, 50);
+}
 choisir(objet) {
 var r = {};
 try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
@@ -3290,7 +3327,7 @@ renderVals() {
 var self = this, s = this.state;
 var montre = function (oui, style) { return 'display:' + (oui ? style || 'flex' : 'none'); };
 var liste = s.toutes ? SOURCES : SOURCES.slice(0, PREMIERES);
-var bascule = function (k) { return function () { self.setState({ ouvert: s.ouvert === k ? '' : k }); }; };
+var bascule = function (k) { return function (e) { var ouvre = s.ouvert !== k; self.setState({ ouvert: ouvre ? k : '' }); if (ouvre) self.amener(e); }; };
 var total = SOURCES.reduce(function (t, x) { return t + x[2]; }, 0);
 return {
 sourcesOuvert: s.ouvert === 'sources', signeSources: s.ouvert === 'sources' ? '−' : '+', basculerSources: bascule('sources'),
