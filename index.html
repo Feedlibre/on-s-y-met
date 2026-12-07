@@ -2989,7 +2989,10 @@ var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoin
 var android = /Android/i.test(ua);
 var installee = false;
 try { installee = window.matchMedia('(display-mode: standalone)').matches || n.standalone === true; } catch (e) {}
-return { os: ios ? 'iphone' : android ? 'android' : '', installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
+var nav = '';
+if (android) { var brave = false; try { brave = !!n.brave; } catch (e) {}
+nav = /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : brave ? 'brave' : /Chrome/.test(ua) && !/EdgA|OPR|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi/.test(ua) ? 'chrome' : 'autre'; }
+return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
 }
 function permission() {
 try { return 'Notification' in window ? Notification.permission : 'absente'; } catch (e) { return 'absente'; }
@@ -3000,7 +3003,12 @@ var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#47695F' : '#CFE3D8';
 var e = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
 else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre On s’y met depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
-else if (os === 'android' && !ap.installee) e = ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».'].concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
+else if (os === 'android' && !ap.installee) e = ({
+samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
+firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».'],
+autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
+}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
 else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les rappels », puis « Autoriser ».'];
 var p = s.perm || permission();
 var peutActiver = !sans && !ap.tierce && os && !(os === 'iphone' && !ap.installee);
@@ -3197,7 +3205,10 @@ var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoin
 var android = /Android/i.test(ua);
 var installee = false;
 try { installee = window.matchMedia('(display-mode: standalone)').matches || n.standalone === true; } catch (e) {}
-return { os: ios ? 'iphone' : android ? 'android' : '', installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
+var nav = '';
+if (android) { var brave = false; try { brave = !!n.brave; } catch (e) {}
+nav = /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : brave ? 'brave' : /Chrome/.test(ua) && !/EdgA|OPR|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi/.test(ua) ? 'chrome' : 'autre'; }
+return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
 }
 function permission() {
 try { return 'Notification' in window ? Notification.permission : 'absente'; } catch (e) { return 'absente'; }
@@ -3208,7 +3219,12 @@ var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#47695F' : '#CFE3D8';
 var e = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
 else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre On s’y met depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
-else if (os === 'android' && !ap.installee) e = ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».'].concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
+else if (os === 'android' && !ap.installee) e = ({
+samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
+firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».'],
+autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
+}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
 else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les rappels », puis « Autoriser ».'];
 var p = s.perm || permission();
 var peutActiver = !sans && !ap.tierce && os && !(os === 'iphone' && !ap.installee);
