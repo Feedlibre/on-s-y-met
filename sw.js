@@ -11,6 +11,7 @@ self.addEventListener('push', function (e) {
     icon: 'icone-180.png',
     badge: 'badge.png',
     tag: d.tag || 'rappel',
+    renotify: true,
     data: { url: d.url || './index.html#Hebdo' }
   }));
 });
