@@ -302,7 +302,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche .bloc-semaine .carte{border-radius:0}
 .acc-affiche-section{flex:none;flex-direction:column;gap:8px}
 .acc-affiche-tete{display:flex;align-items:center;justify-content:space-between}
-.acc-affiche-tout{margin:-10px -8px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#10312B;text-underline-offset:3px}
+.acc-affiche-tout{flex:none;margin:-10px -8px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;color:#10312B;text-decoration:none}
+.acc-affiche-tout>span:first-child{text-decoration:underline;text-underline-offset:3px}
+.acc-affiche-tout.sur-fonce{color:#FFFFFF}
 .acc-affiche-fil{margin:0 -20px;padding:0 20px;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;scrollbar-width:none}
 .acc-affiche-colonne{flex:none;width:236px;scroll-snap-align:start}
 .acc-affiche-article{min-height:44px;padding-top:8px;border-top:4px solid #10312B;color:#10312B;text-decoration:none;display:flex;flex-direction:column;gap:4px}
@@ -325,7 +327,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche .bloc-semaine.sem-encre .sem-tete{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .acc-affiche .bloc-semaine.sem-encre .sem-temps{display:block!important}
 .acc-affiche .bloc-semaine.sem-encre .sem-temps::first-letter{text-transform:uppercase}
-.acc-affiche .bloc-semaine.sem-encre .sem-tout{flex:none;white-space:nowrap;gap:5px}
 .acc-affiche .bloc-semaine.sem-encre .carte.blanche{min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:#10312B;align-items:flex-start}
 .acc-affiche .bloc-semaine.sem-encre .sem-titre{font-size:21px!important;letter-spacing:-.015em!important}
 .acc-affiche .bloc-semaine.sem-encre .sem-detail{color:#47695F!important;font-size:15px!important}
@@ -408,7 +409,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="{{ sugStyleEntete }}">
 <span class="sem-tete"><h2 class="titre-section">Ta semaine</h2>
 <span class="sem-temps" style="{{ sugStyleTemps }}">{{ sugTemps }}</span></span>
-<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" class="sem-tout" style="margin: -12px -8px -12px auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir <span aria-hidden="true" style="text-decoration: none">→</span></a>
+<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" class="acc-affiche-tout sur-fonce"><span>Tout voir</span><span aria-hidden="true">→</span></a>
 </div>
 <div style="{{ sugStyleQuestion }}">
 <div class="acc-affiche-question"><span class="acc-affiche-q-texte"><span class="acc-affiche-q-titre">Prépare ta semaine</span><span style="font-size: 15px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span></span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="gap: 6px">Commencer <span aria-hidden="true">→</span></a></div>
@@ -445,7 +446,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div class="acc-affiche-section" style="display: {{ accueil }}">
 <div class="acc-affiche-tete">
 <h2 class="titre-section">Actualité</h2>
-<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" class="acc-affiche-tout">Tout voir</a>
+<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" class="acc-affiche-tout"><span>Tout voir</span><span aria-hidden="true">→</span></a>
 </div>
 <div data-defile="" role="list" aria-label="Les cinq derniers articles" tabindex="0" class="acc-affiche-fil">
 <sc-for list="{{articles}}" as="a" hint-placeholder-count="5">
