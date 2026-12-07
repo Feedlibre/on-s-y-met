@@ -318,6 +318,22 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche-grille .tuile:nth-child(6){background:#10312B;color:#FFFFFF}
 .acc-affiche .carte.avec-bouton{border-radius:0;background:#FFFFFF;--fond-proche:#E6F3EA}
 @media (max-width:389px){.acc-affiche-nombre{font-size:60px}.acc-affiche-reste{font-size:20px}.acc-affiche .tuile{padding:6px 10px;gap:8px}.acc-affiche .tuile-titre{font-size:15px}}
+
+/* Ta semaine, proposition « encre » (7 décembre) : sans boîte, sous un filet blanc, boutons texte. */
+.acc-affiche .bloc-semaine.sem-encre .sem-tete{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.acc-affiche .bloc-semaine.sem-encre .sem-temps{display:block!important}
+.acc-affiche .bloc-semaine.sem-encre .sem-temps::first-letter{text-transform:uppercase}
+.acc-affiche .bloc-semaine.sem-encre .sem-tout{flex:none;white-space:nowrap;gap:5px}
+.acc-affiche .bloc-semaine.sem-encre .carte.blanche{min-height:0;padding:12px 0 4px;border-top:4px solid #FFFFFF;border-radius:0;background:transparent;color:#FFFFFF;align-items:flex-start}
+.acc-affiche .bloc-semaine.sem-encre .sem-titre{font-size:21px!important;letter-spacing:-.015em!important}
+.acc-affiche .bloc-semaine.sem-encre .sem-detail{color:#CFE3D8!important;font-size:15px!important}
+.acc-affiche .bloc-semaine.sem-encre .sem-sortie{margin-top:2px;padding:5px 11px!important;background:transparent!important;color:#FFFFFF!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.acc-affiche .bloc-semaine.sem-encre .carte.blanche>svg{margin-top:2px}
+.acc-affiche .bloc-semaine.sem-encre .sem-boutons{align-items:center;gap:2px!important;margin-top:4px}
+.acc-affiche .bloc-semaine.sem-encre .sem-fait{flex:none!important;margin-right:auto;padding:0 22px!important}
+.acc-affiche .bloc-semaine.sem-encre .sem-autre,.acc-affiche .bloc-semaine.sem-encre .sem-non{flex:none!important;padding:0 10px!important;background:transparent!important;box-shadow:none!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px}
+.acc-affiche .bloc-semaine.sem-encre .sem-non{margin-right:-10px}
+@media (max-width:389px){.acc-affiche .bloc-semaine.sem-encre .sem-fait{padding:0 16px!important}.acc-affiche .bloc-semaine.sem-encre .sem-autre,.acc-affiche .bloc-semaine.sem-encre .sem-non{padding:0 7px!important}.acc-affiche .bloc-semaine.sem-encre .sem-non{margin-right:-7px}}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -350,12 +366,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div style="flex: none; display: {{ accueil }}"><h1 class="acc-affiche-titre"><span class="acc-affiche-plus">Plus que </span><span class="acc-affiche-nombre">{{ semainesAvantVote }}</span><span class="acc-affiche-reste"> {{ motSemaines }} avant le premier tour, le 18 avril.</span></h1></div>
 </div>
-<div class="bloc-semaine" style="display: {{ accueil }}">
+<div class="bloc-semaine sem-encre lib-court" style="display: {{ accueil }}">
 <div style="{{ sugStyleEntete }}">
-<h2 class="titre-section">Ta semaine</h2>
-<span style="{{ sugStyleTemps }}">{{ sugTemps }}</span>
-
-<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" style="margin: -12px -8px -12px auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir</a>
+<span class="sem-tete"><h2 class="titre-section">Ta semaine</h2>
+<span class="sem-temps" style="{{ sugStyleTemps }}">{{ sugTemps }}</span></span>
+<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" class="sem-tout" style="margin: -12px -8px -12px auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir <span aria-hidden="true" style="text-decoration: none">→</span></a>
 </div>
 <div style="{{ sugStyleQuestion }}">
 <div class="acc-affiche-question"><span class="acc-affiche-q-texte"><span class="acc-affiche-q-titre">Prépare ta semaine</span><span style="font-size: 15px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span></span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="gap: 6px">Commencer <span aria-hidden="true">→</span></a></div>
@@ -363,21 +378,21 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #FFFFFF; text-underline-offset: 3px">Changer d’avis →</a></div>
 <div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton jaune" style="align-self: flex-start"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
 <div style="{{ sugStyleCorps }}">
-<div style="position: relative">
+<div class="sem-boite" style="position: relative">
 <span aria-hidden="true" style="{{ sugStylePile }}"></span>
 <a data-glisser href="{{ sugUrl }}" onClick="{{ sugOuvrir }}" draggable="false" class="carte blanche glissable">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-<span style="{{ sugStylePrevue }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F7A5E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prévue cette semaine</span><span style="{{ sugStyleTete }}">{{ sugTete }}</span>
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em">{{ sugTitre }}</span>
-<span style="font-size: 14px; line-height: 1.3; color: #47695F">{{ sugDetail }}</span>
+<span style="{{ sugStylePrevue }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F7A5E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prévue cette semaine</span><span class="sem-detail" style="{{ sugStyleTete }}">{{ sugTete }}</span>
+<span class="sem-titre" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em">{{ sugTitre }}</span>
+<span class="sem-detail" style="font-size: 14px; line-height: 1.3; color: #47695F">{{ sugDetail }}</span>
 </span>
-<span style="{{ sugStyleSortie }}">{{ sugSortie }}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ sugStyleFleche }}"><path d="{{ sugTrace }}"></path></svg>
+<span class="sem-sortie" style="{{ sugStyleSortie }}">{{ sugSortie }}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ sugStyleFleche }}"><path d="{{ sugTrace }}"></path></svg>
 </a>
 </div>
-<div style="{{ sugStyleBoutons }}">
-<button type="button" onClick="{{ sugFait }}" style="{{ sugStyleFait }}">{{ sugLibelleFait }}</button>
-<button type="button" data-une-autre onClick="{{ sugAutre }}" style="{{ sugStyleUneAutre }}">{{ sugLibelleAutre }}</button>
-<button type="button" onClick="{{ sugNon }}" style="{{ sugStyleNon }}">Pas cette semaine</button>
+<div class="sem-boutons" style="{{ sugStyleBoutons }}">
+<button type="button" class="sem-fait" onClick="{{ sugFait }}" style="{{ sugStyleFait }}">{{ sugLibelleFait }}</button>
+<button type="button" class="sem-autre" data-une-autre aria-label="{{ sugAriaAutre }}" onClick="{{ sugAutre }}" style="{{ sugStyleUneAutre }}">{{ sugLibelleAutre }}</button>
+<button type="button" class="sem-non" aria-label="Retirer cette action de ma semaine" onClick="{{ sugNon }}" style="{{ sugStyleNon }}">Retirer</button>
 </div>
 <a href="Reglages.dc.html" style="{{ sugStyleRappel }}">Active les rappels pour ne pas perdre le fil <span aria-hidden="true">→</span></a>
 </div>
@@ -2452,7 +2467,7 @@ versHebdo: function () { try { window.memoireDemo.removeItem('osm-hebdo-depuis')
 sugTete: retour ? 'La dernière fois, tu voulais :' : '',
 sugStylePrevue: 'align-self:flex-start;margin-bottom:3px;padding:3px 10px 3px 8px;border-radius:999px;background:#E6F3EA;color:#10312B;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;align-items:center;gap:5px;display:none',
 sugStyleTete: 'font-size:14px;line-height:1.2;color:#47695F;display:' + (retour ? 'block' : 'none'),
-sugTemps: aRedemander ? '' : '· ' + (enPause ? 'pause' : r.dureeNom || noms[temps]),
+sugTemps: aRedemander ? '' : (enPause ? 'pause cette semaine' : (r.dureeNom || noms[temps]) + ' à consacrer'),
 sugStyleTemps: 'flex:none;font-size:14px;line-height:1.2;color:#CFE3D8;display:' + (aRedemander ? 'none' : 'inline'),
 sugStyleQuestion: 'flex-direction:column;gap:8px;padding:2px 0 4px;display:' + (aRedemander ? 'flex' : 'none'),
 sugStyleEntete: 'min-height:30px;padding:0 2px;align-items:center;gap:8px;display:' + (aRedemander ? 'none' : 'flex'),
@@ -2477,7 +2492,8 @@ sugStyleBoutons: 'display:' + (c ? 'flex' : 'none') + ';gap:8px',
 sugStyleFait: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:#FFCB3D;color:#10312B',
 sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
 sugLibelleFait: retour ? 'Oui, fait' : 'C’est fait',
-sugLibelleAutre: retour ? 'Pas encore' : 'Une autre',
+sugLibelleAutre: retour ? 'Pas encore' : 'Plus tard',
+sugAriaAutre: retour ? 'Pas encore, je la garde' : 'Plus tard, montre-moi l’action suivante',
 sugFait: function () { suite(function (p) { p.faits[c.id] = auj; p.file = p.file.filter(function (x) { return x !== c.id; }); }); },
 sugAutre: function () { if (retour) { var p = self.suivi(); p.vu = auj; self.garderSuivi(p); } else suite(function (p) { p.file = p.file.filter(function (x) { return x !== c.id; }).concat([c.id]); }); },
 sugNon: function () { suite(function (p) { p.plusTard = p.plusTard || {}; p.plusTard[c.id] = auj; if (p.gardes) delete p.gardes[c.id]; }); },
