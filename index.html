@@ -610,9 +610,31 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <p class="feuille-note en-tete">Chaque compte s’ouvre sur {{ reseau }} ↗</p>
 <div class="articles">
 <sc-for list="{{comptes}}" as="c" hint-placeholder-count="8">
-<a class="article" href="{{ c.url }}"><span class="article-corps"><span class="article-source">{{ c.detail }}</span><span class="article-titre">{{ c.nom }}</span></span></a>
+<div class="article">
+<a class="article-lien" href="{{ c.url }}"><span class="article-source">{{ c.detail }}</span><span class="article-titre">{{ c.nom }}</span></a>
+<button type="button" onClick="{{ c.g.ouvrir }}" aria-label="{{ c.g.aria }}" class="bouton-proche" data-pris="{{ c.g.pris }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.g.trace }}"></path></svg></button>
+</div>
 </sc-for>
 <div class="articles-fin"><a class="proposer" href="Proposer.dc.html" onClick="{{ proposer }}"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer un compte</a></div>
+</div>
+</div>
+<div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
+<div class="panneau">
+<h2 class="panneau-titre">Pour qui ?</h2>
+<p class="panneau-texte">{{ panneau.titre }}</p>
+<div class="deux-colonnes">
+<button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
+</sc-for>
+</div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
+<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
+<div class="deux-colonnes">
+<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
+</div>
 </div>
 </div>
 </div></template>
@@ -2825,7 +2847,74 @@ E["Suivre"]=(function(){
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { reseau: 'Instagram' };
+this.state = { reseau: 'Instagram', choisi: null };
+}
+cleListe() { return 'on-s-y-met-a-lui-dire'; }
+lireListe() {
+try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
+try { if (window.aLuiDire) return window.aLuiDire; } catch (e) {}
+return [
+{ pour: 'n', id: 'RSA', titre: '560 000 foyers ont droit au RSA et ne le perçoivent pas.', source: 'Drees, mai 2026', url: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021', limite: 'Limite : C’est une estimation, pour la fin 2021. Seuls les logements ordinaires de France métropolitaine sont comptés.', dit: false },
+{ pour: 'n', id: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', titre: '43 % des ménages vivent dans un logement subventionné', source: 'Vienne, Autriche', url: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', limite: 'Limite : les loyers moyens ont augmenté d’un tiers depuis 2015. Article de 2024.', dit: false },
+{ pour: 't', id: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', titre: 'Quand le RN avance ses pions dans l’opposition', source: 'On a déjà essayé', url: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', dit: false }
+];
+}
+ecrireListe(liste) {
+try { window.aLuiDire = liste; } catch (e) {}
+try { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(liste)); } catch (e) {}
+try { window.dispatchEvent(new Event('a-lui-dire')); } catch (e) {}
+this.setState({ liste: liste });
+}
+componentDidMount() {
+var self = this;
+this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
+try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
+}
+componentWillUnmount() {
+try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); } catch (e) {}
+}
+garder(x) {
+var self = this;
+var pris = this.lireListe().some(function (l) { return l.id === x.id; });
+return {
+ouvrir: function () { self.setState({ choisi: x }); },
+aria: (pris ? 'Dans une liste. Changer pour qui : ' : 'En parler à un proche : ') + x.titre,
+trace: pris ? 'M5 12.500l4.500 4.500L19 7.500' : 'M15 20v-1.500a4 4 0 0 0-4-4H6.500a4 4 0 0 0-4 4V20M8.750 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM19 8v6M22 11h-6',
+pris: pris ? 'oui' : 'non'
+};
+}
+panneau() {
+var self = this;
+var x = this.state.choisi;
+var liste = this.lireListe();
+return {
+style: 'display:' + (x ? 'flex' : 'none'),
+lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+titre: x ? x.titre : '',
+fermer: function () { self.setState({ choisi: null }); },
+touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
+return {
+nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
+choisir: function () {
+if (!x) return;
+self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
+}
+};
+})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
+var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
+return {
+nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
+choisir: function () {
+if (!x) return;
+self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
+}
+};
+})
+};
 }
 renderVals() {
 var self = this;
@@ -2865,7 +2954,8 @@ var actif = nom === reseau;
 return { nom: nom, actif: actif, choisir: function () { self.setState({ reseau: nom }); } };
 }),
 reseau: reseau,
-comptes: comptes[reseau]
+panneau: this.panneau(),
+comptes: comptes[reseau].map(function (c) { return Object.assign({}, c, { g: self.garder({ id: c.url, titre: c.nom, source: c.detail + ', ' + reseau, url: c.url }) }); })
 };
 }
 }
