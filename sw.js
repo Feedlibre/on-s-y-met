@@ -9,7 +9,7 @@ self.addEventListener('push', function (e) {
   e.waitUntil(self.registration.showNotification(d.titre || 'Ta semaine commence', {
     body: d.texte || 'Ton temps, tes envies, puis tes actions.',
     icon: 'icone-180.png',
-    badge: 'icone-180.png',
+    badge: 'badge.png',
     tag: d.tag || 'rappel',
     data: { url: d.url || './index.html#Hebdo' }
   }));
