@@ -697,6 +697,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="display: flex; flex-direction: column; gap: 10px"><h2 class="titre-section">Ta semaine</h2>
 <a href="Hebdo.dc.html" onClick="{{ resumeSemaine.changer }}" aria-label="{{ resumeSemaine.aria }}" class="carte"><span class="carte-corps"><span class="carte-titre">{{ resumeSemaine.texte }}</span></span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeSemaine.action }}</span></a>
 </div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="titre-section">Recommencer</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">Efface sur ce téléphone tes réglages, tes proches et tes listes, puis rouvre l’appli comme à ta première visite.</p>
+<button type="button" onClick="{{ recommencer.demander }}" class="bouton trait" style="display: {{ recommencer.styleBouton }}">Tout effacer</button>
+<div style="display: {{ recommencer.styleConfirmer }}; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4">Tout ce que tu as noté dans l’appli sera perdu.</p>
+<div class="deux-colonnes"><button type="button" onClick="{{ recommencer.annuler }}" class="bouton trait">Annuler</button><button type="button" onClick="{{ recommencer.effacer }}" class="bouton rouge">Effacer</button></div>
+</div>
+</div>
 </div>
 
 <div style="{{ styleRappels }}">
@@ -3084,7 +3091,7 @@ styleStatut: 'margin:0;font-size:14px;line-height:1.4;color:' + doux + ';display
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { onglet: 'regler', os: '', perm: '', msg: '' };
+this.state = { onglet: 'regler', os: '', perm: '', msg: '', confirmer: false };
 }
 componentDidMount() {
 var self = this;
@@ -3095,6 +3102,20 @@ try { window.addEventListener('installable', this.suivreInstall); } catch (e) {}
 }
 componentWillUnmount() {
 try { window.removeEventListener('installable', this.suivreInstall); } catch (e) {}
+}
+// Recommencer (7 décembre) : la mémoire de l'appli sur ce téléphone, l'abonnement aux rappels, les caches, puis Bienvenue.
+toutEffacer() {
+var rouvrir = function () {
+try { window.memoireDemo.clear(); window.sessionStorage.clear(); } catch (e) {}
+var adresse = window.location.href.split('#')[0].split('?')[0];
+try { if (window.top === window) adresse += '?r=' + Date.now(); } catch (e) {}
+window.location.replace(adresse);
+};
+var attente = [];
+try { attente.push(navigator.serviceWorker.getRegistration().then(function (r) { return r && r.pushManager.getSubscription(); }).then(function (a) { return a && a.unsubscribe(); })); } catch (e) {}
+try { attente.push(window.caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return window.caches.delete(n); })); })); } catch (e) {}
+Promise.all(attente.map(function (p) { return p.catch(function () {}); })).then(rouvrir, rouvrir);
+setTimeout(rouvrir, 1500);
 }
 lireReglages() {
 var r = {};
@@ -3119,6 +3140,13 @@ return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, t
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', ''); } catch (e) {} },
 onglets: [['regler', 'Régler'], ['rappels', 'Rappels'], ['decouvrir', 'Découvrir']].map(function (x) { return { nom: x[1], actif: s.onglet === x[0], choisir: function () { self.setState({ onglet: x[0] }); } }; }),
 styleRegler: bloc + (s.onglet === 'regler' ? 'flex' : 'none'),
+recommencer: {
+styleBouton: s.confirmer ? 'none' : 'flex',
+styleConfirmer: s.confirmer ? 'flex' : 'none',
+demander: function () { self.setState({ confirmer: true }); },
+annuler: function () { self.setState({ confirmer: false }); },
+effacer: function () { self.toutEffacer(); }
+},
 styleRappels: bloc + (s.onglet === 'rappels' ? 'flex' : 'none'),
 styleDecouvrir: bloc.replace('gap:18px', 'gap:0') + (s.onglet === 'decouvrir' ? 'flex' : 'none'),
 facons: this.choixDe('facon', [['seul', 'Plutôt seul·e, à mon rythme'], ['autres', 'En rencontrant d’autres gens comme moi'], ['militants', 'Avec les militants de La France insoumise']]),
