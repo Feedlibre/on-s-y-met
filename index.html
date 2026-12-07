@@ -181,7 +181,7 @@ button.rond{padding:0;border:0;font-family:inherit;cursor:pointer}
 /* Panneau du bas (« Pour qui ? », « En parler à qui ? ») : voile sombre, feuille blanche, choix des proches. */
 .voile{position:absolute;inset:0;z-index:2;flex-direction:column;justify-content:flex-end;background:rgba(16,49,43,.62)}
 .voile-fermer{flex:1;min-height:60px;border:0;background:transparent;cursor:pointer}
-.panneau{display:flex;flex-direction:column;gap:14px;padding:26px 20px 24px;border-radius:34px 34px 0 0;background:#FFFFFF;color:#10312B}
+.panneau{display:flex;flex-direction:column;gap:14px;padding:26px 20px 24px;border-radius:34px 34px 0 0;background:#FFFFFF;color:#10312B;box-sizing:border-box;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain}
 .panneau-titre{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em}
 .panneau-texte{margin:0;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .panneau-note{margin:0;font-size:14px;line-height:1.35}
@@ -952,11 +952,12 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <label for="message" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15">{{ titreMessage }}</label>
 <div style="{{ styleSujets }}"><p id="titre-sujets" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; color: #47695F">De quoi lui parler ?</p><div role="group" aria-labelledby="titre-sujets" class="sujets"><sc-for list="{{sujets}}" as="m" hint-placeholder-count="3"><button type="button" class="sujet" aria-pressed="{{ m.actif }}" onClick="{{ m.choisir }}"><span aria-hidden="true" class="sujet-rond"></span><span class="sujet-texte">{{ m.nom }}</span></button></sc-for></div></div>
 <div role="alert" style="{{ styleRemplacer }}"><p style="margin: 0; font-size: 14px; line-height: 1.35">{{ texteRemplacer }}</p><div style="display: flex; gap: 8px"><button type="button" onClick="{{ confirmerRemplacer }}" style="flex: 1; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: #10312B; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Remplacer</button><button type="button" onClick="{{ garderMessage }}" style="flex: 1; min-height: 44px; padding: 0 14px; border: 1px solid #10312B; border-radius: 999px; background: transparent; color: #10312B; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Garder le mien</button></div></div>
-<textarea id="message" aria-describedby="aide-message" value="{{ message }}" onChange="{{ ecrire }}" rows="4" class="champ"></textarea>
+<textarea id="message" aria-describedby="aide-message" value="{{ message }}" onChange="{{ ecrire }}" rows="{{ lignesMessage }}" class="champ"></textarea>
 <p id="aide-message" style="margin: 0; font-size: 14px; line-height: 1.35; color: #47695F">Modifie-le à ta façon avant de l’envoyer.</p>
 <div style="{{ styleBoutonsMessage }}">
-<button type="button" class="bouton jaune etire">Ouvrir ma messagerie</button>
+<button type="button" data-envoyer onClick="{{ envoyer }}" class="bouton jaune etire">Ouvrir ma messagerie</button>
 </div>
+<p role="status" style="margin: 0; font-size: 14px; line-height: 1.35; color: #47695F">{{ texteEnvoi }}</p>
 </div>
 <div data-guide-fiche style="flex: none; display: flex; flex-direction: column; gap: 16px">
 <button type="button" onClick="{{ basculerGuide }}" aria-expanded="{{ guideOuvert }}" style="box-sizing: border-box; width: 100%; min-height: 52px; padding: 14px 0 4px; border: 0; border-top: 1px solid #B9D3C9; background: transparent; color: #10312B; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15; text-align: left; display: flex; align-items: center; gap: 12px; cursor: pointer"><span style="flex: 1; min-width: 0">Conseils pour la conversation</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheGuide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
@@ -2291,7 +2292,7 @@ f.titre.forEach(function (b) { t = Math.max(t, test(b)); });
 f.reste.forEach(function (b) { r = Math.max(r, test(b)); });
 return Math.max(t, r * ('cerp'.indexOf(f.source) >= 0 ? 0.95 : 0.6));
 }
-var FAMILLES = ["assistanat assisté assistés aides allocation allocations allocs RSA CAF minima", "chômage chômeur chômeurs emploi emplois bosser", "travail travailler travailleurs bosser emploi salariés", "mérite mériter méritocratie effort", "riches milliardaires ultra-riches fortune fortunes ISF patrimoine Zucman", "impôts impôt taxe taxes taxer fiscal fiscale fiscalité imposition", "immigration immigré immigrés migrant migrants migrations étranger étrangers réfugiés exilés AME", "insécurité délinquance délinquants crime criminalité police", "police policiers flics", "justice prison prisons juges laxisme", "dette déficit faillite budget", "désinformation fake rumeurs", "RN FN Pen Bardella Zemmour Reconquête", "retraite retraites pension pensions", "Europe européen européenne UE Bruxelles", "Ukraine Russie Poutine", "laïcité laïque religion voile", "islam musulman musulmans islamophobie", "antisémitisme antisémite juifs", "salaire salaires SMIC rémunération", "médias journalistes presse télévision", "hôpital hôpitaux soignants infirmiers", "école écoles enseignants professeurs", "écologie écologique climat climatique environnement réchauffement", "pauvres pauvreté précarité précaires misère", "entreprises entreprise patrons PME", "logement loyers HLM", "agriculteurs agriculture paysans", "nucléaire énergie électricité", "racisme raciste discriminations", "féminisme femmes sexisme", "voter abstention inscription procuration électeurs"].map(function (g) { return decouper(g).map(racine); });
+var FAMILLES = ["égalité égalités inégalité inégalités inégal inégale inégaux", "assistanat assisté assistés aides allocation allocations allocs RSA CAF minima", "chômage chômeur chômeurs emploi emplois bosser", "travail travailler travailleurs bosser emploi salariés", "mérite mériter méritocratie effort", "riches milliardaires ultra-riches fortune fortunes ISF patrimoine Zucman", "impôts impôt taxe taxes taxer fiscal fiscale fiscalité imposition", "immigration immigré immigrés migrant migrants migrations étranger étrangers réfugiés exilés AME", "insécurité délinquance délinquants crime criminalité police", "police policiers flics", "justice prison prisons juges laxisme", "dette déficit faillite budget", "désinformation fake rumeurs", "RN FN Pen Bardella Zemmour Reconquête", "retraite retraites pension pensions", "Europe européen européenne UE Bruxelles", "Ukraine Russie Poutine", "laïcité laïque religion voile", "islam musulman musulmans islamophobie", "antisémitisme antisémite juifs", "salaire salaires SMIC rémunération", "médias journalistes presse télévision", "hôpital hôpitaux soignants infirmiers", "école écoles enseignants professeurs", "écologie écologique climat climatique environnement réchauffement", "pauvres pauvreté précarité précaires misère", "entreprises entreprise patrons PME", "logement loyers HLM", "agriculteurs agriculture paysans", "nucléaire énergie électricité", "racisme raciste discriminations", "féminisme femmes sexisme", "voter abstention inscription procuration électeurs"].map(function (g) { return decouper(g).map(racine); });
 var EXPRESSIONS = {"extreme droite": "RN", "rassemblement national": "RN", "fake news": "désinformation", "fausses informations": "désinformation", "union europeenne": "Europe", "pouvoir achat": "salaire", "services publics": "fonctionnaires hôpital école", "aides sociales": "assistanat", "minima sociaux": "assistanat"};
 var VOCA = null;
 function vocabulaire() {
@@ -2310,7 +2311,7 @@ return d[b.length];
 function corriger(m) {
 if (m.length < 5) return m;
 var max = m.length >= 8 ? 2 : 1, mieux = m, d0 = max + 1;
-vocabulaire().forEach(function (b) { var d = ecart(m, b, max); if (d < d0) { d0 = d; mieux = b; } });
+vocabulaire().forEach(function (b) { if (b.charAt(0) !== m.charAt(0)) return; var d = ecart(m, b, max); if (d > 1 && b.slice(0, 2) !== m.slice(0, 2)) return; if (d < d0) { d0 = d; mieux = b; } });
 return mieux;
 }
 function connu(m) { return VIDES[m] || famille(m).length > 0 || FICHES.some(function (f) { return poids(m, f, false) > 0 || poids(m, f, true) > 0; }); }
@@ -3302,13 +3303,17 @@ constructor(props) {
 super(props);
 this.nettoyer();
 this.state = { propos: {}, remplacer: null, direOuvert: null, partie: 'proches', choix: null, textes: {}, idee: '', vue: 'preparer', temps: 'avant', situation: null, emotion: null, guideOuvert: false, ajout: false, nouveauPrenom: '', nouvelleEtape: 'Prendre des nouvelles', erreurAjout: '', retrait: false, recits: this.lireObjet('osm-recits'), touche: this.lireObjet('osm-touche') };
+var gardes = this.lireObjet('osm-messages');
+Object.keys(gardes).forEach(function (k) { var g = gardes[k] || {}; if (typeof g.texte === 'string') this.state.textes[k] = g.texte; if (typeof g.sujet === 'string') this.state.propos[k] = g.sujet; }, this);
 }
 cleListe() { return 'on-s-y-met-a-lui-dire'; }
 // Mes proches (5 décembre) : la liste est gardée sur le téléphone (osm-proches). Sans liste gardée : les quatre exemples sur la toile,
 // une liste vide sur le téléphone (window.osmProchesVide, posé par construit_mobile.py).
 exemples() { return [{ id: 'n', prenom: 'Jeanne', etape: "Vérifier l'inscription" }, { id: 't', prenom: 'Malik', etape: 'Prévoir une procuration' }, { id: 'i', prenom: 'Inès', etape: 'Choisir une heure pour voter' }, { id: 'k', prenom: 'Karim', etape: 'Prendre des nouvelles' }]; }
 etapes() { return ["Vérifier l'inscription", 'Prévoir une procuration', 'Choisir une heure pour voter', 'Prendre des nouvelles']; }
-messageEtape(etape, p) {
+insecable(x) { return String(x).replace(/(\d) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/g, '$1\u00a0$2').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»'); }
+messageEtape(etape, p) { return this.insecable(this.messageBrut(etape, p)); }
+messageBrut(etape, p) {
 if (etape === "Vérifier l'inscription") return 'Salut ' + p + ", l'inscription pour voter, c'est jusqu'au 12 mars. Si tu veux, on peut vérifier la tienne ensemble. Ça te dit ?";
 if (etape === 'Prévoir une procuration') return 'Salut ' + p + ', seras-tu là les 18 avril et 2 mai ? Sinon, on peut préparer une procuration.';
 if (etape === 'Choisir une heure pour voter') return 'Salut ' + p + ', tu penses aller voter à quelle heure le 18 avril ? On peut y aller ensemble.';
@@ -3329,7 +3334,7 @@ effacerAutres(ids) {
 var garde = ids.concat(['moi']);
 try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) { var l = JSON.parse(t) || [], f = l.filter(function (x) { return garde.indexOf(x.pour) >= 0; }); if (f.length !== l.length) { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(f)); try { window.aLuiDire = f; } catch (e) {} } } } catch (e) {}
 var self = this;
-['osm-touche', 'osm-recits'].forEach(function (c) { var o = self.lireObjet(c), change = false; Object.keys(o).forEach(function (k) { if (garde.indexOf(k) < 0) { delete o[k]; change = true; } }); if (change) self.ecrireObjet(c, o); });
+['osm-touche', 'osm-recits', 'osm-messages'].forEach(function (c) { var o = self.lireObjet(c), change = false; Object.keys(o).forEach(function (k) { if (garde.indexOf(k) < 0) { delete o[k]; change = true; } }); if (change) self.ecrireObjet(c, o); });
 }
 nettoyer() {
 this.effacerAutres(this.lireProches().map(function (p) { return p.id; }));
@@ -3338,6 +3343,8 @@ var o = this.lireObjet('osm-touche'), n = {}, change = false;
 Object.keys(o).forEach(function (k) { var x = o[k] || {}; if (x.texte) n[k] = { texte: x.texte }; if (!x.texte || Object.keys(x).length > 1) change = true; });
 if (change) this.ecrireObjet('osm-touche', n);
 }
+// le message modifié et le sujet choisi, par proche (7 décembre)
+garderMessages(t, q) { var o = {}; Object.keys(t).forEach(function (k) { o[k] = o[k] || {}; o[k].texte = t[k]; }); Object.keys(q).forEach(function (k) { o[k] = o[k] || {}; o[k].sujet = q[k]; }); this.ecrireObjet('osm-messages', o); }
 lireObjet(cle) { try { return JSON.parse(window.memoireDemo.getItem(cle) || '{}') || {}; } catch (e) { return {}; } }
 ecrireObjet(cle, o) { try { window.memoireDemo.setItem(cle, JSON.stringify(o)); } catch (e) {} }
 lireListe() {
@@ -3459,7 +3466,7 @@ var sujets = [];
 if (id !== 'moi') {
 sujets.push({ cle: 'etape', nom: personne.etape, texte: personne.message });
 miens.forEach(function (l) { if (l.dit || !l.url) return; var lien = String(l.url).indexOf('http') === 0 ? l.url : '';
-sujets.push({ cle: 'c-' + l.id, nom: l.titre, texte: "Salut " + personne.prenom + ", j'ai vu ça et j'ai pensé à toi : « " + l.titre + " »" + (l.source ? " (" + l.source + ")" : "") + (lien ? " " + lien : "") }); });
+sujets.push({ cle: 'c-' + l.id, nom: l.titre, texte: self.insecable("Salut " + personne.prenom + ", j'ai vu ça et j'ai pensé à toi : « " + l.titre + " »" + (l.source ? " (" + l.source + ")" : "") + (lien ? " " + lien : "")) }); });
 if (personne.etape !== 'Prendre des nouvelles') sujets.push({ cle: 'nouvelles', nom: 'Prendre des nouvelles', texte: "Salut " + personne.prenom + ", comment vas-tu ? J'aimerais bien qu'on se parle cette semaine." });
 }
 var choisi = sujets.filter(function (x) { return x.cle === (s.propos || {})[id]; })[0] || sujets[0] || { cle: '', texte: personne.message };
@@ -3521,7 +3528,7 @@ proches: proches.map(function (p) {
 var n = tout.filter(function (l) { return l.pour === p.id && !l.dit; }).length;
 return {
 prenom: p.prenom, etape: p.etape, initiale: p.prenom.charAt(0), styleHesite: 'padding:2px 9px;border-radius:999px;background:#FFCB3D;color:#10312B;font-size:12px;font-weight:700;line-height:1.3;display:none', nombre: n || '', ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
-choisir: function () { self.setState({ choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false, modif: false, situation: null, emotion: null, temps: 'avant' }); },
+choisir: function () { self.setState({ envoi: null, choix: p.id, idee: '', vue: 'preparer', guideOuvert: false, direOuvert: null, remplacer: null, retrait: false, ajout: false, modif: false, situation: null, emotion: null, temps: 'avant' }); },
 styleNombre: 'position:absolute;top:-8px;right:-4px;box-sizing:border-box;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #E6F3EA;font-size:14px;font-weight:700;line-height:26px;text-align:center;display:' + (n ? 'block' : 'none')
 };
 }),
@@ -3589,13 +3596,22 @@ ajouterIdee: noter,
 message: texteMessage,
 sujets: sujets.map(function (x) { return { nom: x.nom, actif: x.cle === choisi.cle && !modifie, choisir: function () {
   if (modifie) { self.setState({ remplacer: x.cle }); return; }
-  var p = Object.assign({}, s.propos); p[id] = x.cle; var t = Object.assign({}, s.textes); delete t[id]; self.setState({ propos: p, textes: t, remplacer: null }); } }; }),
+  var p = Object.assign({}, s.propos); p[id] = x.cle; var t = Object.assign({}, s.textes); delete t[id]; self.garderMessages(t, p); self.setState({ propos: p, textes: t, remplacer: null, envoi: null }); } }; }),
 styleSujets: 'flex-direction:column;gap:8px;display:' + (sujets.length > 1 ? 'flex' : 'none'),
 styleRemplacer: 'flex-direction:column;gap:8px;display:' + (attente ? 'flex' : 'none'),
 texteRemplacer: attente ? 'Remplacer ton message par celui sur « ' + attente.nom + ' » ?' : '',
-confirmerRemplacer: function () { var p = Object.assign({}, s.propos); p[id] = s.remplacer; var t = Object.assign({}, s.textes); delete t[id]; self.setState({ propos: p, textes: t, remplacer: null }); },
+confirmerRemplacer: function () { var p = Object.assign({}, s.propos); p[id] = s.remplacer; var t = Object.assign({}, s.textes); delete t[id]; self.garderMessages(t, p); self.setState({ propos: p, textes: t, remplacer: null, envoi: null }); },
 garderMessage: function () { self.setState({ remplacer: null }); },
-ecrire: function (e) { var n = Object.assign({}, s.textes); n[id] = e.target.value; self.setState({ textes: n }); }
+ecrire: function (e) { var n = Object.assign({}, s.textes); n[id] = e.target.value; self.garderMessages(n, s.propos); self.setState({ textes: n, envoi: null }); },
+lignesMessage: String(Math.max(4, Math.min(10, texteMessage.split('\n').reduce(function (n, l) { return n + Math.max(1, Math.ceil(l.length / 38)); }, 0)))),
+texteEnvoi: s.envoi === 'copie' ? 'Message copié. Colle-le dans ta messagerie.' : s.envoi === 'echec' ? 'Copie impossible. Sélectionne le message pour le copier.' : '',
+envoyer: function () {
+  var copier = function () {
+    var rate = function () { try { var c = document.getElementById('message'); c.focus(); c.select(); } catch (e) {} self.setState({ envoi: 'echec' }); };
+    try { navigator.clipboard.writeText(texteMessage).then(function () { self.setState({ envoi: 'copie' }); }, rate); } catch (e) { rate(); }
+  };
+  if (navigator.share) { navigator.share({ text: texteMessage }).then(function () { self.setState({ envoi: null }); }, function (e) { if (!e || e.name !== 'AbortError') copier(); }); } else copier();
+}
 };
 }
 }
@@ -3637,7 +3653,7 @@ f.titre.forEach(function (b) { t = Math.max(t, test(b)); });
 f.reste.forEach(function (b) { r = Math.max(r, test(b)); });
 return Math.max(t, r * ('cerp'.indexOf(f.source) >= 0 ? 0.95 : 0.6));
 }
-var FAMILLES = ["assistanat assisté assistés aides allocation allocations allocs RSA CAF minima", "chômage chômeur chômeurs emploi emplois bosser", "travail travailler travailleurs bosser emploi salariés", "mérite mériter méritocratie effort", "riches milliardaires ultra-riches fortune fortunes ISF patrimoine Zucman", "impôts impôt taxe taxes taxer fiscal fiscale fiscalité imposition", "immigration immigré immigrés migrant migrants migrations étranger étrangers réfugiés exilés AME", "insécurité délinquance délinquants crime criminalité police", "police policiers flics", "justice prison prisons juges laxisme", "dette déficit faillite budget", "désinformation fake rumeurs", "RN FN Pen Bardella Zemmour Reconquête", "retraite retraites pension pensions", "Europe européen européenne UE Bruxelles", "Ukraine Russie Poutine", "laïcité laïque religion voile", "islam musulman musulmans islamophobie", "antisémitisme antisémite juifs", "salaire salaires SMIC rémunération", "médias journalistes presse télévision", "hôpital hôpitaux soignants infirmiers", "école écoles enseignants professeurs", "écologie écologique climat climatique environnement réchauffement", "pauvres pauvreté précarité précaires misère", "entreprises entreprise patrons PME", "logement loyers HLM", "agriculteurs agriculture paysans", "nucléaire énergie électricité", "racisme raciste discriminations", "féminisme femmes sexisme", "voter abstention inscription procuration électeurs"].map(function (g) { return decouper(g).map(racine); });
+var FAMILLES = ["égalité égalités inégalité inégalités inégal inégale inégaux", "assistanat assisté assistés aides allocation allocations allocs RSA CAF minima", "chômage chômeur chômeurs emploi emplois bosser", "travail travailler travailleurs bosser emploi salariés", "mérite mériter méritocratie effort", "riches milliardaires ultra-riches fortune fortunes ISF patrimoine Zucman", "impôts impôt taxe taxes taxer fiscal fiscale fiscalité imposition", "immigration immigré immigrés migrant migrants migrations étranger étrangers réfugiés exilés AME", "insécurité délinquance délinquants crime criminalité police", "police policiers flics", "justice prison prisons juges laxisme", "dette déficit faillite budget", "désinformation fake rumeurs", "RN FN Pen Bardella Zemmour Reconquête", "retraite retraites pension pensions", "Europe européen européenne UE Bruxelles", "Ukraine Russie Poutine", "laïcité laïque religion voile", "islam musulman musulmans islamophobie", "antisémitisme antisémite juifs", "salaire salaires SMIC rémunération", "médias journalistes presse télévision", "hôpital hôpitaux soignants infirmiers", "école écoles enseignants professeurs", "écologie écologique climat climatique environnement réchauffement", "pauvres pauvreté précarité précaires misère", "entreprises entreprise patrons PME", "logement loyers HLM", "agriculteurs agriculture paysans", "nucléaire énergie électricité", "racisme raciste discriminations", "féminisme femmes sexisme", "voter abstention inscription procuration électeurs"].map(function (g) { return decouper(g).map(racine); });
 var EXPRESSIONS = {"extreme droite": "RN", "rassemblement national": "RN", "fake news": "désinformation", "fausses informations": "désinformation", "union europeenne": "Europe", "pouvoir achat": "salaire", "services publics": "fonctionnaires hôpital école", "aides sociales": "assistanat", "minima sociaux": "assistanat"};
 var VOCA = null;
 function vocabulaire() {
@@ -3656,7 +3672,7 @@ return d[b.length];
 function corriger(m) {
 if (m.length < 5) return m;
 var max = m.length >= 8 ? 2 : 1, mieux = m, d0 = max + 1;
-vocabulaire().forEach(function (b) { var d = ecart(m, b, max); if (d < d0) { d0 = d; mieux = b; } });
+vocabulaire().forEach(function (b) { if (b.charAt(0) !== m.charAt(0)) return; var d = ecart(m, b, max); if (d > 1 && b.slice(0, 2) !== m.slice(0, 2)) return; if (d < d0) { d0 = d; mieux = b; } });
 return mieux;
 }
 function connu(m) { return VIDES[m] || famille(m).length > 0 || FICHES.some(function (f) { return poids(m, f, false) > 0 || poids(m, f, true) > 0; }); }
