@@ -30,7 +30,7 @@ jobs:
       - name: Lire les flux
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest icone-180.png icone-512.png sw.js push.js actualite.js robots.txt _site/
+          cp index.html manifest.webmanifest icone-180.png icone-512.png badge.png sw.js push.js actualite.js robots.txt _site/
           node fil/collecte.mjs --precedent https://feedlibre.github.io/on-s-y-met/actualite.json --sortie _site/actualite.json
       - uses: actions/upload-pages-artifact@v3
         with:
