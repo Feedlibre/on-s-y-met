@@ -282,7 +282,42 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .choix-revision{box-sizing:border-box;min-width:0;min-height:62px;padding:6px 2px;border:0;border-radius:22px;background:#FFFFFF;color:#10312B;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 .fiche-chiffre{flex:0 0 calc(100% - 22px);box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;border-radius:28px;background:#FFFFFF;overflow:hidden}
 /* Accueil sous 390 px de large (7 décembre) : resserré, pour ne pas dépasser sa hauteur à 390 px. */
-@media (max-width:389px){.accueil-cadre{gap:14px!important;padding-top:12px!important}.accueil-cadre .bloc-semaine{padding:16px 18px}.accueil-titre{font-size:30px!important}.accueil-cadre .tuile{padding:8px 10px;gap:8px}.accueil-cadre .tuile-titre{font-size:14px}}
+
+/* Accueil « L'affiche », palette verte (7 décembre). Des aplats de bord à bord : bande verte, Ta semaine encre, fond vert pâle.
+   Le compte à rebours en semaines. Échelle : 13, 15, 17, 20, 22, 68 px. Écarts : 4, 8, 14, 16 px. Angles droits pour les aplats, pastilles gardées pour les boutons. */
+.acc-affiche-bande{flex:none;margin:0 -20px;padding:4px 20px 16px;background:#2F7A5E;color:#FFFFFF;display:flex;flex-direction:column;gap:10px}
+.acc-affiche .barre-haut{padding:0;border-radius:0;background:transparent}
+.acc-affiche .barre-haut>a,.acc-affiche .barre-haut>button{min-height:48px;color:#FFFFFF}
+.acc-affiche .recherche .champ.cherche{box-shadow:none}
+.acc-affiche-titre{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
+.acc-affiche-plus{grid-column:1/-1;font-size:20px;line-height:1;letter-spacing:-.01em}
+.acc-affiche-nombre{font-size:68px;line-height:.84;letter-spacing:-.045em;margin-left:-2px}
+.acc-affiche-reste{padding-bottom:2px;font-size:22px;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.acc-affiche .bloc-semaine{margin:-14px -20px 0;padding:16px 20px 20px;border-radius:0}
+.acc-affiche-question{display:flex;align-items:center;gap:12px}
+.acc-affiche-q-texte{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.acc-affiche-q-titre{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.015em}
+.acc-affiche .bloc-semaine .carte{border-radius:0}
+.acc-affiche-section{flex:none;flex-direction:column;gap:8px}
+.acc-affiche-tete{display:flex;align-items:center;justify-content:space-between}
+.acc-affiche-tout{margin:-10px -8px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#10312B;text-underline-offset:3px}
+.acc-affiche-fil{margin:0 -20px;padding:0 20px;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;scrollbar-width:none}
+.acc-affiche-colonne{flex:none;width:236px;scroll-snap-align:start}
+.acc-affiche-article{min-height:44px;padding-top:8px;border-top:4px solid #10312B;color:#10312B;text-decoration:none;display:flex;flex-direction:column;gap:4px}
+.acc-affiche-source{font-size:13px;line-height:1.2;color:#47695F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-affiche-titre-art{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:17px;line-height:1.12;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.acc-affiche-grille{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.acc-affiche .tuile{min-height:48px;padding:6px 12px;border-radius:0;gap:10px;background:#E6F3EA}
+.acc-affiche .tuile>svg{width:22px;height:22px;padding:0;border-radius:0;background:transparent!important;color:inherit!important}
+.acc-affiche .tuile-titre{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:17px;line-height:1.05;letter-spacing:-.01em}
+.acc-affiche .tuile.rouge{background:#C9281E;color:#FFFFFF}
+.acc-affiche .tuile.jaune{background:#FFCB3D}
+.acc-affiche .tuile.saumon{background:#FFB9A3}
+.acc-affiche .tuile.vert{background:#86CFA3}
+.acc-affiche-grille .tuile:nth-child(4){background:#FFFFFF}
+.acc-affiche-grille .tuile:nth-child(6){background:#10312B;color:#FFFFFF}
+.acc-affiche .carte.avec-bouton{border-radius:0;background:#FFFFFF;--fond-proche:#E6F3EA}
+@media (max-width:389px){.acc-affiche-nombre{font-size:60px}.acc-affiche-reste{font-size:20px}.acc-affiche .tuile{padding:6px 10px;gap:8px}.acc-affiche .tuile-titre{font-size:15px}}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -297,8 +332,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
-<template id="t-Main"><div class="accueil-cadre" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Main"><div class="acc-affiche" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 16px; display: flex; flex-direction: column; gap: 14px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
+<div class="acc-affiche-bande">
 <nav aria-label="Raccourcis" class="barre-haut">
 <button type="button" onClick="{{ ouvrirRecherche }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.500 4.500"></path></svg><span>Rechercher</span></button>
 <a href="ALire.dc.html" aria-label="{{ ariaALire }}"><span class="barre-ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg><span aria-hidden="true" style="{{ styleNbALire }}">{{ nbALire }}</span></span><span>À lire plus tard</span></a>
@@ -312,16 +348,17 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ effacer }}" aria-label="{{ ariaEffacer }}" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
 
-<div style="flex: none; display: {{ accueil }}"><h1 class="accueil-titre" style="margin: 2px 0 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Plus que <span style="color: #2F7A5E"><span>{{ joursAvantVote }}</span> jours</span> avant le premier tour, le 18 avril.</h1></div>
+<div style="flex: none; display: {{ accueil }}"><h1 class="acc-affiche-titre"><span class="acc-affiche-plus">Plus que </span><span class="acc-affiche-nombre">{{ semainesAvantVote }}</span><span class="acc-affiche-reste"> {{ motSemaines }} avant le premier tour, le 18 avril.</span></h1></div>
+</div>
 <div class="bloc-semaine" style="display: {{ accueil }}">
 <div style="{{ sugStyleEntete }}">
 <h2 class="titre-section">Ta semaine</h2>
 <span style="{{ sugStyleTemps }}">{{ sugTemps }}</span>
 
-<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" style="margin: -13px -8px -13px auto; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir</a>
+<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" style="margin: -12px -8px -12px auto; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 0 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #FFFFFF; text-underline-offset: 3px">Tout voir</a>
 </div>
 <div style="{{ sugStyleQuestion }}">
-<span class="semaine-titre">Prépare ta semaine</span><span style="font-size: 16px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="align-self: flex-start; margin-top: 6px; gap: 6px">Commencer <span aria-hidden="true">→</span></a>
+<div class="acc-affiche-question"><span class="acc-affiche-q-texte"><span class="acc-affiche-q-titre">Prépare ta semaine</span><span style="font-size: 15px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span></span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="gap: 6px">Commencer <span aria-hidden="true">→</span></a></div>
 </div>
 <div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #FFFFFF; text-underline-offset: 3px">Changer d’avis →</a></div>
 <div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton jaune" style="align-self: flex-start"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
@@ -346,26 +383,24 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 
-<div style="flex: none; flex-direction: column; gap: 8px; display: {{ accueil }}">
-<div style="display: flex; align-items: center; justify-content: space-between">
+<div class="acc-affiche-section" style="display: {{ accueil }}">
+<div class="acc-affiche-tete">
 <h2 class="titre-section">Actualité</h2>
-<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" style="margin: -13px -8px; padding: 13px 8px; font-size: 14px; font-weight: 600; line-height: 1.2; color: #10312B; text-underline-offset: 3px">Tout voir</a>
+<a href="Actualite.dc.html" aria-label="Voir les articles des 30 derniers jours" class="acc-affiche-tout">Tout voir</a>
 </div>
-<div data-defile="" role="list" aria-label="Les cinq derniers articles" tabindex="0" style="margin: 0 -20px; padding: 0 20px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; scrollbar-width: none">
+<div data-defile="" role="list" aria-label="Les cinq derniers articles" tabindex="0" class="acc-affiche-fil">
 <sc-for list="{{articles}}" as="a" hint-placeholder-count="5">
-<div role="listitem" style="flex: none; width: 312px; scroll-snap-align: start">
-<a href="{{ a.url }}" class="carte blanche vignette">
-<span style="display: flex; align-items: center; gap: 8px">
-<span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 7px; white-space: nowrap"><span style="font-size: 14px; font-weight: 600; line-height: 1.2; color: #B3261E">{{ a.source }}</span><span style="font-size: 14px; line-height: 1.2; color: #47695F">{{ a.date }}</span></span>
-</span>
-<span style="font-size: 16px; font-weight: 600; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{ a.titre }}</span>
+<div role="listitem" class="acc-affiche-colonne">
+<a href="{{ a.url }}" class="acc-affiche-article">
+<span class="acc-affiche-source"><span style="color: #B3261E; font-weight: 700">{{ a.source }}</span> <span>{{ a.date }}</span></span>
+<span class="acc-affiche-titre-art">{{ a.titre }}</span>
 </a>
 </div>
 </sc-for>
 </div>
 </div>
-<h2 class="titre-section" style="margin: 4px 0 -8px; display: {{ accueil }}">Explorer</h2>
-<div style="flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(60px, auto); gap: 8px; display: {{ grille }}">
+<h2 class="titre-section" style="margin: 0 0 -6px; display: {{ accueil }}">Explorer</h2>
+<div class="acc-affiche-grille" style="display: {{ grille }}">
 <a href="Voter.dc.html" class="tuile rouge">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path><path d="M9 12V4.5A1.5 1.5 0 0 1 10.500 3h5A1.500 1.500 0 0 1 17 4.500V12"></path><path d="M11.500 7.500l1.200 1.200L15 6.400"></path><path d="M9 16h6"></path></svg>
 <span class="tuile-titre">Voter</span>
@@ -2439,15 +2474,15 @@ sugStyleSortie: 'flex:none;display:inline-block;padding:3px 9px;border-radius:99
 sugStyleFleche: 'flex:none;display:' + (c && c.url.indexOf('http') === 0 ? 'none' : 'block'),
 sugStylePile: 'position:absolute;left:14px;right:14px;bottom:-7px;height:24px;border-radius:0 0 18px 18px;background:rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(16,49,43,.10);display:none',
 sugStyleBoutons: 'display:' + (c ? 'flex' : 'none') + ';gap:8px',
-sugStyleFait: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:#FFCB3D;color:#10312B',
-sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
+sugStyleFait: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:#FFCB3D;color:#10312B',
+sugStyleAutre: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
 sugLibelleFait: retour ? 'Oui, fait' : 'C’est fait',
 sugLibelleAutre: retour ? 'Pas encore' : 'Une autre',
 sugFait: function () { suite(function (p) { p.faits[c.id] = auj; p.file = p.file.filter(function (x) { return x !== c.id; }); }); },
 sugAutre: function () { if (retour) { var p = self.suivi(); p.vu = auj; self.garderSuivi(p); } else suite(function (p) { p.file = p.file.filter(function (x) { return x !== c.id; }).concat([c.id]); }); },
 sugNon: function () { suite(function (p) { p.plusTard = p.plusTard || {}; p.plusTard[c.id] = auj; if (p.gardes) delete p.gardes[c.id]; }); },
-sugStyleNon: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
-sugStyleUneAutre: pilule + 'flex:1 1 auto;padding:0 10px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);display:' + (retour || liste.length > 1 ? 'inline-block' : 'none'),
+sugStyleNon: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45)',
+sugStyleUneAutre: pilule + 'flex:1 1 auto;padding:0 6px;font-size:15px;background:transparent;color:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);display:' + (retour || liste.length > 1 ? 'inline-block' : 'none'),
 sugStyleRappel: 'align-self:flex-start;min-height:36px;padding:0 2px;display:' + (r.rappel && r.rappel !== 'jamais' && !r.actives ? 'flex' : 'none') + ';align-items:center;gap:6px;font-size:14px;font-weight:600;color:#FFFFFF;text-underline-offset:3px'
 };
 }
@@ -2589,6 +2624,8 @@ style: 'display:' + (enPlus > 0 ? 'flex' : 'none')
 nombre: n || '',
 ariaNombre: n === 1 ? '1 sujet gardé' : n + ' sujets gardés',
 styleNombre: 'position:absolute;top:-6px;right:-10px;box-sizing:border-box;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #FFFFFF;font-size:13px;font-weight:700;line-height:22px;text-align:center;display:' + (n ? 'block' : 'none'),
+semainesAvantVote: (function () { var a = new Date(), j = Math.max(0, Math.round((Date.UTC(2027, 3, 18) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5)); return Math.ceil(j / 7); })(),
+motSemaines: (function () { var a = new Date(), j = Math.max(0, Math.round((Date.UTC(2027, 3, 18) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5)); return Math.ceil(j / 7) > 1 ? 'semaines' : 'semaine'; })(),
 articles: articles
 });
 }
