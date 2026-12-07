@@ -191,16 +191,13 @@ button.rond{padding:0;border:0;font-family:inherit;cursor:pointer}
 .choix-proche-rond{flex:none;width:42px;height:42px;border-radius:50%;background:#10312B;color:#FFFFFF;display:grid;place-items:center}
 /* Onglets et filtres (5 décembre) : variantes de conteneur pour .pastille. L'état choisi passe par aria-pressed. */
 .pastilles.blanches,.filtres.blanches{--fond-pastille:#FFFFFF}
-.pastilles.sur-fonce{--fond-pastille:#285B50}
-.pastilles.sur-fonce .pastille{color:#FFFFFF}
-.pastilles.sur-fonce .pastille[aria-pressed="true"],.pastilles.jaune .pastille[aria-pressed="true"]{background:#FFCB3D;color:#10312B}
+.pastilles.sur-fonce,.filtres.sur-fonce{--fond-pastille:#285B50}
+.pastilles.sur-fonce .pastille,.filtres.sur-fonce .pastille{color:#FFFFFF}
+.pastilles.sur-fonce .pastille[aria-pressed="true"],.filtres.sur-fonce .pastille[aria-pressed="true"],.pastilles.jaune .pastille[aria-pressed="true"]{background:#FFCB3D;color:#10312B}
 .pastilles.colonne{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
 .pastilles.colonne .pastille{padding:6px 18px;line-height:1.2;text-align:left}
 .pastilles.trois{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pastilles.trois .pastille{padding:4px 6px;line-height:1.1;text-wrap:balance}
-.pastilles.cinq{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}
-.pastilles.cinq .pastille{grid-column:span 2;padding:0 2px;white-space:nowrap}
-.pastilles.cinq .pastille:nth-child(n+4){grid-column:span 3}
 .pastilles.ligne{display:flex;flex-wrap:wrap}
 .pastilles.ligne .pastille{flex:none;padding:0 16px}
 /* Filtres : une rangée qui défile, de bord à bord. */
@@ -337,7 +334,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 /* Financer, aligné sur l'accueil « L'affiche » (7 décembre). Bande pleine largeur avec l'en-tête et les onglets,
    fond vert pâle, titres en 800. La séparation des entrées suit la variante (epais, fin ou aucun). */
-.fin-affiche .fin-bande{flex:none;margin:0 -20px;padding:14px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.fin-affiche .fin-bande{flex:none;margin:0 -20px;padding:8px 20px 12px;display:flex;flex-direction:column;gap:8px}
+/* En-tête plus bas (7 décembre) : ronds de 40 px, titre de 28 px, filtres de 34 px sur une rangée. */
+.fin-bande .rond{width:40px;height:40px}
+.fin-bande .titre-ecran{font-size:28px}
+.fin-bande .filtres .pastille{min-height:34px}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
@@ -1530,7 +1531,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <h1 class="titre-ecran">Financer</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div class="pastilles cinq sur-fonce">
+<div class="filtres sur-fonce">
 <sc-for list="{{themes}}" as="g" hint-placeholder-count="6">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="pastille">{{ g.nom }}</button>
 </sc-for>
