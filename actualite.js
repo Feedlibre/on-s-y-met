@@ -7,7 +7,7 @@
     var a = [];
     for (var i = 0; i < j.articles.length; i++) {
       var x = j.articles[i];
-      if (x && /^https?:\/\//.test(x.url) && x.titre) a.push({ source: String(x.source || ''), date: String(x.date || ''), titre: String(x.titre), url: String(x.url) });
+      if (x && /^https?:\/\//.test(x.url) && x.titre) a.push({ source: String(x.source || ''), date: String(x.date || ''), titre: String(x.titre), url: String(x.url), chapo: String(x.chapo || '') });
     }
     if (!a.length) return;
     window.osmActualite = a;

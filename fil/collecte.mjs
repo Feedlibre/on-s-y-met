@@ -79,6 +79,14 @@ function lien(x) {
   const a = l.find(k => typeof k === 'object' && (!k['@rel'] || k['@rel'] === 'alternate')) || l[0];
   return typeof a === 'string' ? a : (a && a['@href']) || texte(x.guid);
 }
+// Chapô (7 décembre) : le résumé du flux entier, sans les mentions de WordPress.
+function chapo(s) {
+  s = s.replace(/\s*The post .* appeared first on .*$/i, '').replace(/\s*(\[(…|\.\.\.)\]|Lire la suite.*|Continuer la lecture.*)$/i, '').trim();
+  s = s.replace(/\s*L[’']article .* est apparu en premier sur .*$/i, '').trim();
+  // le flux s'arrête parfois au milieu d'une phrase, ou ajoute des mots-clés après la dernière : finir sur la dernière phrase entière
+  if (!/[.!?»…)]$/.test(s)) { const i = Math.max(s.lastIndexOf('. '), s.lastIndexOf('! '), s.lastIndexOf('? '), s.lastIndexOf('» ')); s = i > s.length * 0.4 ? s.slice(0, i + 1) : s + ' …'; }
+  return s;
+}
 function articles(doc) {
   const d = xml.parse(doc);
   const liste = d.rss?.channel?.item ?? d.feed?.entry ?? d['rdf:RDF']?.item ?? [];
@@ -86,7 +94,8 @@ function articles(doc) {
     titre: propre(texte(x.title)),
     url: lien(x).trim(),
     quand: new Date(texte(x.pubDate || x['dc:date'] || x.published || x.updated)),
-    resume: propre(texte(x.description || x.summary || x['content:encoded']))
+    resume: propre(texte(x.description || x.summary || x['content:encoded'])),
+    chapo: chapo(propre(texte(x.description || x.summary || x['content:encoded'])))
   }));
 }
 
@@ -132,7 +141,7 @@ for (const s of CONF.sources) {
     const cle = normale(a.url), deja = parUrl.get(cle);
     const valide = !isNaN(a.quand) && a.quand <= MAINTENANT;
     const quand = deja ? deja.quand : (valide ? a.quand : MAINTENANT).toISOString();
-    parUrl.set(cle, { source: s.nom, titre: a.titre, url: a.url, quand });
+    parUrl.set(cle, { source: s.nom, titre: a.titre, url: a.url, quand, chapo: a.chapo });
     n++;
   }
   e.etat = 'lu'; e.articles = n; etats.push(e);
@@ -141,7 +150,7 @@ for (const s of CONF.sources) {
 const limite = MAINTENANT - CONF.jours * 864e5;
 const fil = [...parUrl.values()].filter(a => new Date(a.quand) >= limite)
   .sort((a, b) => new Date(b.quand) - new Date(a.quand)).slice(0, CONF.maximum)
-  .map(a => ({ source: a.source, date: jour(new Date(a.quand)), titre: a.titre, url: a.url, quand: a.quand }));
+  .map(a => ({ source: a.source, date: jour(new Date(a.quand)), titre: a.titre, url: a.url, quand: a.quand, chapo: a.chapo || '' }));
 
 fs.writeFileSync(SORTIE, JSON.stringify({ genere: MAINTENANT.toISOString(), sources: etats, articles: fil }, null, 1));
 for (const e of etats) console.log(`${e.etat === 'lu' ? 'lu   ' : 'PANNE'} ${e.nom} ${e.url} ${e.etat === 'lu' ? e.articles + ' article(s) retenu(s)' : e.etat}`);
