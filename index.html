@@ -289,6 +289,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche-titre{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:end}
 .acc-affiche-plus{grid-column:1/-1;font-size:20px;line-height:1;letter-spacing:-.01em}
 .acc-affiche-nombre{font-size:68px;line-height:.84;letter-spacing:-.045em;margin-left:-2px}
+/* Bandeau d'installation et de rappels (7 décembre), en bas de la bande verte, sous un filet blanc. */
+.acc-installer{flex:none;margin-top:2px;padding-top:10px;border-top:1px solid rgba(255,255,255,.35);align-items:center;gap:10px}
+.acc-installer-texte{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;line-height:1.3}
+.acc-installer .bouton{min-height:44px;padding:0 16px}
+.acc-installer-fermer{flex:none;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
 .acc-affiche-reste{padding-bottom:2px;font-size:22px;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 .acc-affiche .bloc-semaine{margin:-14px -20px 0;padding:16px 20px 20px;border-radius:0}
 .acc-affiche-question{display:flex;align-items:center;gap:12px}
@@ -334,11 +339,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 /* Financer, aligné sur l'accueil « L'affiche » (7 décembre). Bande pleine largeur avec l'en-tête et les onglets,
    fond vert pâle, titres en 800. La séparation des entrées suit la variante (epais, fin ou aucun). */
-.fin-affiche .fin-bande{flex:none;margin:0 -20px;padding:8px 20px 12px;display:flex;flex-direction:column;gap:8px}
+.fin-affiche .fin-bande{flex:none;margin:0 -20px;padding:8px 20px 12px;display:flex;flex-direction:column;gap:14px}
 /* En-tête plus bas (7 décembre) : ronds de 40 px, titre de 28 px, filtres de 34 px sur une rangée. */
 .fin-bande .rond{width:40px;height:40px}
 .fin-bande .titre-ecran{font-size:28px}
 .fin-bande .filtres .pastille{min-height:34px}
+/* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
+[data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
@@ -378,6 +385,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 <div style="flex: none; display: {{ accueil }}"><h1 class="acc-affiche-titre"><span class="acc-affiche-plus">Plus que </span><span class="acc-affiche-nombre">{{ semainesAvantVote }}</span><span class="acc-affiche-reste"> {{ motSemaines }} avant le premier tour, le 18 avril.</span></h1></div>
+<div class="acc-installer" style="display: {{ installer.styleBandeau }}">
+<p class="acc-installer-texte">{{ installer.texte }}</p>
+<a href="Reglages.dc.html" onClick="{{ installer.oui }}" class="bouton trait sur-fonce">{{ installer.bouton }}</a>
+<button type="button" onClick="{{ installer.fermer }}" aria-label="Fermer" class="acc-installer-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
 </div>
 <div class="bloc-semaine sem-encre lib-court" style="display: {{ accueil }}">
 <div style="{{ sugStyleEntete }}">
@@ -478,6 +490,16 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 
+<div role="dialog" aria-modal="true" aria-labelledby="installer-titre" class="voile" style="display: {{ installer.styleFenetre }}">
+<div class="panneau">
+<h2 id="installer-titre" class="panneau-titre">{{ installer.titre }}</h2>
+<p class="panneau-texte">{{ installer.suite }}</p>
+<div class="deux-colonnes">
+<button type="button" onClick="{{ installer.non }}" class="bouton">Non merci</button>
+<a href="Reglages.dc.html" onClick="{{ installer.oui }}" class="bouton fonce">Oui</a>
+</div>
+</div>
+</div>
 <div role="dialog" aria-label="En parler à qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
@@ -1538,7 +1560,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 
-<div style="{{ styleCampagne }}">
+<div data-fondu-bas style="{{ styleCampagne }}">
 <div class="bloc-article">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <h2 class="article-titre">La campagne</h2>
@@ -1576,7 +1598,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: none; margin-top: auto; padding-top: 16px; display: flex"><a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer une structure</a></div>
 </div>
 
-<div style="{{ styleListe }}">
+<div data-fondu-bas style="{{ styleListe }}">
 <sc-for list="{{liens}}" as="l" hint-placeholder-count="4">
 <a class="article" href="{{ l.url }}"><span class="article-corps"><span class="article-source">{{ l.site }}</span><span class="article-titre">{{ l.titre }}</span><span class="article-detail">{{ l.pourquoi }}</span><span class="article-detail" style="{{ l.styleRepere }}">{{ l.repere }}</span></span></a>
 </sc-for>
@@ -1707,6 +1729,7 @@ function selonAdresse(){
   aller(n);
 }
 function taille(besoin){
+  if(typeof besoin!=='number')besoin=0;// appelée aussi par resize, load… avec un événement (7 décembre)
   // clientHeight et non innerHeight : certains navigateurs mobiles annoncent un innerHeight bien plus grand que l'écran
   var r=document.documentElement,w=r.clientWidth,v=r.clientHeight,large=window.matchMedia('(min-width:820px)').matches;
   // largeur réelle à toute taille de téléphone (7 décembre) : plus de mise à l'échelle sous 480 px
@@ -2563,6 +2586,29 @@ try { window.themeVise = x; } catch (e) {}
 try { window.memoireDemo.setItem('on-s-y-met-theme', JSON.stringify(x)); } catch (e) {}
 try { window.dispatchEvent(new Event('theme-vise')); } catch (e) {}
 }
+// Installation et rappels (7 décembre). Première visite : le bandeau. Visites suivantes, bouton jamais touché : la fenêtre.
+// Rien une fois l'appli installée et un rappel choisi, ni après « Non merci », ni après deux fermetures du bandeau.
+installer() {
+var self = this, r = {}, b = {}, installee = false, visite = '', ici = false;
+try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; b = JSON.parse(window.memoireDemo.getItem('osm-bandeau') || '{}') || {}; } catch (e) {}
+try { installee = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
+try { visite = window.sessionStorage.getItem('osm-visite'); if (!visite) { visite = String(Date.now()); window.sessionStorage.setItem('osm-visite', visite); } ici = window.sessionStorage.getItem('osm-bandeau-ferme') === '1'; } catch (e) {}
+var garder = function (n) { Object.assign(b, n); try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} self.setState({ rev: Date.now() }); };
+var rien = (installee && r.rappel) || b.non || ici || (b.fermes || 0) >= 2;
+if (!rien && !b.premiere) { b.premiere = visite; try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} }
+var fenetre = !rien && !b.clic && b.premiere !== visite;
+return {
+styleBandeau: rien || fenetre ? 'none' : 'flex',
+styleFenetre: fenetre ? 'flex' : 'none',
+texte: installee ? 'Un rappel ? Le dimanche soir ou chaque jour, tu choisis.' : 'Garde l’appli sur ton écran d’accueil, et reçois des rappels. Tu choisis lesquels.',
+bouton: installee ? 'Choisir' : 'Installer',
+titre: installee ? 'Un rappel ?' : 'Garde l’appli sur ton écran d’accueil',
+suite: installee ? 'Le dimanche soir ou chaque jour, tu choisis.' : 'Et reçois des rappels. Tu choisis lesquels.',
+oui: function () { try { window.memoireDemo.setItem('osm-reglages-voulu', 'rappels'); } catch (e) {} garder({ clic: true }); },
+non: function () { garder({ non: true }); },
+fermer: function () { try { window.sessionStorage.setItem('osm-bandeau-ferme', '1'); } catch (e) {} garder({ fermes: (b.fermes || 0) + 1 }); }
+};
+}
 renderVals() {
 var articles = this.lireFil() || [
 { source: 'Bon Pote', date: '24 novembre', titre: 'Délinquance : que se passe-t-il dans les villes où le RN est au pouvoir ?', url: 'https://bonpote.com/delinquance-que-se-passe-t-il-dans-les-villes-ou-le-rn-est-au-pouvoir/' },
@@ -2595,6 +2641,7 @@ ariaEffacer: s.mots ? 'Effacer la recherche' : 'Fermer la recherche',
 mots: s.mots,
 panneau: this.panneau(),
 accueil: q ? 'none' : 'flex',
+installer: Object.assign(this.installer(), q ? { styleBandeau: 'none' } : {}),
 grille: q ? 'none' : 'grid',
 trouve: q ? 'flex' : 'none',
 ecrire: function (e) { self.setState({ mots: e.target.value, tout: false }); },
@@ -3041,6 +3088,8 @@ this.state = { onglet: 'regler', os: '', perm: '', msg: '' };
 }
 componentDidMount() {
 var self = this;
+var v = null; try { v = window.memoireDemo.getItem('osm-reglages-voulu'); window.memoireDemo.removeItem('osm-reglages-voulu'); } catch (e) {}
+if (v === 'rappels') this.setState({ onglet: 'rappels' });
 this.suivreInstall = function () { self.setState({ rev: Date.now() }); };
 try { window.addEventListener('installable', this.suivreInstall); } catch (e) {}
 }
