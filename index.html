@@ -777,85 +777,48 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Bienvenue"><div data-ecran style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em">On s'y met</span>
-<a href="Main.dc.html" style="min-height: 44px; padding: 0 4px; display: flex; align-items: center; color: #FFFFFF; font-size: 16px; font-weight: 600; text-underline-offset: 4px">Passer</a>
-</div>
+<template id="t-Bienvenue"><div data-ecran style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div data-pages style="flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain">
-<section aria-label="1 sur 5" style="flex: 0 0 100%; box-sizing: border-box; padding: 20px 20px 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 20px">
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 46px; line-height: 0.96; letter-spacing: -0.03em">Faire campagne,<br>à ton rythme.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.4">D’ici au 2 mai, l’appli te propose une action à la fois, selon ton temps et ton envie.</p>
-<div style="display: flex; flex-direction: column">
-<sc-for list="{{reperes}}" as="r" hint-placeholder-count="2">
-<div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1.5px solid #285B50">
-<span style="font-size: 16px; font-weight: 600">{{ r.titre }}</span>
-<span style="font-size: 15px; line-height: 1.4; color: #CFE3D8">{{ r.texte }}</span>
-</div>
+<section aria-label="1 sur 2" style="flex: 0 0 100%; box-sizing: border-box; padding: 0 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
+<h1 class="titre-ecran grand">Compagnon de campagne</h1>
+<div style="font-size: 17px; line-height: 1.45">Pour la présidentielle de 2027, une appli qui te propose, semaine après semaine, des actions pour la campagne, selon ta situation et tes envies. Tu peux t’y mettre sans être d’accord sur tout avec LFI. Tout est à portée de main&nbsp;:
+<ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+<li>des actions chaque semaine, avec un rappel</li>
+<li>des arguments pour répondre, puisés à plusieurs sources</li>
+<li>un fil d’actualité</li>
+<li>des contenus faits pour l’appli</li>
+</ul></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.45"><b>Indépendante.</b> Faite par un collectif de sensibilités variées. Ni La France insoumise ni la campagne ne la publient.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9; padding-bottom: 20px">
+<button type="button" onClick="{{ basculerSources }}" aria-expanded="{{ sourcesOuvert }}" class="repli"><span style="flex: 1; min-width: 0; font-weight: 600">Les sources</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeSources }}</span></button>
+<div style="{{ styleSources }}">
+<p style="margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: #47695F">{{ resumeSources }}</p>
+<sc-for list="{{sources}}" as="s" hint-placeholder-count="10">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #B9D3C9; font-size: 15px"><span>{{ s.nom }}<span style="color: #47695F">{{ s.precision }}</span></span><span style="color: #47695F">{{ s.n }}</span></div>
 </sc-for>
+<button type="button" onClick="{{ basculerToutes }}" aria-expanded="{{ toutes }}" style="{{ styleToutes }}">{{ libelleToutes }}</button>
+</div>
+<button type="button" onClick="{{ basculerNous }}" aria-expanded="{{ nousOuvert }}" class="repli"><span style="flex: 1; min-width: 0; font-weight: 600">Qui sommes-nous</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeNous }}</span></button>
+<div style="{{ styleNous }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.45">Un collectif indépendant, de sensibilités variées.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">[À écrire par le collectif : qui nous sommes, pourquoi cette appli, comment nous joindre.]</p>
+</div>
 </div>
 </section>
-<section aria-label="2 sur 5" style="flex: 0 0 100%; box-sizing: border-box; padding: 20px 20px 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">Comment veux-tu t’y mettre ?</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #CFE3D8">Chacun selon ses moyens. Tu pourras changer plus tard.</p>
-<div class="pastilles colonne sur-fonce">
-<sc-for list="{{facons}}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
+<section aria-label="2 sur 2" style="flex: 0 0 100%; box-sizing: border-box; padding: 0 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
+<h2 class="titre-ecran">Tu t’y mets pour quoi&nbsp;?</h2>
+<div class="acc-affiche"><div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{choix}}" as="c" hint-placeholder-count="2">
+<a href="Main.dc.html" onClick="{{ c.choisir }}" class="tuile vert"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 0"><span class="tuile-titre">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35">{{ c.detail }}</span></span><span aria-hidden="true" style="font-size: 24px; line-height: 1">›</span></a>
 </sc-for>
-</div>
-</section>
-<section aria-label="3 sur 5" style="flex: 0 0 100%; box-sizing: border-box; padding: 20px 20px 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">Cette semaine, tu as combien de temps ?</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #CFE3D8">L’appli te propose des actions à cette mesure. Chaque dimanche, tu choisis ton temps et tes envies.</p>
-<div class="pastilles pastilles-rangs sur-fonce">
-<sc-for list="{{temps}}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
-</sc-for>
-</div>
-</section>
-<section aria-label="4 sur 5" style="flex: 0 0 100%; box-sizing: border-box; padding: 20px 20px 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">Ne perds pas le fil</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #CFE3D8">{{ pourquoi }}</p>
-<span style="font-size: 16px; font-weight: 600">Un rappel ?</span>
-<div class="pastilles colonne sur-fonce">
-<sc-for list="{{rappels}}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
-</sc-for>
-</div>
-</section>
-<section aria-label="5 sur 5" style="flex: 0 0 100%; box-sizing: border-box; padding: 20px 20px 0; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 36px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">Garde l’appli sous la main</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #CFE3D8">{{ introInstaller }}</p>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-size: 16px; font-weight: 600">Ton téléphone</span>
-<div class="pastilles sur-fonce">
-<sc-for list="{{telephones}}" as="t" hint-placeholder-count="2">
-<button type="button" onClick="{{ t.choisir }}" aria-pressed="{{ t.actif }}" class="pastille">{{ t.nom }}</button>
-</sc-for>
-</div>
-</div>
-<ol style="{{ styleEtapes }}">
-<sc-for list="{{etapes}}" as="e" hint-placeholder-count="3">
-<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #FFFFFF"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}</span></li>
-</sc-for>
-</ol>
-<button type="button" onClick="{{ installer }}" class="bouton trait sur-fonce" style="{{ styleInstaller }}">Installer l’appli</button>
-<button type="button" onClick="{{ activer }}" class="bouton jaune sur-fonce" data-trait="{{ traitActiver }}" style="{{ styleActiver }}">{{ libelleActiver }}</button>
-<p style="{{ styleStatut }}">{{ statut }}</p>
-
+</div></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.45"><b>Pas de compte.</b> Tes réponses restent sur ton téléphone, sauf si tu choisis de les synchroniser avec un autre appareil. Elles partent alors chiffrées.</p>
 </section>
 </div>
 
-<div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px">
-<div aria-hidden="true" style="display: flex; gap: 7px">
-<sc-for list="{{points}}" as="p" hint-placeholder-count="5">
-<span style="{{ p.style }}"></span>
-</sc-for>
-</div>
-<button type="button" onClick="{{ suivant }}" class="bouton jaune" style="{{ styleSuivant }}">Suivant</button>
-<a href="Main.dc.html" class="bouton jaune" style="{{ styleFin }}">C’est parti</a>
+<div style="{{ stylePied }}">
+<button type="button" onClick="{{ suivant }}" class="bouton fonce etire">Commencer</button>
 </div>
 
 </div></template>
@@ -1714,7 +1677,6 @@ function aller(n){
     if(courant.componentWillUnmount)courant.componentWillUnmount();
     if(courant.state.choisi)courant.state=Object.assign({},courant.state,{choisi:null});
   }
-  if(nom==='Bienvenue'){try{localStorage.setItem('osm-accueilli','1');}catch(e){}}
   var avant=nom;nom=n;courant=inst[n]||(inst[n]=new E[n]({}),reprendreChoix(inst[n],n),inst[n]);
   taille();
   racine.textContent='';panneauOuvert=false;rendre();
@@ -3229,68 +3191,15 @@ ajouterIdee: noter
 return Component;
 })();
 E["Bienvenue"]=(function(){
-function appareil() {
-var ua = '', n = {};
-try { n = window.navigator || {}; ua = n.userAgent || ''; } catch (e) {}
-var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1);
-var android = /Android/i.test(ua);
-var installee = false;
-try { installee = window.matchMedia('(display-mode: standalone)').matches || n.standalone === true; } catch (e) {}
-var nav = '';
-if (android) { var brave = false; try { brave = !!n.brave; } catch (e) {}
-nav = /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : brave ? 'brave' : /Chrome/.test(ua) && !/EdgA|OPR|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi/.test(ua) ? 'chrome' : 'autre'; }
-return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
-}
-function permission() {
-try { return 'Notification' in window ? Notification.permission : 'absente'; } catch (e) { return 'absente'; }
-}
-function aideRappels(self, s, r, garder, clair) {
-var ap = appareil(), os = s.os || ap.os, sans = r.rappel === 'jamais';
-var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#47695F' : '#CFE3D8';
-var e = [];
-if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
-else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre On s’y met depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
-else if (os === 'android' && !ap.installee) e = ({
-samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
-firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
-brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».'],
-autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
-}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
-else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les rappels », puis « Autoriser ».'];
-var p = s.perm || permission();
-var peutActiver = !sans && !ap.tierce && os && !(os === 'iphone' && !ap.installee);
-var statut = '';
-if (sans) statut = 'Sans rappel, garde au moins l’appli sur ton écran d’accueil.';
-else if (os === 'iphone' && !ap.installee && !ap.tierce) statut = 'Sur iPhone, les rappels ne marchent qu’avec l’appli sur l’écran d’accueil, à partir d’iOS 16.4.';
-else if (p === 'granted') statut = 'Rappels autorisés sur ce téléphone. Prototype : aucun rappel n’est encore envoyé.';
-else if (p === 'denied') statut = 'Tu les as refusés. Pour changer d’avis, passe par les réglages de notifications du téléphone ou du navigateur.';
-else if (s.msg) statut = s.msg;
-var invitation = null;
-try { invitation = window.invitationInstaller || null; } catch (x) {}
-return {
-telephones: [['iphone', 'iPhone'], ['android', 'Android']].map(function (x) { return { nom: x[1], actif: os === x[0], choisir: function () { self.setState({ os: x[0] }); } }; }),
-styleEtapes: 'display:' + (e.length ? 'flex' : 'none') + ';flex-direction:column;gap:10px;margin:0;padding:0;list-style:none',
-etapes: e.map(function (t, i) { return { numero: e.length > 1 ? String(i + 1) : '', texte: t, styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }),
-styleInstaller: 'display:' + (invitation && !ap.installee && os === 'android' ? 'flex' : 'none'),
-installer: function () { try { window.invitationInstaller.prompt(); } catch (x) {} },
-libelleActiver: p === 'granted' ? 'Rappels activés' : 'Activer les rappels',
-styleActiver: 'display:' + (peutActiver && p !== 'denied' ? 'flex' : 'none'), traitActiver: p === 'granted' ? 'oui' : 'non',
-activer: function () {
-if (p === 'granted') return;
-if (permission() === 'absente') { self.setState({ msg: 'Ici, le navigateur ne permet pas les notifications. Essaie depuis l’appli installée.' }); return; }
-try {
-Notification.requestPermission().then(function (q) { garder({ actives: q === 'granted' }); self.setState({ perm: q }); });
-} catch (x) { self.setState({ msg: 'La demande n’a pas abouti.' }); }
-},
-statut: statut,
-styleStatut: 'margin:0;font-size:14px;line-height:1.4;color:' + doux + ';display:' + (statut ? 'block' : 'none')
-};
-}
+// Les sites d’où viennent les contenus, par nombre de contenus repris : [nom, précision, nombre].
+// Recopiés de marques/releve.csv par variante/premiere_visite.py (à faire : par la fabrication).
+var SOURCES = [["FaireVoterLFI", "collectif militant", 177], ["Mélenchon 2027", "site de la campagne", 128], ["YouTube", "plusieurs chaînes", 62], ["Désinfox-Migrations", "association", 51], ["Désintox", "La France insoumise", 26], ["Bon Pote", "", 19], ["L’Astérisque", "média", 19], ["Action populaire", "fiches LFI", 19], ["Victoires Populaires", "boîte à outils", 7], ["actions-victoires-populaires.qomon.org", "", 6], ["StreetPress", "", 6], ["instagram.com", "", 5], ["actionpopulaire.fr", "", 4], ["insee.fr", "", 4], ["banquedesterritoires.fr", "", 3], ["helloasso.com", "", 3], ["mediacites.fr", "", 3], ["oned-fr.org", "", 3], ["victoirespopulaires.fr", "", 3], ["acrimed.org", "", 2], ["amnesty.fr", "", 2], ["materiel.actionpopulaire.fr", "", 2], ["berlin.de", "", 1], ["bsky.app", "", 1], ["coop-medias.org", "", 1], ["don.planning-familial.org", "", 1], ["drees.solidarites-sante.gouv.fr", "", 1], ["feedlibre.github.io", "", 1], ["fondsdesluttes.fr", "", 1], ["fondspresselibre.org", "", 1], ["fr.tipeee.com", "", 1], ["france.attac.org", "", 1], ["gironde.fr", "", 1], ["gisti.org", "", 1], ["histoirescrepues.fr", "", 1], ["indymotion.fr", "", 1], ["ipp.eu", "", 1], ["jlmv.fr", "", 1], ["lacimade.org", "", 1], ["lahorde.info", "", 1], ["leurs-votes.fr", "", 1], ["multinationales.org", "", 1], ["osezlefeminisme.fr", "", 1], ["policyoptions.irpp.org", "", 1], ["senat.fr", "", 1], ["service-public.gouv.fr", "", 1], ["soutenir.antipub.org", "", 1], ["soutenir.ldh-france.org", "", 1], ["soutenir.streetpress.com", "", 1], ["ysaatio.fi", "", 1]];
+var PREMIERES = 10;
 
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { page: 0, os: '', perm: '', msg: '' };
+this.state = { page: 0, ouvert: '', toutes: false };
 }
 componentDidMount() {
 var self = this;
@@ -3301,55 +3210,41 @@ el.addEventListener('scroll', function () {
 var i = Math.round(el.scrollLeft / el.clientWidth);
 if (i !== self.state.page) self.setState({ page: i });
 }, { passive: true });
-this.suivreInstall = function () { self.setState({ rev: Date.now() }); };
-try { window.addEventListener('installable', this.suivreInstall); } catch (e) {}
 }
-componentWillUnmount() {
-try { window.removeEventListener('installable', this.suivreInstall); } catch (e) {}
-}
-lireReglages() {
+choisir(objet) {
 var r = {};
 try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
-return r;
-}
-garder(n) {
-var r = this.lireReglages();
-if (n.temps) { var d = new Date(), z = function (k) { return (k < 10 ? '0' : '') + k; }; n.tempsLe = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
-Object.assign(r, n);
-try { window.memoireDemo.setItem('osm-reglages', JSON.stringify(r)); } catch (e) {}
-this.setState({ rev: Date.now() });
-}
-choixDe(cle, liste) {
-var self = this, r = this.lireReglages();
-return liste.map(function (x) { return { nom: x[1], actif: r[cle] === x[0], choisir: function () { var n = {}; n[cle] = x[0]; self.garder(n); } }; });
+r.objet = objet;
+try { window.memoireDemo.setItem('osm-reglages', JSON.stringify(r)); window.memoireDemo.setItem('osm-accueilli', '1'); } catch (e) {}
 }
 renderVals() {
-var self = this, s = this.state, r = this.lireReglages();
-var dernier = s.page >= 4;
-return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, false), {
-reperes: [
-{ titre: 'Indépendante', texte: 'Ni La France insoumise ni la campagne ne la publient.' },
-{ titre: 'Rien ne quitte ton téléphone', texte: 'Pas de compte. Tes réponses restent ici.' }
-],
-facons: this.choixDe('facon', [['seul', 'Plutôt seul·e, à mon rythme'], ['autres', 'En rencontrant d’autres gens comme moi'], ['militants', 'Avec les militants de La France insoumise']]),
-temps: (function () {
-var d = new Date(), z = function (k) { return (k < 10 ? '0' : '') + k; }, j = function (x) { return x.getFullYear() + '-' + z(x.getMonth() + 1) + '-' + z(x.getDate()); };
-var lundiD = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)), cibleD = d.getDay() === 0 ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) : lundiD;
-var cible = j(cibleD);
-return [[15, '15 min', 'jour'], [30, '30 min', 'jour'], [60, '1 h', 'heure'], [120, '2 h', 'heure'], [180, 'Une soirée ou plus', 'soiree']].map(function (x) { var a = r.tempsPour >= j(lundiD) && r.duree === x[0]; return { nom: x[1], actif: a, choisir: function () { self.garder({ temps: x[2], duree: x[0], dureeNom: x[0] === 180 ? 'une soirée ou plus' : x[1], tempsPour: cible, pause: undefined }); } }; });
-})(),
-rappels: this.choixDe('rappel', [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Non merci']]),
-pourquoi: 'La campagne dure encore ' + Math.max(0, Math.round((Date.UTC(2027, 3, 18) - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5)) + ' jours, et on oublie vite. Le dimanche soir, un rappel t’ouvre ta semaine : ton temps, tes envies. Rien d’autre : ni publicité, ni appel aux dons.',
-introInstaller: r.rappel === 'jamais' ? 'Une icône sur ton écran d’accueil, pour revenir en un geste.' : 'Une icône sur ton écran d’accueil, puis les rappels. Voici comment faire sur ton téléphone.',
-points: [0, 1, 2, 3, 4].map(function (i) { return { style: 'display:block;height:9px;border-radius:999px;width:' + (i === s.page ? '26px;background:#FFCB3D' : '9px;background:#4C7A6E') }; }),
-styleSuivant: dernier ? 'display:none' : '',
-styleFin: 'display:' + (dernier ? 'flex' : 'none'),
+var self = this, s = this.state;
+var montre = function (oui, style) { return 'display:' + (oui ? style || 'flex' : 'none'); };
+var liste = s.toutes ? SOURCES : SOURCES.slice(0, PREMIERES);
+var bascule = function (k) { return function () { self.setState({ ouvert: s.ouvert === k ? '' : k }); }; };
+var total = SOURCES.reduce(function (t, x) { return t + x[2]; }, 0);
+return {
+sourcesOuvert: s.ouvert === 'sources', signeSources: s.ouvert === 'sources' ? '−' : '+', basculerSources: bascule('sources'),
+styleSources: montre(s.ouvert === 'sources') + ';flex-direction:column;padding:12px 0 4px',
+nousOuvert: s.ouvert === 'nous', signeNous: s.ouvert === 'nous' ? '−' : '+', basculerNous: bascule('nous'),
+styleNous: montre(s.ouvert === 'nous') + ';flex-direction:column;gap:8px;padding:12px 0 16px',
+resumeSources: SOURCES.length + ' sites, ' + total + ' contenus. Le chiffre donne le nombre de contenus repris de chacun.',
+sources: liste.map(function (x) { return { nom: x[0], precision: x[1] ? ' · ' + x[1] : '', n: x[2] }; }),
+toutes: s.toutes,
+libelleToutes: s.toutes ? 'Voir seulement les ' + PREMIERES + ' premiers' : 'Voir les ' + (SOURCES.length - PREMIERES) + ' autres',
+basculerToutes: function () { self.setState({ toutes: !s.toutes }); },
+styleToutes: montre(SOURCES.length > PREMIERES) + ';align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#10312B;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer',
+choix: [
+['campagne', 'Faire élire Jean-Luc Mélenchon', 'Toute l’appli.'],
+['commun', 'Battre l’extrême droite, sans soutenir de candidat', 'Sans le programme, sans les réponses qui défendent LFI, sans rejoindre ni financer Victoires Populaires.']
+].map(function (x) { return { titre: x[1], detail: x[2], choisir: function () { self.choisir(x[0]); } }; }),
+stylePied: montre(s.page === 0) + ';flex:none;padding:0 20px',
 suivant: function (e) {
 var x = e && e.target && e.target.closest ? e.target.closest('[data-ecran]') : null;
 var el = (x && x.querySelector('[data-pages]')) || document.querySelector('[data-pages]');
 if (el) el.scrollTo({ left: el.scrollLeft + el.clientWidth, behavior: 'smooth' });
 }
-});
+};
 }
 }
 return Component;
