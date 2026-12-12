@@ -359,6 +359,12 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .fin-bande .rond{width:40px;height:40px}
 .fin-bande .titre-ecran{font-size:28px}
 .fin-bande .filtres .pastille{min-height:34px}
+/* Rangée de pastilles qui défile (12 décembre) : fondu à droite et flèche, tant que la dernière pastille n'est pas visible. */
+.filtres-zone{position:relative;flex:none;margin:0 -20px}
+.filtres-zone .filtres{margin:0}
+.filtres-zone:not([data-fin="oui"]) .filtres{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 110px),transparent calc(100% - 52px));mask-image:linear-gradient(to right,#000 calc(100% - 110px),transparent calc(100% - 52px))}
+.filtres-suite{position:absolute;top:0;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#FFFFFF;color:#10312B;font-family:inherit}
+.filtres-zone[data-fin="oui"] .filtres-suite{display:none}
 /* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
 [data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
@@ -375,9 +381,16 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .fin-affiche.fin-jaune .filtres .pastille{color:#10312B}
 .fin-affiche.fin-jaune .filtres .pastille[aria-pressed="true"]{background:#10312B;color:#FFFFFF}
 /* Un filet épais encre ouvre une section : entre son titre et sa première entrée. */
-.ouvre-sections .etiquette:not([style*="display:none"])+.carte{border-top:4px solid #10312B}
+.ouvre-sections .carte[data-ouvre="oui"]{border-top:4px solid #10312B}
 /* Famille « semaine » sur l'encre : le message de partage garde un contour pour se distinguer de la page. */
 .partage{box-shadow:inset 0 0 0 1.5px #285B50}
+/* Grammaire, écrans de navigation (12 décembre) : Discuter dans la couleur de la porte « Apprendre et argumenter ». */
+.fin-affiche.fin-saumon .fin-bande{background:#FFB9A3;color:#10312B}
+/* Le champ de recherche dans la bande : blanc, sans contour, comme sur l'accueil. */
+.fin-saumon .fin-bande .champ.cherche{box-shadow:none}
+/* La liste des thèmes : un filet épais encre l'ouvre, des lignes plus hautes. */
+.sujets.ouvre{border-top:4px solid #10312B}
+.sujets.ouvre .sujet{min-height:52px}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -388,7 +401,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <script src="actualite.js" defer></script>
 </head>
 <body>
-<nav id="menu" aria-label="Les écrans"><p class="marque">On s'y met</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Semaine" data-n="Semaine">Ta semaine</a></li><li><a href="#Hebdo" data-n="Hebdo">Ta semaine commence</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Convaincre" data-n="Convaincre" class=tete>Discuter</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li><li><a href="#Jeux" data-n="Jeux">Jeux</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li><li><a href="#Parcourir" data-n="Parcourir">Prépare ta semaine</a></li><li><a href="#RendezVous" data-n="RendezVous">Mes rendez-vous</a></li></ul><ul><li><a href="#Former" data-n="Former" class=tete>Ressources</a></li><li><a href="#Chiffres" data-n="Chiffres">Chiffres clés</a></li><li><a href="#Exemples" data-n="Exemples">Ils l&#x27;ont fait</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
+<nav id="menu" aria-label="Les écrans"><p class="marque">On s'y met</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Convaincre" data-n="Convaincre" class=tete>Discuter</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
@@ -415,44 +428,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ installer.fermer }}" aria-label="Fermer" class="acc-installer-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 </div>
 </div>
-<div class="bloc-semaine sem-encre lib-court" style="display: {{ accueil }}">
-<div style="{{ sugStyleEntete }}">
-<span class="sem-tete"><h2 class="titre-section">Ta semaine</h2>
-<span class="sem-temps" style="{{ sugStyleTemps }}">{{ sugTemps }}</span></span>
-<a href="Semaine.dc.html" aria-label="Voir toute ta semaine" class="acc-affiche-tout sur-fonce"><span>Tout voir</span><span aria-hidden="true">→</span></a>
-</div>
-<div style="{{ sugStyleQuestion }}">
-<div class="acc-affiche-question"><span class="acc-affiche-q-texte"><span class="acc-affiche-q-titre">Prépare ta semaine</span><span style="font-size: 15px; line-height: 1.3; color: #CFE3D8">Ton temps et tes envies, puis tes actions</span></span><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" class="bouton jaune" style="gap: 6px">Commencer <span aria-hidden="true">→</span></a></div>
-</div>
-<div style="{{ sugStylePause }}"><p style="margin: 0; font-size: 16px; line-height: 1.35">Pas de suggestion cette semaine. On se retrouve dimanche.</p><a href="Hebdo.dc.html" onClick="{{ versHebdo }}" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #FFFFFF; text-underline-offset: 3px">Changer d’avis →</a></div>
-<div data-semaine-vide style="{{ sugStyleVide }}"><p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ sugVideTexte }}</p><a href="Parcourir.dc.html" class="bouton jaune" style="align-self: flex-start"><span style="flex: 1">{{ sugVideBouton }}</span><span aria-hidden="true" style="font-size: 18px">→</span></a></div>
-<div style="{{ sugStyleCorps }}">
-<div class="sem-boite sem-pile">
-<div data-glisser data-seule="{{ sugSeule }}" class="sem-carte glissable">
-<button type="button" class="sem-fleche" aria-label="Action précédente" aria-disabled="{{ sugPrecOff }}" onClick="{{ sugPrec }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
-<a href="{{ sugUrl }}" draggable="false" class="carte blanche">
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-<span style="{{ sugStylePrevue }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2F7A5E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Prévue cette semaine</span><span class="sem-detail" style="{{ sugStyleTete }}">{{ sugTete }}</span>
-<span class="sem-titre" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 19px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em">{{ sugTitre }}</span>
-<span class="sem-detail" style="font-size: 14px; line-height: 1.3; color: #47695F">{{ sugDetail }}</span>
-</span>
-<span class="sem-sortie" style="{{ sugStyleSortie }}">{{ sugSortie }}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ sugStyleFleche }}"><path d="{{ sugTrace }}"></path></svg>
-</a>
-<button type="button" class="sem-fleche" aria-label="Action suivante" aria-disabled="{{ sugSuivOff }}" onClick="{{ sugSuiv }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
-</div>
-<span aria-hidden="true" class="sem-couche" style="{{ sugStyleCouche1 }}"></span>
-<span aria-hidden="true" class="sem-couche" style="{{ sugStyleCouche2 }}"></span>
-</div>
-<div class="sem-boutons" style="{{ sugStyleBoutons }}">
-<button type="button" class="sem-fait" onClick="{{ sugFait }}" style="{{ sugStyleFait }}">{{ sugLibelleFait }}</button>
-<button type="button" class="sem-autre" data-une-autre aria-label="{{ sugAriaAutre }}" onClick="{{ sugAutre }}" style="{{ sugStyleUneAutre }}">{{ sugLibelleAutre }}</button>
-<button type="button" class="sem-non" aria-label="Retirer cette action de ma semaine" onClick="{{ sugNon }}" style="{{ sugStyleNon }}">Retirer</button>
-</div>
-<div class="sem-points" role="img" aria-label="{{ sugPosition }}" style="{{ sugStylePoints }}"><sc-for list="{{sugPoints}}" as="p" hint-placeholder-count="4"><span data-actif="{{ p.actif }}"></span></sc-for></div>
-<a href="Reglages.dc.html" style="{{ sugStyleRappel }}">Active les rappels pour ne pas perdre le fil <span aria-hidden="true">→</span></a>
-</div>
-</div>
-
 <div class="acc-affiche-section" style="display: {{ accueil }}">
 <div class="acc-affiche-tete">
 <h2 class="titre-section">Actualité</h2>
@@ -647,86 +622,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Semaine"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a> <h1 class="titre-ecran grand">Ta semaine</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-<a href="Hebdo.dc.html" onClick="{{ changer }}" aria-label="{{ resumeAria }}" style="flex: none; min-height: 44px; display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25">{{ resume }}</span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeAction }}</span></a>
-<a href="Parcourir.dc.html" class="bouton jaune"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="16" rx="3"></rect><path d="M4 7v10a3 3 0 003 3h8"></path></svg><span style="flex: 1">Prépare ta semaine</span><span aria-hidden="true">→</span></a>
-<p style="{{ styleAide }}">{{ aide }}</p>
-<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
-<sc-for list="{{actions}}" as="a" hint-placeholder-count="5">
-<div class="carte blanche avec-bouton">
-<a href="{{ a.url }}" style="flex: 1; min-width: 0; color: #10312B; text-decoration: none; display: flex; flex-direction: column; gap: 2px">
-<span style="{{ a.styleTitre }}">{{ a.titre }} <span aria-hidden="true" style="font-weight: 400">{{ a.fleche }}</span></span>
-<span style="font-size: 14px; line-height: 1.3; color: #47695F">{{ a.detail }}<span class="bulle sortie" style="{{ a.styleSortie }}">{{ a.sortie }}</span></span>
-</a>
-<button type="button" onClick="{{ a.remettre }}" aria-label="Retirer de ta semaine : {{ a.titre }}" style="{{ a.styleRemettre }}">Retirer</button>
-<button type="button" onClick="{{ a.basculer }}" aria-pressed="{{ a.fait }}" aria-label="{{ a.aria }}" class="case" style="{{ a.styleRond }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></button>
-</div>
-<a href="{{ a.urlGuide }}" style="{{ a.styleGuide }}">Le guide de Victoires Populaires <span aria-hidden="true">↗</span></a>
-</sc-for>
-<div style="{{ styleVide }}">
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Ta semaine est encore vide.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #B9D3C9">Dans Prépare ta semaine, touche « Je le fais cette semaine » : l’action s’ajoute ici.</p>
-</div>
-</div>
-<div role="status" class="partage" style="{{ stylePartage }}">
-<p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35">{{ partageMessage }}</p>
-<div style="{{ styleTextePartage }}">{{ partageTexte }}</div>
-<button type="button" onClick="{{ fermerPartage }}" style="align-self: flex-end; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFCB3D; color: #10312B; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Fermer</button>
-</div>
-<div role="dialog" aria-label="En parler à qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
-<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
-<div class="panneau">
-<h2 class="panneau-titre">En parler à qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
-<sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
-<button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
-</sc-for>
-</div>
-<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
-</div>
-</div>
-</div></template>
-<template id="t-Hebdo"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 20px; display: flex; flex-direction: column; gap: 14px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">{{ titre }}</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding-bottom: 4px">
-<p style="{{ stylePassee }}">{{ passee }}</p>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ questionTemps }}</p>
-<div class="pastilles trois sur-fonce">
-<sc-for list="{{temps}}" as="q" hint-placeholder-count="6"><button type="button" onClick="{{ q.choisir }}" aria-pressed="{{ q.actif }}" class="pastille">{{ q.nom }}</button></sc-for>
-</div>
-</div>
-<div style="{{ styleEnvies }}">
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Qu’est-ce qui te tente ? <span style="font-weight: 400; color: #B9D3C9">Plusieurs choix possibles</span></p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #285B50">
-<sc-for list="{{envies}}" as="e" hint-placeholder-count="5"><button type="button" role="checkbox" onClick="{{ e.choisir }}" aria-checked="{{ e.actif }}" style="{{ e.style }}"><span aria-hidden="true" style="{{ e.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ e.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0">{{ e.nom }}</span></button></sc-for>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.35; color: #B9D3C9">Les actions essentielles restent proposées tant qu’elles ne sont pas faites.</p>
-</div>
-<div style="{{ stylePause }}">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15">C’est noté.</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.4">{{ pause }}</p>
-</div>
-</div>
-<div style="flex: none; display: flex; flex-direction: column; gap: 6px">
-<p style="{{ styleAide }}">{{ aide }}</p>
-<a href="{{ allerUrl }}" class="bouton jaune" style="{{ styleAller }}"><span style="flex: 1">{{ allerNom }}</span><span aria-hidden="true">→</span></a>
-<a href="Main.dc.html" class="bouton trait sur-fonce" style="{{ styleAccueil }}">Retour à l’accueil</a>
-</div>
-
-</div></template>
 <template id="t-Reglages"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; --fond-carte: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
@@ -752,9 +647,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
 </sc-for>
 </div></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="titre-section">Ta semaine</h2>
-<a href="Hebdo.dc.html" onClick="{{ resumeSemaine.changer }}" aria-label="{{ resumeSemaine.aria }}" class="carte"><span class="carte-corps"><span class="carte-titre">{{ resumeSemaine.texte }}</span></span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeSemaine.action }}</span></a>
-</div>
 <div style="display: flex; flex-direction: column; gap: 10px"><h2 class="titre-section">Recommencer</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">Efface sur ce téléphone tes réglages, tes proches et tes listes, puis rouvre l’appli comme à ta première visite.</p>
 <button type="button" onClick="{{ recommencer.demander }}" class="bouton trait" style="display: {{ recommencer.styleBouton }}">Tout effacer</button>
@@ -869,7 +761,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div data-pages style="flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain">
 <section aria-label="1 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
 <h1 class="titre-ecran grand">Compagnon de campagne</h1>
-<div style="font-size: 17px; line-height: 1.45">Pour la présidentielle de 2027, une appli qui te propose, semaine après semaine, des actions pour la campagne, selon ta situation et tes envies. Tu peux t’y mettre sans être d’accord sur tout avec LFI. Tout est à portée de main&nbsp;:
+<div style="font-size: 17px; line-height: 1.45">Pour la présidentielle de 2027, une appli qui te propose des actions pour la campagne, selon ta situation et tes envies. Tu peux t’y mettre sans être d’accord sur tout avec LFI. Tout est à portée de main&nbsp;:
 <ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
 <li>des actions chaque semaine, avec un rappel</li>
 <li>des arguments pour répondre, puisés à plusieurs sources</li>
@@ -1119,26 +1011,26 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Convaincre"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; --fond-proche: #E6F3EA; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Convaincre"><div class="fin-affiche fin-saumon" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; --fond-proche: #E6F3EA; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
+<div class="fin-bande">
 <div class="entete">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<h1 class="titre-ecran">Discuter</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<h1 class="titre-ecran">Discuter</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{faits}}" as="f" hint-placeholder-count="2"><a href="{{ f.url }}" aria-label="{{ f.aria }}" aria-disabled="{{ f.off }}" class="carte pilule" style="{{ f.style }}"><span class="carte-titre">{{ f.titre }} <span aria-hidden="true" style="{{ f.styleFleche }}">→</span></span></a></sc-for></div>
 <div class="recherche" style="{{ styleChercher }}"><svg aria-hidden="true" class="recherche-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.500 16.500L21 21"></path></svg><input id="chercher-discuter" type="text" role="searchbox" enterkeyhint="search" aria-label="Chercher une phrase entendue" value="{{ motsCherches }}" onChange="{{ ecrire }}" placeholder="Chercher une phrase entendue" autocomplete="off" class="champ cherche"><button type="button" onClick="{{ effacer }}" aria-label="Effacer la recherche" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div data-theme style="{{ styleTheme }}"><button type="button" onClick="{{ toutesThemes }}" style="align-self: flex-start; min-height: 44px; margin-left: -4px; padding: 0 4px; border: 0; background: transparent; color: #10312B; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px"><span aria-hidden="true">←</span>Toutes les thématiques</button><h2 class="titre-section">{{ themeChoisi }}</h2></div>
+</div>
 <p style="{{ styleNbRes }}">{{ nbRes }}</p>
 <div data-corps class="en-articles defile">
-<div data-themes style="{{ styleThemes }}"><h2 class="titre-section">Explorer par thématique</h2><div class="sujets"><sc-for list="{{themes}}" as="t" hint-placeholder-count="13"><button type="button" class="sujet" onClick="{{ t.choisir }}" aria-label="{{ t.aria }}"><span style="flex: 1; min-width: 0">{{ t.nom }}</span><span aria-hidden="true" style="flex: none; font-size: 14px; color: #47695F">{{ t.n }}</span><span aria-hidden="true" style="flex: none; font-size: 18px">→</span></button></sc-for></div></div>
-<div data-theme style="{{ styleTheme }}"><button type="button" onClick="{{ toutesThemes }}" style="align-self: flex-start; min-height: 44px; margin-left: -4px; padding: 0 4px; border: 0; background: transparent; color: #10312B; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px"><span aria-hidden="true">←</span>Toutes les thématiques</button><h2 class="titre-section">{{ themeChoisi }}</h2></div>
+<div data-themes style="{{ styleThemes }}"><h2 class="titre-section" style="padding: 14px 0 14px">Explorer par thématique</h2><div class="sujets ouvre"><sc-for list="{{themes}}" as="t" hint-placeholder-count="13"><button type="button" class="sujet" onClick="{{ t.choisir }}" aria-label="{{ t.aria }}"><span style="flex: 1; min-width: 0; font-size: 17px; font-weight: 600">{{ t.nom }}</span><span aria-hidden="true" style="flex: none; font-size: 14px; color: #47695F">{{ t.n }}</span><span aria-hidden="true" style="flex: none; font-size: 18px">→</span></button></sc-for></div></div>
 <sc-for list="{{cartes}}" as="c" hint-placeholder-count="6">
 <h2 class="etiquette" style="{{ c.styleSection }}">{{ c.section }}</h2>
 <a href="{{ c.url }}" onClick="{{ c.ouvrir }}" aria-label="{{ c.aria }}" class="carte" style="{{ c.styleSeul }}"><span class="carte-corps"><span class="carte-texte"><span class="carte-titre">{{ c.titre }} <span aria-hidden="true" style="font-weight: 400">{{ c.fleche }}</span></span><span class="carte-detail" style="{{ c.styleDetail }}">{{ c.detail }}</span></span><span class="bulles" style="{{ c.styleBulles }}"><span class="bulle">{{ c.sortie }}</span></span></span></a>
 <div class="carte carte-proche" style="{{ c.styleProche }}"><div class="carte-corps"><a href="{{ c.url }}" onClick="{{ c.ouvrir }}" class="carte-texte"><span class="carte-titre">{{ c.titre }} <span aria-hidden="true" style="font-weight: 400">{{ c.fleche }}</span></span><span class="carte-detail" style="{{ c.styleDetail }}">{{ c.detail }}</span></a><span class="bulles" style="{{ c.styleBulles }}"><a href="{{ c.url }}" onClick="{{ c.ouvrir }}" class="bulle" tabindex="-1" aria-hidden="true">{{ c.sortie }}</a></span></div><button type="button" class="bouton-proche" data-pris="{{ c.g.pris }}" onClick="{{ c.g.ouvrir }}" aria-label="{{ c.g.aria }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.g.trace }}"></path></svg></button></div>
 </sc-for>
-<div style="flex: none; margin-top: auto; padding-top: 16px; display: flex"><a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer un contenu</a></div>
 </div>
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
@@ -1249,30 +1141,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Jeux"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div class="entete">
-<a hidden href="Convaincre.dc.html" aria-label="Retour à Discuter" class="rond">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a>
-<h1 class="titre-ecran">Jeux</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-<p style="flex: none; margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">Tu réponds d’abord avec ton avis ou ton estimation. Puis tu compares avec les vrais chiffres, sources à l’appui.</p>
-
-<div class="defile">
-<h2 class="titre-section">Thématiques</h2>
-<sc-for list="{{jeux}}" as="j" hint-placeholder-count="1">
-<a href="{{ j.url }}" aria-label="{{ j.aria }}" style="flex: none; margin-top: 10px; box-sizing: border-box; padding: 20px 20px 18px; border-radius: 26px; background: #10312B; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">{{ j.titre }}</span>
-<span style="font-size: 16px; line-height: 1.35; color: #CFE3D8">{{ j.detail }}</span>
-<span style="margin-top: 4px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.1); font-size: 17px; font-weight: 600; line-height: 1.35">{{ j.question }}</span>
-<span style="margin-top: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="min-height: 46px; padding: 0 20px; border-radius: 999px; background: #FFCB3D; color: #10312B; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px">Jouer <span aria-hidden="true">↗</span></span><span style="font-size: 14px; color: #CFE3D8">{{ j.duree }}</span></span>
-</a>
-</sc-for>
-<p style="flex: none; margin: 16px 0 0; font-size: 14px; line-height: 1.35; color: #47695F">D’autres thématiques suivront.</p>
-</div>
-
-</div></template>
 <template id="t-Agir"><div class="fin-affiche fin-clair" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 <div class="fin-bande">
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
@@ -1284,8 +1152,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <div class="en-articles defile ouvre-sections">
 <sc-for list="{{lignes}}" as="l" hint-placeholder-count="6">
-<h2 class="etiquette" style="{{ l.styleSection }}">{{ l.section }}</h2>
-<div class="carte carte-proche">
+<h2 class="etiquette" style="{{ l.styleSection }}"><button type="button" onClick="{{ l.basculer }}" aria-expanded="{{ l.ouverte }}" class="repli" style="{{ l.styleRepli }}"><span style="flex: 1; min-width: 0">{{ l.section }}</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ l.styleFleche }}"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
+<div class="carte carte-proche" data-ouvre="{{ l.ouvre }}" style="{{ l.styleCarte }}">
 <div class="carte-corps">
 <a href="{{ l.url }}" onClick="{{ l.ouvrir }}" class="carte-texte" style="{{ l.styleLien }}">
 <span class="carte-titre">{{ l.titre }} <span aria-hidden="true" style="font-weight: 400">{{ l.fleche }}</span></span>
@@ -1329,261 +1197,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Parcourir"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 20px; display: flex; flex-direction: column; gap: 12px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; color: #FFFFFF">Prépare ta semaine</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-<div style="flex: none; min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
-<span style="font-size: 15px; color: #CFE3D8">{{ compte }}</span>
-<button type="button" onClick="{{ annuler }}" style="{{ styleAnnuler }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 010 12h-3"></path></svg>Revenir</button>
-</div>
-
-<div style="{{ stylePile }}">
-<span aria-hidden="true" style="{{ styleFond2 }}"></span>
-<span aria-hidden="true" style="{{ styleFond1 }}"></span>
-<article data-pile aria-label="{{ carte.titre }}" style="position: absolute; top: 0; left: 0; right: 0; bottom: 14px; box-sizing: border-box; padding: 22px 22px 18px; border-radius: 30px; background: #FFFFFF; color: #10312B; display: flex; flex-direction: column; gap: 14px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform">
-<span data-tampon="droite" aria-hidden="true" style="position: absolute; top: 20px; z-index: 1; padding: 3px 12px; background: #FFFFFF; border: 3px solid currentColor; border-radius: 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .04em; opacity: 0; pointer-events: none; left: 20px; color: #1F7A4A; transform: rotate(-10deg); text-align: center; line-height: 1.05">JE LE FAIS<br>CETTE SEMAINE</span>
-<span data-tampon="gauche" aria-hidden="true" style="position: absolute; top: 20px; z-index: 1; padding: 3px 12px; background: #FFFFFF; border: 3px solid currentColor; border-radius: 12px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; letter-spacing: .04em; opacity: 0; pointer-events: none; right: 20px; color: #B3261E; transform: rotate(10deg); text-align: center; line-height: 1.05">PAS CETTE<br>SEMAINE</span>
-<span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase; background: #C7D3F7; color: #10312B">{{ carte.type }}</span><span style="flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase; background: #E6F3EA; color: #10312B">{{ carte.temps }}</span></span>
-<h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">{{ carte.titre }}</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.4; text-wrap: pretty">{{ carte.detail }}</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.35; color: #47695F">{{ carte.facon }}</p>
-<span style="margin-top: auto; display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 14px; color: #47695F">{{ carte.repere }}</span>
-<a href="{{ carte.urlGuide }}" style="{{ carte.styleGuide }}">Le guide de Victoires Populaires <span aria-hidden="true">↗</span></a>
-</span>
-</article>
-</div>
-
-<div style="{{ styleBoutons }}">
-<div style="display: flex; justify-content: center; align-items: flex-start; gap: 40px">
-<span style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" data-geste="gauche" onClick="{{ passer }}" aria-label="Pas cette semaine" style="display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; font-family: inherit; width: 64px; height: 64px; background: #FFFFFF; color: #B3261E"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><span aria-hidden="true" style="max-width: 112px; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance">Pas cette semaine</span></span>
-<span style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" data-geste="droite" onClick="{{ garder }}" aria-label="Je le fais cette semaine" style="display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; font-family: inherit; width: 64px; height: 64px; background: #FFCB3D; color: #10312B"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button><span aria-hidden="true" style="max-width: 112px; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance">Je le fais cette semaine</span></span>
-</div>
-<div style="display: flex; justify-content: center; gap: 18px">
-<button type="button" onClick="{{ fait }}" style="min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">C’est déjà fait</button>
-<button type="button" onClick="{{ non }}" style="min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Pas pour moi</button>
-</div>
-</div>
-
-<div style="{{ styleFin }}">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">{{ finTitre }}</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">{{ bilan }}</p>
-<a href="{{ premier.url }}" class="carte jaune"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">Commencer par</span><span style="font-size: 18px; font-weight: 700; line-height: 1.2">{{ premier.titre }}</span></span><span style="{{ premier.stylePastille }}">{{ premier.sortie }}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ premier.styleFleche }}"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a href="{{ second.url }}" class="bouton jaune sur-fonce" data-trait="{{ second.trait }}">{{ second.texte }}</a>
-<button type="button" onClick="{{ continuer }}" style="{{ styleContinuer }}">Continuer à trier</button>
-<button type="button" onClick="{{ recommencer }}" style="{{ styleRecommencer }}">Revoir les actions passées</button>
-</div>
-
-</div></template>
-<template id="t-RendezVous"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 15px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div style="display: flex; align-items: center; gap: 10px">
-<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a>
-<button type="button" class="bouton jaune droite">Nouveau rendez-vous</button> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-<h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 40px; line-height: 0.98; letter-spacing: -0.03em; white-space: nowrap">Mes rendez-vous</h1>
-
-<div class="defile" style="gap: 15px">
-<div class="encart blanc">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h2 class="titre-section">Mon plan de vote</h2>
-<span style="font-size: 15px; line-height: 1.3">Dimanche 18 avril, premier tour</span>
-</div>
-<sc-for list="{{groupes}}" as="g" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 7px">
-<span style="font-size: 14px; font-weight: 600; line-height: 1.2">{{ g.titre }}</span>
-<div class="pastilles">
-<sc-for list="{{ g.choix }}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
-</sc-for>
-</div>
-</div>
-</sc-for>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.2">{{ phrase }}</p>
-<button type="button" class="bouton jaune">Ajouter à mon agenda</button>
-</div>
-
-<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.2">Avant le vote</h2>
-<div style="display: flex; align-items: center; gap: 14px">
-<span style="flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 1px"><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">4</span><span style="font-size: 13px; line-height: 1.2">février</span></span>
-<span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 16px; font-weight: 600; line-height: 1.25">Appeler Inès</span><span style="font-size: 14px; line-height: 1.3">Jeudi, 18 h 30</span></span>
-</div>
-<div style="display: flex; align-items: center; gap: 14px">
-<span style="flex: none; width: 52px; display: flex; flex-direction: column; align-items: center; gap: 1px"><span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1">13</span><span style="font-size: 13px; line-height: 1.2">février</span></span>
-<span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 16px; font-weight: 600; line-height: 1.25">Réunion près de chez moi</span><span style="font-size: 14px; line-height: 1.3">Samedi, 15 h, avec Malik</span></span>
-</div>
-</div>
-</div>
-</div></template>
-<template id="t-Former"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div class="entete">
-<a hidden href="Convaincre.dc.html" aria-label="Retour à Discuter" class="rond">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a>
-<h1 class="titre-ecran">Ressources</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-
-<div style="flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 4px">
-<h2 class="titre-section">Par thème</h2>
-<span style="font-size: 14px; color: #47695F">{{ compte }}</span>
-</div>
-<div data-filtres class="filtres">
-<sc-for list="{{filtres}}" as="x" hint-placeholder-count="5"><button type="button" onClick="{{ x.choisir }}" aria-pressed="{{ x.actif }}" class="pastille">{{ x.nom }} <span style="font-weight: 400; opacity: .75">{{ x.n }}</span></button></sc-for>
-</div>
-
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<p class="feuille-note">Chaque ressource s’ouvre sur son site ↗</p>
-<div class="articles">
-<sc-for list="{{liens}}" as="l" hint-placeholder-count="6">
-<a class="article" href="{{ l.url }}"><span class="article-corps"><span class="article-source"><span style="{{ l.stylePicto }}"><svg role="img" aria-label="Vidéo" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg></span>{{ l.editeur }}</span><span class="article-titre">{{ l.titre }}</span></span></a>
-</sc-for>
-<div class="articles-fin"><a class="proposer" href="Proposer.dc.html" onClick="{{ proposer }}"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer une ressource</a></div>
-</div>
-</div>
-
-</div></template>
-<template id="t-Chiffres"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #C7D3F7; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div class="entete">
-<a href="Convaincre.dc.html" aria-label="Retour à Discuter" class="rond clair">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a>
-<h1 class="titre-ecran">Chiffres clés</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-<div role="tablist" class="onglets moments sur-fond">
-<sc-for list="{{vues}}" as="v" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{ v.choisir }}" aria-selected="{{ v.actif }}" class="onglet">{{ v.nom }}</button></sc-for>
-</div>
-
-<div data-mosaique style="{{ styleMosaique }}">
-<sc-for list="{{cartes}}" as="c" hint-placeholder-count="6">
-<button type="button" onClick="{{ c.ouvrir }}" aria-label="{{ c.ariaCase }}" class="case-chiffre">
-<span style="flex: none; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #C7D3F7; color: #10312B; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase">{{ c.theme }}</span>
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere">{{ c.nombre }}</span>
-<span style="flex: none; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden">{{ c.fait }}</span>
-<span aria-hidden="true" style="margin-top: auto; font-size: 18px; font-weight: 600">→</span>
-</button>
-</sc-for>
-</div>
-<div data-apprendre style="{{ app.style }}">
-<p style="flex: none; margin: 0; font-size: 15px; line-height: 1.35">{{ app.compte }}</p>
-<div class="encart blanc etire" style="{{ app.styleCarte }}">
-<span style="flex: none; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #C7D3F7; color: #10312B; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase">{{ app.theme }}</span>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 25px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: pretty">{{ app.question }}</p>
-<div style="{{ app.styleReponse }}">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-size: 44px">{{ app.nombre }}</span>
-<span style="font-size: 17px; font-weight: 600; line-height: 1.3; text-wrap: pretty">{{ app.fait }}</span>
-<a href="{{ app.url }}" style="min-height: 32px; font-size: 14px; line-height: 1.3; display: flex; align-items: center; gap: 8px; text-underline-offset: 3px">{{ app.source }}
-<span class="bulle">Site ↗</span>
-</a>
-<h2 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; color: #9E1F18">Ce que ça ne dit pas</h2>
-<span style="margin-top: -6px; font-size: 16px; line-height: 1.36; text-wrap: pretty">{{ app.limite }}</span>
-</div>
-</div>
-<button type="button" onClick="{{ app.voir }}" class="bouton jaune" style="{{ app.styleVoir }}">Voir la réponse</button>
-<div style="{{ app.styleNotes }}">
-<sc-for list="{{app.notes}}" as="n" hint-placeholder-count="4"><button type="button" onClick="{{ n.choisir }}" aria-label="{{ n.aria }}" class="choix-revision"><span style="font-size: 13px; color: #47695F; white-space: nowrap">{{ n.delai }}</span><span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{ n.nom }}</span></button></sc-for>
-</div>
-<div class="encart blanc" style="{{ app.styleFin }}">
-<h2 class="panneau-titre">C’est tout pour aujourd’hui</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.35">{{ app.prochaine }}</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.35; color: #47695F">Plus tu réponds « Facile », plus la carte revient tard. « À revoir » la remet dans une minute. Ta progression reste sur ce téléphone.</p>
-<button type="button" onClick="{{ app.tout }}" class="bouton fonce">Revoir les six maintenant</button>
-</div>
-</div>
-<div data-cartes style="{{ styleCartes }}">
-<sc-for list="{{cartes}}" as="c" hint-placeholder-count="6">
-<article aria-label="{{ c.aria }}" class="fiche-chiffre">
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 18px 20px 14px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="flex: none; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #C7D3F7; color: #10312B; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase">{{ c.theme }}</span><span style="font-size: 14px; color: #47695F">{{ c.rang }}</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 48px; line-height: 1; letter-spacing: -0.04em">{{ c.nombre }}</span>
-<span style="font-size: 18px; font-weight: 600; line-height: 1.28; text-wrap: pretty">{{ c.fait }}</span>
-<a href="{{ c.url }}" style="min-height: 32px; font-size: 14px; line-height: 1.3; display: flex; align-items: center; gap: 8px; text-underline-offset: 3px">{{ c.source }}
-<span class="bulle">Site ↗</span>
-</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 3px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; color: #9E1F18">Ce que ça ne dit pas</h2>
-<span style="font-size: 16px; line-height: 1.36; text-wrap: pretty">{{ c.limite }}</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 3px">
-<h2 style="margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; color: #9E1F18">À qui en parler</h2>
-<span style="font-size: 16px; line-height: 1.36; text-wrap: pretty">{{ c.pour }}</span>
-</div>
-</div>
-<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid #10312B1F">
-<button type="button" onClick="{{ c.copier }}" class="bouton jaune etire"><span role="status">{{ c.bouton }}</span></button>
-<button type="button" onClick="{{ c.g.ouvrir }}" aria-label="{{ c.g.aria }}" class="bouton-proche" data-pris="{{ c.g.pris }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.g.trace }}"></path></svg></button>
-</div>
-</article>
-</sc-for>
-</div>
-<div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
-<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
-<div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
-<button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
-<sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
-<button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
-</sc-for>
-</div>
-<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
-</div>
-</div>
-</div></template>
-<template id="t-Exemples"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-
-<div class="entete">
-<a href="Convaincre.dc.html" aria-label="Retour à Discuter" class="rond">
-<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a>
-<h1 class="titre-ecran">Ils l'ont fait</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<p class="feuille-note">Chaque exemple s’ouvre sur le site de sa source ↗</p>
-<div class="articles">
-<sc-for list="{{exemples}}" as="x" hint-placeholder-count="4">
-<div class="article">
-<a class="article-lien" href="{{ x.url }}"><span class="article-source">{{ x.theme }} · {{ x.lieu }}</span><span class="article-titre">{{ x.fait }}</span><span class="article-detail">{{ x.limite }}</span></a>
-<button type="button" onClick="{{ x.g.ouvrir }}" aria-label="{{ x.g.aria }}" class="bouton-proche" data-pris="{{ x.g.pris }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ x.g.trace }}"></path></svg></button>
-</div>
-</sc-for>
-<div class="articles-fin"><a class="proposer" href="Proposer.dc.html" onClick="{{ proposer }}"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer un exemple</a></div>
-</div>
-<p class="feuille-note filet">Ces exemples ne valent pas soutien au candidat.</p>
-</div>
-<div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
-<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
-<div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
-<button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
-<sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
-<button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
-</sc-for>
-</div>
-<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
-</div>
-</div>
-</div></template>
 <template id="t-Financer"><div class="fin-affiche fin-jaune" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="fin-bande">
@@ -1593,10 +1206,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <h1 class="titre-ecran">Financer</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div class="filtres sur-fonce">
+<div class="filtres-zone" data-fin="{{ themesFin }}">
+<div class="filtres sur-fonce" data-themes>
 <sc-for list="{{themes}}" as="g" hint-placeholder-count="6">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="pastille">{{ g.nom }}</button>
 </sc-for>
+</div>
+<button type="button" class="filtres-suite" onClick="{{ themesSuite }}" aria-label="Voir les autres thèmes"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
 </div>
 
@@ -1780,7 +1396,7 @@ function demarrer(){
   taille();selonAdresse();
 }
 
-var ORDRE=["Main", "Actualite", "Suivre", "Semaine", "Hebdo", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Convaincre", "Programme", "Reponses", "Jeux", "Agir", "Parcourir", "RendezVous", "Former", "Chiffres", "Exemples", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Semaine": "Ta semaine", "Hebdo": "Ta semaine commence", "Reglages": "Ton compagnon", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Convaincre": "Discuter", "Programme": "Le programme", "Reponses": "Réponses", "Jeux": "Jeux", "Agir": "Agir", "Parcourir": "Prépare ta semaine", "RendezVous": "Mes rendez-vous", "Former": "Ressources", "Chiffres": "Chiffres clés", "Exemples": "Ils l'ont fait", "Financer": "Financer"},E={};
+var ORDRE=["Main", "Actualite", "Suivre", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Convaincre", "Programme", "Reponses", "Agir", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Reglages": "Ton compagnon", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Convaincre": "Discuter", "Programme": "Le programme", "Reponses": "Réponses", "Agir": "Agir", "Financer": "Financer"},E={};
 E["Main"]=(function(){
 (function () {
 if (window.osmGlisser) return; window.osmGlisser = true;
@@ -2276,16 +1892,12 @@ var PLANS = [
 var ECRANS = [
 ["Voter", "Voter", "vote voter inscription inscrire procuration mandataire bureau carte électorale électeur"],
 ["Financer", "Financer", "don dons donner argent soutenir réduction financement association associations collectif collectifs média médias"],
-["Ressources", "Former", "ressources thème thèmes comprendre sujet dossier article"],
 ["Discuter", "Convaincre", "idées reçues économie dette objections candidature conversation intentionnelle familles enfance école se former formation apprendre ressources chiffres exemples conversation échange écouter argumenter débattre convaincre discussion programme avenir commun AEC plan plans mesures déclaration discours vidéo vidéos regarder"],
 ["Agir", "Agir", "agenda réunion meeting tractage porte carte visio militer action actions bénévole guide porte-à-porte phoning appels téléphone"],
 ["Lancer une action", "Agir", "action tract affiche affiches matériel collage porte organiser apéro"],
-["Mes rendez-vous", "RendezVous", "rendez vous calendrier agenda date"],
 ["Mes proches", "Proches", "proche ami amis famille liste message SMS écrire courriel"],
 ["Actualité", "Actualite", "actualité actualités articles infos presse"],
-["Comptes à suivre", "Suivre", "compte comptes réseaux sociaux Instagram TikTok YouTube suivre"],
-["Chiffres clés", "Chiffres", "chiffre chiffres statistiques"],
-["Ils l’ont fait", "Exemples", "exemple exemples"]
+["Comptes à suivre", "Suivre", "compte comptes réseaux sociaux Instagram TikTok YouTube suivre"]
 ];
 function ancre(x) {
 return x.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -2309,10 +1921,6 @@ return { source: 'm', texte: p[0], url: 'https://desinfoxmigrations.fr/' + p[1] 
 return { source: 'o', texte: '«\u00a0' + p[0].replace(/\.$/, '') + '\u00a0»', url: 'https://holding.asterisque.club/oncle/#' + p[1], titre: decouper(p[0]), reste: decouper(p[2]) };
 })).concat(VIDEOS.map(function (v) {
 return { source: 'v', texte: v[1], url: 'https://www.youtube.com/' + (v[2] === 's' ? 'shorts/' : 'watch?v=') + v[0], titre: decouper(v[1]), reste: [] };
-})).concat(CHIFFRES.map(function (c) {
-return { source: 'c', texte: c[0], url: 'Chiffres.dc.html', theme: c[1], lieu: 'Chiffre clé, ' + c[2], titre: decouper(c[0] + ' ' + c[1]), reste: decouper(c[3]), garde: { id: c[1], titre: c[0], source: c[4], url: c[5], limite: c[6] } };
-})).concat(EXEMPLES.map(function (x) {
-return { source: 'e', texte: x[0], url: 'Exemples.dc.html', theme: x[1], lieu: 'Ils l’ont fait, ' + x[2], titre: decouper(x[0] + ' ' + x[2]), reste: decouper(x[3]), garde: { id: x[4], titre: x[0], source: x[2], url: x[4], limite: x[5] } };
 })).concat(RESSOURCES.map(function (r) {
 return { source: 'r', texte: r[0], url: r[1], lieu: r[2], video: !!r[3], titre: decouper(r[0]), reste: decouper(r[4]) };
 })).concat(PROGRAMME.map(function (p) {
@@ -2918,201 +2526,6 @@ comptes: comptes[reseau].filter(function (c) { return !commun || ['Victoires Pop
 }
 return Component;
 })();
-E["Semaine"]=(function(){
-function adresseAppli() {
-try { var l = window.location; if (/^https?:$/.test(l.protocol) && !/claude/.test(l.hostname)) return l.origin + l.pathname; } catch (e) {}
-return '(adresse de l’appli à venir)';
-}
-function texteAPartager(a) {
-var appli = adresseAppli(), dehors = a.url.indexOf('http') === 0;
-var tete = a.titre + '. ' + a.detail;
-if (dehors) return tete + '\n' + a.url + '\n\nTrouvé sur On s’y met, l’appli pour faire campagne à son rythme : ' + appli;
-return tete + '\nDans l’appli On s’y met : ' + appli + (appli.charAt(0) === '(' ? '' : '#' + a.url.replace('.dc.html', ''));
-}
-function partagerAction(self, a) {
-var t = texteAPartager(a);
-var montrer = function (m, texte) { self.setState({ partage: { message: m, texte: texte || '' } }); };
-var copier = function () {
-var rate = function () { montrer('Copie impossible ici. Sélectionne le texte pour le copier.', t); };
-try { navigator.clipboard.writeText(t).then(function () { montrer('Copié. Colle-le où tu veux.'); setTimeout(function () { try { self.setState({ partage: null }); } catch (e) {} }, 2600); }, rate); } catch (e) { rate(); }
-};
-try {
-if (navigator.share) { navigator.share({ text: t }).then(function () {}, function (e) { if (!e || e.name !== 'AbortError') copier(); }); return; }
-} catch (e) {}
-copier();
-}
-function panneauPartage(self) {
-var p = self.state.partage;
-return {
-partageMessage: p ? p.message : '',
-partageTexte: p ? p.texte : '',
-stylePartage: 'display:' + (p ? 'flex' : 'none'),
-styleTextePartage: 'box-sizing:border-box;width:100%;max-height:200px;overflow-y:auto;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;color:#10312B;background:#FFFFFF;display:' + (p && p.texte ? 'block' : 'none'),
-fermerPartage: function () { self.setState({ partage: null }); }
-};
-}
-var sortie = function (u) { return (/youtube\.com|youtu\.be/.test(u) ? 'YouTube' : /instagram\.com/.test(u) ? 'Instagram' : /bsky\.app/.test(u) ? 'Bluesky' : 'Site') + ' ↗'; };
-class Component extends DCLogic {
-constructor(props) { super(props); this.state = { onglet: '', partage: null, choisi: null }; }
-cleListe() { return 'on-s-y-met-a-lui-dire'; }
-lireListe() {
-try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
-try { if (window.aLuiDire) return window.aLuiDire; } catch (e) {}
-return [
-{ pour: 'n', id: 'RSA', titre: '560 000 foyers ont droit au RSA et ne le perçoivent pas.', source: 'Drees, mai 2026', url: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021', limite: 'Limite : C’est une estimation, pour la fin 2021. Seuls les logements ordinaires de France métropolitaine sont comptés.', dit: false },
-{ pour: 'n', id: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', titre: '43 % des ménages vivent dans un logement subventionné', source: 'Vienne, Autriche', url: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', limite: 'Limite : les loyers moyens ont augmenté d’un tiers depuis 2015. Article de 2024.', dit: false },
-{ pour: 't', id: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', titre: 'Quand le RN avance ses pions dans l’opposition', source: 'On a déjà essayé', url: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', dit: false }
-];
-}
-ecrireListe(liste) {
-try { window.aLuiDire = liste; } catch (e) {}
-try { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(liste)); } catch (e) {}
-try { window.dispatchEvent(new Event('a-lui-dire')); } catch (e) {}
-this.setState({ liste: liste });
-}
-componentDidMount() {
-var self = this;
-this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
-try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
-}
-componentWillUnmount() {
-this.state = Object.assign({}, this.state, { onglet: '', partage: null, choisi: null });
-try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); } catch (e) {}
-}
-garder(x) {
-var self = this;
-var pris = this.lireListe().some(function (l) { return l.id === x.id; });
-return {
-ouvrir: function () { self.setState({ choisi: x }); },
-aria: (pris ? 'Dans une liste. Changer pour qui : ' : 'En parler à un proche : ') + x.titre,
-trace: pris ? 'M5 12.500l4.500 4.500L19 7.500' : 'M15 20v-1.500a4 4 0 0 0-4-4H6.500a4 4 0 0 0-4 4V20M8.750 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM19 8v6M22 11h-6',
-pris: pris ? 'oui' : 'non'
-};
-}
-panneau() {
-var self = this;
-var x = this.state.choisi;
-var liste = this.lireListe();
-return {
-style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
-titre: x ? x.titre : '',
-fermer: function () { self.setState({ choisi: null }); },
-touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-envoyer: function () { var act = x && x.action; self.setState({ choisi: null }); if (act) partagerAction(self, act); },
-styleEnvoyer: 'display:' + (x && x.action && x.action.url.indexOf('http') === 0 ? 'flex' : 'none'),
-styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
-versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
-gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
-var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
-return {
-nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
-choisir: function () {
-if (!x) return;
-self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
-}
-};
-})
-};
-}
-lire(k) { try { return JSON.parse(window.memoireDemo.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
-ecrire(k, o) { try { window.memoireDemo.setItem(k, JSON.stringify(o)); } catch (e) {} this.setState({ rev: Date.now() }); }
-renderVals() {
-var self = this, s = this.state, CAT = [{"id": "inscription", "type": "essentiel", "ind": 1, "titre": "Vérifier ton inscription", "detail": "Sur les listes électorales, jusqu’au 12 mars.", "url": "Voter.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", "2027-03-12"]}, {"id": "soutien", "type": "essentiel", "ind": 1, "titre": "Signer le soutien à la candidature", "detail": "Sur le site de la campagne.", "url": "https://melenchon2027.fr/", "repere": "Site de la campagne", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "procuration", "type": "essentiel", "ind": 1, "titre": "Prévoir une procuration", "detail": "Si tu es absent·e le 18 avril ou le 2 mai.", "url": "Voter.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", "2027-05-01"]}, {"id": "groupe", "type": "essentiel", "ind": 1, "rejoindre": 1, "titre": "Trouver ton groupe d’action", "detail": "La carte des groupes près de chez toi.", "url": "https://actionpopulaire.fr/groupes/carte/", "repere": "Site de La France insoumise", "temps": "jour", "facon": ["militants"], "avant": [], "dates": ["", ""]}, {"id": "plan", "type": "essentiel", "ind": 1, "titre": "Faire ton plan de vote", "detail": "L’heure, le départ, avec qui.", "url": "RendezVous.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["2027-03-13", "2027-05-02"]}, {"id": "contact", "type": "terrain", "ind": 0, "rejoindre": 1, "titre": "Contacter ton groupe d’action", "detail": "Un message pour te présenter. Ça n’engage à rien.", "url": "https://actionpopulaire.fr/groupes/carte/", "repere": "Site de La France insoumise", "temps": "jour", "facon": ["militants"], "avant": ["groupe"], "dates": ["", ""]}, {"id": "compte", "type": "ligne", "ind": 0, "titre": "Suivre un nouveau compte", "detail": "Des médias et des collectifs, sans personnalités politiques.", "url": "Suivre.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "exemples", "type": "apprendre", "ind": 0, "titre": "Découvrir ce qui marche ailleurs", "detail": "En France et à l’étranger, avec leurs limites.", "url": "Exemples.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "message", "type": "ligne", "ind": 0, "titre": "Écrire à un proche", "detail": "Un message avec tes mots, ou une idée gardée pour lui.", "url": "Proches.dc.html", "repere": "Dans l’appli", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "video", "type": "ligne", "ind": 0, "titre": "Répondre à une idée reçue en vidéo", "detail": "Des réponses courtes, à regarder puis à partager.", "url": "https://www.youtube.com/@ideesrecueslfi", "repere": "Chaîne YouTube", "temps": "heure", "facon": ["seul"], "avant": [], "dates": ["", ""]}, {"id": "programme", "type": "apprendre", "ind": 0, "titre": "Lire un plan du programme", "detail": "Un thème à la fois.", "url": "https://melenchon2027.fr/programme/plans-thematiques/", "repere": "Site de la campagne", "temps": "heure", "facon": ["seul"], "avant": [], "dates": ["", ""]}, {"id": "visio", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Suivre une visio découverte", "detail": "Une heure, le jeudi à 13 h.", "url": "https://actions-victoires-populaires.qomon.org/fr/?eventFormat=online&categories=volunteer_kickoff", "repere": "Site de Victoires Populaires", "temps": "heure", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "enligne", "guide": "https://vp-boite-a-outils.notion.site/3f73a69056a0806da535eaa796ac5891", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une action en ligne", "detail": "Appels et réunions à distance.", "url": "https://actions-victoires-populaires.qomon.org/fr/?eventFormat=online", "repere": "Site de Victoires Populaires", "temps": "heure", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "cyber", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une boucle de cyber-militantisme", "detail": "Sur WhatsApp, pour sensibiliser tes proches sur les réseaux sociaux.", "url": "https://www.victoirespopulaires.fr/agir/#cyber", "repere": "Site de Victoires Populaires", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "tracts", "type": "terrain", "ind": 0, "titre": "Commander des tracts", "detail": "À faire avant de distribuer ou de faire du porte-à-porte.", "url": "https://materiel.actionpopulaire.fr/categorie-produit/materiel-militant/tracts/", "repere": "Site de matériel LFI", "temps": "heure", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "reunion", "type": "terrain", "ind": 0, "titre": "Aller à une réunion publique", "detail": "Meetings et réunions près de chez toi.", "url": "https://melenchon2027.fr/agenda-de-campagne/", "repere": "Site de La France insoumise", "temps": "soiree", "facon": ["autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "carte", "type": "terrain", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une action près de chez toi", "detail": "Apéros, tractages, porte-à-porte.", "url": "https://actions-victoires-populaires.qomon.org/fr/", "repere": "Site de Victoires Populaires", "temps": "soiree", "facon": ["autres"], "avant": [], "dates": ["", ""]}, {"id": "echange", "type": "apprendre", "ind": 0, "titre": "Préparer un échange", "detail": "Une vidéo de 54 minutes.", "url": "https://www.youtube.com/watch?v=aVkwNaVEqCo", "repere": "Vidéo YouTube", "temps": "soiree", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "appart", "type": "terrain", "ind": 0, "titre": "Inviter des proches chez toi", "detail": "Une réunion d’appartement, pour qui hésite à venir à une réunion publique.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-apero-groupe-soutiens-reunion-appartement/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["autres"], "avant": ["message"], "dates": ["", ""]}, {"id": "ecoute", "type": "terrain", "ind": 0, "titre": "Organiser une écoute collective", "detail": "Regarder une émission ensemble, puis en parler.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-une-ecoute-collective/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["autres"], "avant": [], "dates": ["", ""]}, {"id": "outils", "type": "apprendre", "ind": 0, "titre": "Se former à militer", "detail": "Quelques outils pour militer, de 1 h 30 à 2 h.", "url": "https://www.amnesty.fr/formation-quelques-outils-pour-militer", "repere": "Formation, Amnesty France", "temps": "soiree", "facon": ["seul", "militants"], "avant": [], "dates": ["", ""]}, {"id": "faq", "type": "apprendre", "ind": 0, "titre": "Répondre aux objections sur la candidature", "detail": "40 questions, avec les réponses de Victoires Populaires.", "url": "https://vp-boite-a-outils.notion.site/Questions-et-id-es-re-ues-sur-le-soutien-de-Victoires-Populaires-la-candidature-de-Jean-Luc-M-lenc-4073a69056a080d6b6eff7a51e584745", "repere": "Victoires Populaires", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "dette", "type": "apprendre", "ind": 0, "titre": "Répondre sur l’économie et la dette", "detail": "8 idées reçues, avec les réponses de Victoires Populaires.", "url": "https://vp-boite-a-outils.notion.site/Les-id-es-re-ues-sur-l-conomie-et-la-dette-4243a69056a08087b1b4fcd6afb2d1ac", "repere": "Victoires Populaires", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "distribuer", "guide": "https://vp-boite-a-outils.notion.site/3f73a69056a080db821bd3efd1a892a0", "type": "terrain", "ind": 0, "titre": "Distribuer des tracts", "detail": "Où se placer, et comment engager la conversation.", "url": "https://infos.actionpopulaire.fr/fiches/distribuer-des-tracts/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "porte", "guide": "https://vp-boite-a-outils.notion.site/3e33a69056a080edb656e467d45b7cc6", "type": "terrain", "ind": 0, "titre": "Faire du porte-à-porte", "detail": "Les étapes, et des questions ouvertes pour commencer.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-porte-a-porte/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "apero", "type": "terrain", "ind": 0, "titre": "Tenir un apéro de rue", "detail": "Une table, de quoi grignoter, un rendez-vous à répéter.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-apero-de-rue/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "paroles", "type": "terrain", "ind": 0, "titre": "Tenir un porteur de paroles", "detail": "Une question affichée, et les passants racontent.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-porteur-de-paroles/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "relais", "type": "terrain", "ind": 0, "titre": "Trouver un relais d’immeuble", "detail": "Une personne convaincue qui informe ses voisins, avec son accord.", "url": "https://infos.actionpopulaire.fr/fiches/recruter-correspondant-immeuble/", "repere": "Fiche LFI", "temps": "heure", "facon": ["militants"], "avant": ["porte"], "dates": ["", ""]}];
-var AIDE = { essentiel: '', terrain: 'Dehors ou chez toi, avec d’autres.', ligne: 'Depuis ton téléphone.', apprendre: 'Pour avoir des arguments. Ça se reprend, rien à cocher.' };
-var r = this.lire('osm-reglages'), o = this.lire('osm-suivi'); o.faits = o.faits || {}; o.refus = o.refus || {}; o.plusTard = o.plusTard || {};
-var temps = r.temps || 'heure', facon = r.facon || null, rang = { jour: 0, heure: 1, soiree: 2 };
-var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, auj = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
-var lundiD = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)), lundi = lundiD.getFullYear() + '-' + z(lundiD.getMonth() + 1) + '-' + z(lundiD.getDate());
-var titres = {}; CAT.forEach(function (a) { titres[a.id] = a.titre; });
-var resteEssentiel = CAT.some(function (a) { return a.type === 'essentiel' && !o.faits[a.id] && !o.refus[a.id] && (!a.dates[1] || auj <= a.dates[1]); });
-var onglet = s.onglet || (resteEssentiel ? 'essentiel' : 'terrain');
-var pil = 'min-height:46px;padding:0 4px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;';
-// Seulement les actions gardées pour cette semaine, et celles faites cette semaine (maquette du 5 décembre).
-o.gardes = o.gardes || {};
-var prevue = function (a) { return o.gardes[a.id] >= lundi && !o.refus[a.id]; }, faiteSemaine = function (a) { return o.faits[a.id] >= lundi; };
-var liste = CAT.filter(function (a) { return prevue(a) || faiteSemaine(a); });
-var cle = function (a) { return o.faits[a.id] ? 1 : 0; };
-liste = liste.map(function (a, i) { return [a, i]; }).sort(function (x, y) { return cle(x[0]) - cle(y[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
-var nAFaire = liste.filter(function (a) { return !o.faits[a.id]; }).length, nFaites = liste.length - nAFaire;
-var prepare = r.tempsPour >= lundi || r.tempsLe >= lundi, enPause = prepare && r.pause >= lundi, nEnvies = (r.envies || [1, 2, 3, 4, 5]).length;
-var nomTemps = r.dureeNom || { jour: '5 min par jour', heure: '1 h', soiree: 'une soirée' }[temps];
-var resume = !prepare ? 'Ton temps et tes envies' : enPause ? 'Pause cette semaine' : nomTemps.charAt(0).toUpperCase() + nomTemps.slice(1) + ' · ' + nEnvies + (nEnvies > 1 ? ' envies' : ' envie');
-return Object.assign({
-changer: function () { try { window.memoireDemo.setItem('osm-hebdo-depuis', 'semaine'); } catch (e) {} },
-resume: resume, resumeAction: prepare ? 'Changer →' : 'Choisir →', resumeAria: (prepare ? 'Changer ton temps et tes envies. ' : 'Choisir ton temps et tes envies. ') + resume,
-temps: [['jour', '5 min/jour'], ['heure', '1 h'], ['soiree', 'Une soirée']].map(function (x) { return { nom: x[1], actif: temps === x[0], style: pil + (temps === x[0] ? 'background:#10312B;color:#FFFFFF' : 'background:#FFFFFF;color:#10312B'), choisir: function () { var n = self.lire('osm-reglages'); n.temps = x[0]; n.tempsLe = auj; self.ecrire('osm-reglages', n); } }; }),
-onglets: [['essentiel', 'Essentiel'], ['terrain', 'Terrain'], ['ligne', 'En ligne'], ['apprendre', 'Apprendre']].map(function (x) { return { nom: x[1], actif: onglet === x[0], choisir: function () { self.setState({ onglet: x[0], partage: null }); } }; }),
-styleAide: 'flex:none;margin:-4px 0 0;font-size:14px;line-height:1.35;color:#B9D3C9;display:' + (liste.length ? 'block' : 'none'),
-aide: nAFaire ? nAFaire + ' à faire' + (nFaites ? ', ' + nFaites + (nFaites > 1 ? ' faites' : ' faite') : '') + ' cette semaine.' : 'Tout est fait cette semaine : ' + nFaites + (nFaites > 1 ? ' actions.' : ' action.'),
-styleVide: 'flex-direction:column;gap:6px;padding:8px 2px;display:' + (liste.length ? 'none' : 'flex'),
-actions: liste.map(function (a) {
-var f = !!o.faits[a.id], non = !f && !!o.refus[a.id], tard = !f && !non && o.plusTard[a.id] >= lundi, garde = !f && !non && !tard && o.gardes[a.id] >= lundi;
-var manque = a.avant.filter(function (x) { return !o.faits[x]; });
-var detail = non ? 'Pas pour moi' : tard ? 'Pas cette semaine' : manque.length ? 'D’abord : ' + titres[manque[0]] : a.dates[0] && auj < a.dates[0] ? 'À partir du ' + Number(a.dates[0].slice(8)) + ' mars.' : a.detail;
-return {
-titre: a.titre, detail: detail, sortie: sortie(a.url), styleSortie: 'display:' + (a.url.indexOf('http') === 0 ? 'inline-block' : 'none'), url: a.url, fait: f, fleche: a.url.indexOf('http') === 0 ? '' : '→',
-aria: (f ? 'Fait : ' : 'Marquer comme fait : ') + a.titre,
-ariaPartage: 'Partager : ' + a.titre,
-stylePartager: 'flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#E3F1E8;color:#10312B;place-items:center;cursor:pointer;display:' + (a.url.indexOf('http') === 0 ? 'grid' : 'none'),
-partager: function () { partagerAction(self, a); },
-g: (function () { var g = self.garder({ id: 'action-' + a.id, titre: a.titre, source: a.repere, url: a.url, action: a }); return g; })(),
-styleGuide: 'align-self:flex-start;min-height:40px;margin:-4px 0 0 14px;color:#10312B;font-size:15px;font-weight:600;line-height:1.3;text-underline-offset:3px;align-items:center;gap:5px;display:' + (a.guide ? 'flex' : 'none'), urlGuide: a.guide || '',
-styleTitre: 'font-size:16px;font-weight:600;line-height:1.2;' + (f ? 'text-decoration:line-through;color:#47695F' : non ? 'color:#47695F' : ''),
-styleRond: 'display:grid' + (a.type !== 'apprendre' || f ? '' : ';visibility:hidden'),
-styleRemettre: 'flex:none;min-height:44px;padding:0 4px;border:0;background:transparent;color:#10312B;font-family:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:' + (f ? 'none' : 'block'),
-remettre: function () { var p = self.lire('osm-suivi'); p.gardes = p.gardes || {}; delete p.gardes[a.id]; self.ecrire('osm-suivi', p); },
-basculer: function () { var p = self.lire('osm-suivi'); p.faits = p.faits || {}; p.refus = p.refus || {}; if (p.faits[a.id]) delete p.faits[a.id]; else { p.faits[a.id] = auj; delete p.refus[a.id]; } if (p.courant === a.id) p.courant = ''; self.ecrire('osm-suivi', p); }
-}; }),
-panneau: self.panneau()
-}, panneauPartage(this));
-}
-}
-return Component;
-})();
-E["Hebdo"]=(function(){
-var TEMPS = [[15, '15 min', 'jour', '15 min'], [30, '30 min', 'jour', '30 min'], [60, '1 h', 'heure', '1 h'], [120, '2 h', 'heure', '2 h'], [180, 'Une soirée ou plus', 'soiree', 'une soirée ou plus'], [0, 'Pas cette semaine', '', '']];
-var ENVIES = [['terrain', 'Sur le terrain'], ['ligne', 'En ligne'], ['proches', 'Parler à mes proches'], ['apprendre', 'Apprendre'], ['don', 'Financer une organisation militante ou un média']];
-var DEFAUT = ['terrain', 'ligne', 'proches', 'apprendre', 'don'];
-class Component extends DCLogic {
-constructor(props) { super(props); this.state = { rev: 0 }; }
-lire(k) { var o = {}; try { o = JSON.parse(window.memoireDemo.getItem(k) || '{}') || {}; } catch (e) {} return o; }
-renderVals() {
-var self = this, r = this.lire('osm-reglages'), o = this.lire('osm-suivi');
-var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }, j = function (x) { return x.getFullYear() + '-' + z(x.getMonth() + 1) + '-' + z(x.getDate()); };
-var auj = j(d), dim = d.getDay() === 0;
-var cibleD = dim ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) : new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
-var cible = j(cibleD), avant = j(new Date(cibleD.getFullYear(), cibleD.getMonth(), cibleD.getDate() - 7));
-var faits = o.faits || {}, n = Object.keys(faits).filter(function (k) { return faits[k] >= avant && faits[k] < cible; }).length;
-var duree = r.tempsPour === cible ? (r.pause === cible ? 0 : r.duree) : null;
-if (duree === undefined) duree = null;
-var envies = r.envies || DEFAUT;
-var ecrire = function (f) { var x = self.lire('osm-reglages'); f(x); try { window.memoireDemo.setItem('osm-reglages', JSON.stringify(x)); } catch (e) {} self.setState({ rev: Date.now() }); };
-var puce = 'min-height:44px;padding:8px 16px;border:0;border-radius:22px;text-align:left;line-height:1.2;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;';
-var pause = duree === 0, pret = duree > 0 && envies.length > 0;
-var depuis = ''; try { depuis = window.memoireDemo.getItem('osm-hebdo-depuis') || ''; } catch (e) {}
-var retour = { semaine: 'Semaine.dc.html', reglages: 'Reglages.dc.html' }[depuis] || '';
-return {
-titre: retour ? 'Ton temps et tes envies' : 'Ta semaine commence',
-allerUrl: retour || 'Parcourir.dc.html', allerNom: retour ? 'Enregistrer' : 'Prépare ta semaine',
-passee: n ? (dim ? 'Cette semaine' : 'La semaine dernière') + ' : ' + (n > 1 ? n + ' actions faites.' : 'une action faite.') : '',
-stylePassee: 'margin:0;font-size:16px;line-height:1.35;display:' + (n ? 'block' : 'none'),
-temps: TEMPS.map(function (x) { var a = duree === x[0]; return { nom: x[1], actif: a ? 'true' : 'false', choisir: function () { ecrire(function (y) { y.tempsLe = auj; y.tempsPour = cible; if (x[0]) { y.duree = x[0]; y.dureeNom = x[3]; y.temps = x[2]; delete y.pause; } else { y.pause = cible; } }); } }; }),
-styleEnvies: 'flex-direction:column;gap:10px;display:' + (pause ? 'none' : 'flex'),
-envies: ENVIES.map(function (x) { var a = envies.indexOf(x[0]) >= 0; return { nom: x[1], actif: a ? 'true' : 'false', styleCoche: 'flex:none;display:' + (a ? 'block' : 'none'), style: 'box-sizing:border-box;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid #285B50;background:transparent;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
-styleCase: 'flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;' + (a ? 'background:#FFCB3D;color:#10312B;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'), choisir: function () { ecrire(function (y) { var e = (y.envies || DEFAUT).slice(), k = e.indexOf(x[0]); if (k >= 0) e.splice(k, 1); else e.push(x[0]); y.envies = e; }); } }; }),
-stylePause: 'flex-direction:column;gap:6px;display:' + (pause ? 'flex' : 'none'),
-questionTemps: 'Combien de temps ' + (dim ? 'pour la semaine qui vient' : 'cette semaine') + ' ?',
-pause: dim ? 'Pas de suggestion la semaine qui vient. On se retrouve dimanche prochain.' : 'Pas de suggestion cette semaine. On se retrouve dimanche.',
-aide: duree === null ? 'Choisis ton temps pour continuer.' : !pause && !envies.length ? 'Coche au moins une envie.' : '',
-styleAide: 'margin:0;font-size:14px;line-height:1.35;color:#B9D3C9;text-align:center;display:' + (duree === null || (!pause && !envies.length) ? 'block' : 'none'),
-styleAller: 'display:' + (pret || (retour && pause) ? 'flex' : 'none'),
-styleAccueil: 'display:' + (pause && !retour ? 'flex' : 'none')
-};
-}
-}
-return Component;
-})();
 E["Reglages"]=(function(){
 function appareil() {
 var ua = '', n = {};
@@ -3245,7 +2658,7 @@ var texte = !prepare ? 'Ton temps et tes envies' : pause ? 'Pause cette semaine'
 return { changer: function () { try { window.memoireDemo.setItem('osm-hebdo-depuis', 'reglages'); } catch (e) {} }, texte: texte, action: prepare ? 'Changer →' : 'Choisir →', aria: (prepare ? 'Changer ton temps et tes envies. ' : 'Choisir ton temps et tes envies. ') + texte };
 })(),
 rappels: this.choixDe('rappel', [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Non merci']]),
-pourquoi: 'La campagne dure encore ' + Math.max(0, Math.round((Date.UTC(2027, 3, 18) - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5)) + ' jours, et on oublie vite. Le dimanche soir, un rappel t’ouvre ta semaine : ton temps, tes envies. Rien d’autre : ni publicité, ni appel aux dons.',
+pourquoi: 'La campagne dure encore ' + Math.max(0, Math.round((Date.UTC(2027, 3, 18) - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 864e5)) + ' jours, et on oublie vite. Le dimanche soir, un rappel te ramène dans l’appli. Rien d’autre : ni publicité, ni appel aux dons.',
 reperes: [
 { titre: 'Indépendante', texte: 'Ni La France insoumise ni la campagne ne la publient. Elle renvoie vers leurs sites et vers d’autres.' },
 { titre: 'Rien ne quitte ton téléphone', texte: 'Pas de compte. Si tu actives les rappels, seule l’adresse d’abonnement de ton téléphone est gardée.' },
@@ -3259,7 +2672,7 @@ return Component;
 })();
 E["Proposer"]=(function(){
 var VIDE = { lien: '', pourquoi: '', rubrique: null, envoye: false, erreur: '' };
-var RUBRIQUES = [['former', 'Ressources'], ['exemples', 'Ils l’ont fait'], ['suivre', 'Comptes à suivre'], ['financer', 'Financer'], ['discuter', 'Discuter'], ['agir', 'Agir'], ['actualite', 'Actualité'], ['autre', 'Autre']];
+var RUBRIQUES = [['suivre', 'Comptes à suivre'], ['financer', 'Financer'], ['discuter', 'Discuter'], ['agir', 'Agir'], ['actualite', 'Actualité'], ['autre', 'Autre']];
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = Object.assign({}, VIDE); }
 componentWillUnmount() { Object.assign(this.state, VIDE); }
@@ -4006,7 +3419,7 @@ themes: THEMES.filter(function (t) { return nb[t]; }).map(function (t) { return 
 styleTheme: 'flex:none;flex-direction:column;gap:2px;' + montre(!mots && !!filtre, 'flex'),
 themeChoisi: filtre,
 toutesThemes: function () { defile(); self.setState({ filtre: '' }); },
-styleChercher: 'display:block',
+styleChercher: 'display:' + (!mots && !!filtre ? 'none' : 'block'),
 motsCherches: this.state.mots || '',
 styleEffacer: 'display:' + (mots ? 'grid' : 'none'),
 ecrire: function (e) { defile(); self.setState({ mots: e.target.value }); },
@@ -4250,18 +3663,6 @@ return {
 }
 return Component;
 })();
-E["Jeux"]=(function(){
-var JEUX = [
-{ titre: 'Travail, mérite et solidarité', detail: 'Ce qu’on entend sur la pauvreté, le travail et les aides, vérifié en chiffres.', question: '« La société ne devrait être solidaire qu’avec les personnes les plus méritantes. » Et toi, qu’en penses-tu ?', duree: 'Environ 20 minutes', url: 'https://feedlibre.github.io/jeux/travail-merite-solidarite/?depuis=appli' }];
-class Component extends DCLogic {
-renderVals() {
-return {
-jeux: JEUX.map(function (j) { return { titre: j.titre, detail: j.detail, question: j.question, duree: j.duree, url: j.url, aria: 'Jouer à « ' + j.titre + ' », ' + j.duree.toLowerCase() + ', sur le site des jeux' }; })
-};
-}
-}
-return Component;
-})();
 E["Agir"]=(function(){
 function adresseAppli() {
 try { var l = window.location; if (/^https?:$/.test(l.protocol) && !/claude/.test(l.hostname)) return l.origin + l.pathname; } catch (e) {}
@@ -4300,7 +3701,7 @@ var BADGES = {"Site de La France insoumise": "La France insoumise", "Site de Vic
 var badge = function (a) { return a.rep ? 'Bon Pote, dans l’appli →' : a.url.indexOf('http') !== 0 ? 'Dans l’appli →' : (BADGES[a.repere] || 'Site') + ' ↗'; };
 var sortie = function (u) { return (/youtube\.com|youtu\.be/.test(u) ? 'YouTube' : /instagram\.com/.test(u) ? 'Instagram' : /bsky\.app/.test(u) ? 'Bluesky' : 'Site') + ' ↗'; };
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { onglet: 'terrain', partage: null, choisi: null }; }
+constructor(props) { super(props); this.state = { onglet: 'terrain', partage: null, choisi: null, ouvertes: {} }; }
 cleListe() { return 'on-s-y-met-a-lui-dire'; }
 lireListe() {
 try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
@@ -4378,21 +3779,28 @@ var montre = function (oui, forme) { return 'display:' + (oui ? forme : 'none');
 var rh = {}; try { rh = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
 var FA = rh.objet === 'commun' ? [] : rh.facons || (rh.facon ? [rh.facon] : []);
 var pourMoi = function (a) { return !(rh.objet === 'commun' && a.campagne) && (!a.pour || !FA.length || a.pour.some(function (x) { return FA.indexOf(x) >= 0; })); };
+var nSec = 0, OUV = self.state.ouvertes || {};
 SEC[onglet].forEach(function (sec) {
 var L = sec[1].filter(pourMoi);
+var cle = onglet + '|' + sec[0], rang = L.length ? nSec++ : -1;
+var ouverte = !sec[0] || (cle in OUV ? OUV[cle] : rang === 0);
+var basculer = function () { var o = Object.assign({}, self.state.ouvertes); o[cle] = !ouverte; self.setState({ ouvertes: o }); };
 L.forEach(function (a, k) {
 var premier = k === 0, dernier = k === L.length - 1;
 var dehors = a.url.indexOf('http') === 0, deux = !!(a.guide && dehors);
 lignes.push({
 section: premier ? sec[0] : '', note: dernier ? sec[2] : '',
 titre: a.titre, detail: a.detail, sortie: badge(a), url: a.url, fleche: '',
-styleSection: montre(premier && sec[0], 'block'),
+styleSection: montre(premier && sec[0], 'block') + ';padding:' + (rang === 0 ? '0' : '16px 0 0'), ouvre: premier && sec[0] && ouverte ? 'oui' : 'non',
+ouverte: ouverte, basculer: basculer, styleCarte: montre(ouverte, 'flex'),
+styleRepli: 'font:inherit;letter-spacing:inherit;min-height:52px;padding:6px 0;' + (ouverte ? 'border-bottom:0' : ''),
+styleFleche: 'flex:none;transition:transform .15s;transform:rotate(' + (ouverte ? '180' : '0') + 'deg)',
 styleLien: montre(!deux, 'flex'), styleSeul: montre(deux, 'flex'),
 styleDetail: montre(onglet === 'ligne', 'block'),
 styleSortie: montre(!deux, 'inline-block'),
 styleSortieLien: montre(deux, 'inline-flex'),
 styleGuide: montre(a.guide, 'inline-flex'),
-styleNote: 'flex:none;margin:0;padding:2px 4px 4px;font-size:14px;line-height:1.35;color:#47695F;' + montre(dernier && sec[2], 'block'),
+styleNote: 'flex:none;margin:0;padding:2px 4px 4px;font-size:14px;line-height:1.35;color:#47695F;' + montre(dernier && sec[2] && ouverte, 'block'),
 ouvrir: function () { if (a.rep) { try { window.memoireDemo.setItem('osm-reponses-voulue', a.rep); } catch (e) {} } },
 urlGuide: a.guide || '',
 g: self.garder({ id: 'action-' + a.id, titre: a.titre, source: a.repere, url: a.url, action: a })
@@ -4409,486 +3817,20 @@ panneau: self.panneau()
 }
 return Component;
 })();
-E["Parcourir"]=(function(){
-(function () {
-if (window.osmPile) return; window.osmPile = true;
-var d = null;
-var carte = function (e) { var x = e.target; return x && x.closest ? x.closest('[data-pile]') : null; };
-var bouton = function (c, sens) { for (var n = c.parentNode; n && n.querySelector; n = n.parentNode) { var b = n.querySelector('[data-geste="' + sens + '"]'); if (b) return b.offsetParent ? b : null; } return null; };
-var tampons = function (c, dx) { var g = c.querySelector('[data-tampon="gauche"]'), r = c.querySelector('[data-tampon="droite"]'); if (r) r.style.opacity = dx > 0 ? Math.min(1, dx / 90) : 0; if (g) g.style.opacity = dx < 0 ? Math.min(1, -dx / 90) : 0; };
-document.addEventListener('pointerdown', function (e) { var c = carte(e); if (!c || e.button > 0) return; d = { c: c, x: e.clientX, y: e.clientY, dx: 0, actif: false, id: e.pointerId }; }, true);
-document.addEventListener('pointermove', function (e) {
-if (!d || e.pointerId !== d.id) return;
-var dx = e.clientX - d.x, dy = e.clientY - d.y;
-if (!d.actif) { if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)) { d = null; return; } d.actif = true; d.c.style.transition = 'none'; }
-d.dx = dx; d.c.style.transform = 'translate(' + dx + 'px,' + (dy * 0.15) + 'px) rotate(' + (dx / 22) + 'deg)'; tampons(d.c, dx);
-e.preventDefault();
-}, { capture: true, passive: false });
-var fin = function (e) {
-if (!d || e.pointerId !== d.id) return;
-var x = d; d = null; if (!x.actif) return;
-x.c.osmGlisse = Date.now();
-x.c.style.transition = 'transform .22s ease, opacity .22s ease';
-var sens = x.dx > 0 ? 'droite' : 'gauche', b = bouton(x.c, sens);
-if (b && Math.abs(x.dx) > Math.min(110, x.c.offsetWidth * 0.3)) {
-x.c.style.transform = 'translate(' + (x.dx > 0 ? 1 : -1) * x.c.offsetWidth * 1.4 + 'px, 30px) rotate(' + (x.dx > 0 ? 18 : -18) + 'deg)';
-setTimeout(function () { b.click(); }, 200);
-} else { x.c.style.transform = ''; tampons(x.c, 0); }
-};
-document.addEventListener('pointerup', fin, true);
-document.addEventListener('pointercancel', fin, true);
-document.addEventListener('click', function (e) { var c = carte(e); if (c && c.osmGlisse && Date.now() - c.osmGlisse < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
-window.osmPileSuivante = function () {
-var c = document.querySelector('#tel [data-pile]') || document.querySelector('[data-pile]'); if (!c) return;
-c.style.transition = 'none'; c.style.transform = 'translateY(14px) scale(.96)'; c.style.opacity = '0.6'; tampons(c, 0);
-requestAnimationFrame(function () { requestAnimationFrame(function () { c.style.transition = 'transform .2s ease, opacity .2s ease'; c.style.transform = ''; c.style.opacity = ''; }); });
-};
-})();
-var CAT = [{"id": "inscription", "type": "essentiel", "ind": 1, "titre": "Vérifier ton inscription", "detail": "Sur les listes électorales, jusqu’au 12 mars.", "url": "Voter.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", "2027-03-12"]}, {"id": "soutien", "type": "essentiel", "ind": 1, "titre": "Signer le soutien à la candidature", "detail": "Sur le site de la campagne.", "url": "https://melenchon2027.fr/", "repere": "Site de la campagne", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "procuration", "type": "essentiel", "ind": 1, "titre": "Prévoir une procuration", "detail": "Si tu es absent·e le 18 avril ou le 2 mai.", "url": "Voter.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", "2027-05-01"]}, {"id": "groupe", "type": "essentiel", "ind": 1, "rejoindre": 1, "titre": "Trouver ton groupe d’action", "detail": "La carte des groupes près de chez toi.", "url": "https://actionpopulaire.fr/groupes/carte/", "repere": "Site de La France insoumise", "temps": "jour", "facon": ["militants"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "plan", "type": "essentiel", "ind": 1, "titre": "Faire ton plan de vote", "detail": "L’heure, le départ, avec qui.", "url": "RendezVous.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["2027-03-13", "2027-05-02"]}, {"id": "contact", "type": "terrain", "ind": 0, "rejoindre": 1, "titre": "Contacter ton groupe d’action", "detail": "Un message pour te présenter. Ça n’engage à rien.", "url": "https://actionpopulaire.fr/groupes/carte/", "repere": "Site de La France insoumise", "temps": "jour", "facon": ["militants"], "avant": ["groupe"], "dates": ["", ""], "campagne": 1}, {"id": "compte", "type": "ligne", "ind": 0, "titre": "Suivre un nouveau compte", "detail": "Des médias et des collectifs, sans personnalités politiques.", "url": "Suivre.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "exemples", "type": "apprendre", "ind": 0, "titre": "Découvrir ce qui marche ailleurs", "detail": "En France et à l’étranger, avec leurs limites.", "url": "Exemples.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "message", "type": "ligne", "ind": 0, "titre": "Écrire à un proche", "detail": "Un message avec tes mots, ou une idée gardée pour lui.", "url": "Proches.dc.html", "repere": "Dans l’appli", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "video", "type": "ligne", "ind": 0, "titre": "Répondre à une idée reçue en vidéo", "detail": "Des réponses courtes, à regarder puis à partager.", "url": "https://www.youtube.com/@ideesrecueslfi", "repere": "Chaîne YouTube", "temps": "heure", "facon": ["seul"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "programme", "type": "apprendre", "ind": 0, "titre": "Lire un plan du programme", "detail": "Un thème à la fois.", "url": "https://melenchon2027.fr/programme/plans-thematiques/", "repere": "Site de la campagne", "temps": "heure", "facon": ["seul"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "visio", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Suivre une visio découverte", "detail": "Une heure, le jeudi à 13 h.", "url": "https://actions-victoires-populaires.qomon.org/fr/?eventFormat=online&categories=volunteer_kickoff", "repere": "Site de Victoires Populaires", "temps": "heure", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "enligne", "guide": "https://vp-boite-a-outils.notion.site/3f73a69056a0806da535eaa796ac5891", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une action en ligne", "detail": "Appels et réunions à distance.", "url": "https://actions-victoires-populaires.qomon.org/fr/?eventFormat=online", "repere": "Site de Victoires Populaires", "temps": "heure", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "cyber", "type": "ligne", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une boucle de cyber-militantisme", "detail": "Sur WhatsApp, pour sensibiliser tes proches sur les réseaux sociaux.", "url": "https://www.victoirespopulaires.fr/agir/#cyber", "repere": "Site de Victoires Populaires", "temps": "jour", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "tracts", "type": "terrain", "ind": 0, "titre": "Commander des tracts", "detail": "À faire avant de distribuer ou de faire du porte-à-porte.", "url": "https://materiel.actionpopulaire.fr/categorie-produit/materiel-militant/tracts/", "repere": "Site de matériel LFI", "temps": "heure", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""], "campagne": 1}, {"id": "reunion", "type": "terrain", "ind": 0, "titre": "Aller à une réunion publique", "detail": "Meetings et réunions près de chez toi.", "url": "https://melenchon2027.fr/agenda-de-campagne/", "repere": "Site de La France insoumise", "temps": "soiree", "facon": ["autres", "militants"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "carte", "type": "terrain", "ind": 0, "rejoindre": 1, "titre": "Rejoindre une action près de chez toi", "detail": "Apéros, tractages, porte-à-porte.", "url": "https://actions-victoires-populaires.qomon.org/fr/", "repere": "Site de Victoires Populaires", "temps": "soiree", "facon": ["autres"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "echange", "type": "apprendre", "ind": 0, "titre": "Préparer un échange", "detail": "Une vidéo de 54 minutes.", "url": "https://www.youtube.com/watch?v=aVkwNaVEqCo", "repere": "Vidéo YouTube", "temps": "soiree", "facon": ["seul", "autres"], "avant": [], "dates": ["", ""]}, {"id": "appart", "type": "terrain", "ind": 0, "titre": "Inviter des proches chez toi", "detail": "Une réunion d’appartement, pour qui hésite à venir à une réunion publique.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-apero-groupe-soutiens-reunion-appartement/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["autres"], "avant": ["message"], "dates": ["", ""]}, {"id": "ecoute", "type": "terrain", "ind": 0, "titre": "Organiser une écoute collective", "detail": "Regarder une émission ensemble, puis en parler.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-une-ecoute-collective/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["autres"], "avant": [], "dates": ["", ""]}, {"id": "outils", "type": "apprendre", "ind": 0, "titre": "Se former à militer", "detail": "Quelques outils pour militer, de 1 h 30 à 2 h.", "url": "https://www.amnesty.fr/formation-quelques-outils-pour-militer", "repere": "Formation, Amnesty France", "temps": "soiree", "facon": ["seul", "militants"], "avant": [], "dates": ["", ""]}, {"id": "faq", "type": "apprendre", "ind": 0, "titre": "Répondre aux objections sur la candidature", "detail": "40 questions, avec les réponses de Victoires Populaires.", "url": "https://vp-boite-a-outils.notion.site/Questions-et-id-es-re-ues-sur-le-soutien-de-Victoires-Populaires-la-candidature-de-Jean-Luc-M-lenc-4073a69056a080d6b6eff7a51e584745", "repere": "Victoires Populaires", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""], "campagne": 1}, {"id": "dette", "type": "apprendre", "ind": 0, "titre": "Répondre sur l’économie et la dette", "detail": "8 idées reçues, avec les réponses de Victoires Populaires.", "url": "https://vp-boite-a-outils.notion.site/Les-id-es-re-ues-sur-l-conomie-et-la-dette-4243a69056a08087b1b4fcd6afb2d1ac", "repere": "Victoires Populaires", "temps": "heure", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}, {"id": "distribuer", "guide": "https://vp-boite-a-outils.notion.site/3f73a69056a080db821bd3efd1a892a0", "type": "terrain", "ind": 0, "titre": "Distribuer des tracts", "detail": "Où se placer, et comment engager la conversation.", "url": "https://infos.actionpopulaire.fr/fiches/distribuer-des-tracts/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "porte", "guide": "https://vp-boite-a-outils.notion.site/3e33a69056a080edb656e467d45b7cc6", "type": "terrain", "ind": 0, "titre": "Faire du porte-à-porte", "detail": "Les étapes, et des questions ouvertes pour commencer.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-porte-a-porte/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "apero", "type": "terrain", "ind": 0, "titre": "Tenir un apéro de rue", "detail": "Une table, de quoi grignoter, un rendez-vous à répéter.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-apero-de-rue/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "paroles", "type": "terrain", "ind": 0, "titre": "Tenir un porteur de paroles", "detail": "Une question affichée, et les passants racontent.", "url": "https://infos.actionpopulaire.fr/fiches/organiser-un-porteur-de-paroles/", "repere": "Fiche LFI", "temps": "soiree", "facon": ["militants"], "avant": ["contact"], "dates": ["", ""]}, {"id": "relais", "type": "terrain", "ind": 0, "titre": "Trouver un relais d’immeuble", "detail": "Une personne convaincue qui informe ses voisins, avec son accord.", "url": "https://infos.actionpopulaire.fr/fiches/recruter-correspondant-immeuble/", "repere": "Fiche LFI", "temps": "heure", "facon": ["militants"], "avant": ["porte"], "dates": ["", ""]}, {"id": "don", "type": "don", "ind": 0, "titre": "Financer une organisation militante ou un média", "detail": "Des collectifs, des associations et des médias.", "url": "Financer.dc.html", "repere": "Dans l’appli", "temps": "jour", "facon": ["seul", "autres", "militants"], "avant": [], "dates": ["", ""]}];
-var TYPES = { essentiel: 'Essentiel', terrain: 'Terrain', ligne: 'En ligne', apprendre: 'Apprendre', don: 'Donner' };
-var TEMPS = { jour: '5 min', heure: 'Environ 1 h', soiree: 'Une soirée' };
-var FACONS = { seul: 'seul·e', autres: 'avec un groupe indépendant', militants: 'avec La France insoumise' };
-var sortie = function (u) { return (/youtube\.com|youtu\.be/.test(u) ? 'YouTube' : /instagram\.com/.test(u) ? 'Instagram' : /bsky\.app/.test(u) ? 'Bluesky' : 'Site') + ' ↗'; };
-class Component extends DCLogic {
-constructor(props) { super(props); this.state = { pile: null, i: 0, hist: [], assez: false }; }
-componentWillUnmount() { this.state.pile = null; this.state.i = 0; this.state.hist = []; this.state.assez = false; }
-lire() { var o = {}; try { o = JSON.parse(window.memoireDemo.getItem('osm-suivi') || '{}') || {}; } catch (e) {} o.faits = o.faits || {}; o.refus = o.refus || {}; o.gardes = o.gardes || {}; o.plusTard = o.plusTard || {}; o.file = o.file || []; return o; }
-ecrire(o) { try { window.memoireDemo.setItem('osm-suivi', JSON.stringify(o)); } catch (e) {} }
-renderVals() {
-var self = this, s = this.state, o = this.lire();
-var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
-var auj = d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
-var lundiD = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)), lundi = lundiD.getFullYear() + '-' + z(lundiD.getMonth() + 1) + '-' + z(lundiD.getDate());
-var cibleD = d.getDay() === 0 ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) : lundiD, cible = cibleD.getFullYear() + '-' + z(cibleD.getMonth() + 1) + '-' + z(cibleD.getDate());
-var rh = {}; try { rh = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
-var ENV = rh.envies || null, DUREE = rh.duree || 0, MINS = { jour: 5, heure: 60, soiree: 180 };
-var FA = rh.objet === 'commun' ? [] : rh.facons || (rh.facon ? [rh.facon] : []), va = function (a) { return !FA.length || a.facon.some(function (x) { return FA.indexOf(x) >= 0; }); };
-var garder = function (a) { if (rh.objet === 'commun' && a.campagne) return false; if (a.rejoindre && !va(a)) return false; if (a.ind) return true; if (DUREE && MINS[a.temps] > DUREE) return false; var e = a.id === 'message' ? 'proches' : a.type; return ENV ? ENV.indexOf(e) >= 0 : true; };
-if (!s.pile) s.pile = CAT.filter(function (a) { return !o.faits[a.id] && !o.refus[a.id] && !o.gardes[a.id] && a.avant.every(function (x) { return o.faits[x]; }) && (!a.dates[0] || auj >= a.dates[0]) && (!a.dates[1] || auj <= a.dates[1]) && garder(a); }).map(function (a, k) { return [a.id, (o.plusTard[a.id] >= lundi ? 1000 : 0) + (!va(a) ? 500 : 0) + k]; }).sort(function (x, y) { return x[1] - y[1]; }).map(function (x) { return x[0]; });
-var par = {}; CAT.forEach(function (a) { par[a.id] = a; });
-var r = {}; try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
-var temps = r.temps || 'heure', MIN = { jour: 5, heure: 60, soiree: 180 }, BUDGET = { jour: 35, heure: 60, soiree: 180 }, NOMS = { jour: '5 min par jour', heure: '1 h', soiree: 'une soirée' };
-var choisies = s.hist.filter(function (h) { return h[1] === 'garder'; }).map(function (h) { return h[0]; });
-Object.keys(o.gardes).forEach(function (x) { if (o.gardes[x] >= lundi && choisies.indexOf(x) < 0) choisies.push(x); });
-choisies = choisies.filter(function (x) { return par[x] && !o.faits[x] && !o.refus[x]; });
-var total = choisies.reduce(function (n, x) { return n + MIN[par[x].temps]; }, 0);
-var plein = !s.assez && total >= (r.duree || BUDGET[temps]) && s.i < s.pile.length;
-var a = plein ? null : (par[s.pile[s.i]] || null), reste = s.pile.length - s.i;
-var p1 = par[choisies[0]] || null, dehors1 = !!(p1 && p1.url.indexOf('http') === 0);
-var gardees = choisies.length, passees = s.hist.filter(function (h) { return h[1] === 'passer'; }).length;
-var choisir = function (type) { return function () {
-if (!a) return; var p = self.lire();
-if (type === 'garder') p.gardes[a.id] = cible; if (type === 'fait') p.faits[a.id] = auj; if (type === 'non') p.refus[a.id] = auj; if (type === 'passer') p.plusTard[a.id] = cible;
-self.ecrire(p);
-self.setState({ i: s.i + 1, hist: s.hist.concat([[a.id, type]]) });
-try { setTimeout(function () { window.osmPileSuivante && window.osmPileSuivante(); }, 0); } catch (e) {}
-}; };
-var f = a && rh.objet !== 'commun' ? a.facon.map(function (x) { return FACONS[x]; }) : [];
-var facon = f.length ? (f.length > 1 ? f.slice(0, -1).join(', ') + ' ou ' + f[f.length - 1] : f[0]) : '';
-var dehors = a && a.url.indexOf('http') === 0;
-return {
-compte: a || plein ? (s.i + (plein ? 0 : 1)) + ' sur ' + s.pile.length : s.pile.length + ' actions vues',
-styleAnnuler: 'min-height:36px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;align-items:center;gap:6px;display:' + (s.hist.length ? 'flex' : 'none'),
-annuler: function () { var h = s.hist[s.hist.length - 1]; if (!h) return; var p = self.lire(); if (h[1] === 'garder') delete p.gardes[h[0]]; if (h[1] === 'fait') delete p.faits[h[0]]; if (h[1] === 'non') delete p.refus[h[0]]; if (h[1] === 'passer') delete p.plusTard[h[0]]; self.ecrire(p); self.setState({ i: s.i - 1, hist: s.hist.slice(0, -1) }); },
-stylePile: 'flex:1;min-height:0;position:relative;margin-bottom:4px;display:' + (a ? 'block' : 'none'),
-styleFond1: 'position:absolute;top:8px;left:10px;right:10px;bottom:6px;border-radius:30px;background:#2F6457;display:' + (reste > 1 ? 'block' : 'none'),
-styleFond2: 'position:absolute;top:16px;left:22px;right:22px;bottom:-2px;border-radius:30px;background:#1E4B41;display:' + (reste > 2 ? 'block' : 'none'),
-carte: a ? { styleGuide: 'align-self:flex-start;min-height:40px;margin:2px 0 -10px;color:#10312B;font-size:15px;font-weight:600;line-height:1.3;text-underline-offset:3px;align-items:center;gap:5px;display:' + (a.guide ? 'flex' : 'none'), urlGuide: a.guide || '', titre: a.titre, detail: a.detail, type: TYPES[a.type] || '', temps: TEMPS[a.temps] || '', facon: facon ? facon.charAt(0).toUpperCase() + facon.slice(1) + '.' : '', repere: a.repere, url: a.url, sortie: dehors ? sortie(a.url) : '', stylePastille: 'flex:none;padding:3px 9px;border-radius:999px;background:rgba(16,49,43,.09);font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;display:' + (dehors ? 'inline-block' : 'none'), styleFleche: 'flex:none;display:' + (dehors ? 'none' : 'block') } : { styleGuide: 'display:none', urlGuide: '', titre: '', detail: '', type: '', temps: '', facon: '', repere: '', url: 'Main.dc.html', sortie: '', stylePastille: 'display:none', styleFleche: 'display:none' },
-styleBoutons: 'flex:none;flex-direction:column;gap:4px;display:' + (a ? 'flex' : 'none'),
-passer: choisir('passer'), garder: choisir('garder'), fait: choisir('fait'), non: choisir('non'),
-styleFin: 'flex:1;flex-direction:column;justify-content:center;gap:14px;padding:0 4px 24px;display:' + (a ? 'none' : 'flex'),
-finTitre: plein ? 'Ta semaine est remplie.' : gardees ? 'Ta semaine est prête.' : 'C’est tout pour l’instant.',
-premier: p1 ? { titre: p1.titre, url: p1.url, sortie: dehors1 ? sortie(p1.url) : '', stylePastille: 'flex:none;padding:3px 9px;border-radius:999px;background:rgba(16,49,43,.12);font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;display:' + (dehors1 ? 'inline-block' : 'none'), styleFleche: 'flex:none;display:' + (dehors1 ? 'none' : 'block') } : { titre: '', url: 'Main.dc.html', sortie: '', style: 'display:none', stylePastille: 'display:none', styleFleche: 'display:none' },
-second: { url: p1 ? 'Semaine.dc.html' : 'Main.dc.html', texte: p1 ? 'Voir ta semaine' : 'Voir ta suggestion sur l’accueil', trait: p1 ? 'oui' : 'non' },
-styleContinuer: 'min-height:44px;padding:0 6px;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;align-self:center;display:' + (plein ? 'block' : 'none'),
-continuer: function () { self.setState({ assez: true }); },
-styleRecommencer: 'min-height:44px;padding:0 6px;border:0;background:transparent;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;align-self:center;display:' + (plein ? 'none' : 'block'),
-bilan: plein ? (gardees > 1 ? 'Ces ' + gardees + ' actions remplissent' : 'Cette action remplit') + ' le temps que tu as prévu : ' + (r.dureeNom || NOMS[temps]) + '. Tu peux commencer maintenant, ou continuer à trier.' : (gardees ? 'Tu as choisi ' + (gardees > 1 ? gardees + ' actions' : 'une action') + ' pour cette semaine.' : 'Rien de choisi cette fois.') + (passees ? ' ' + (passees > 1 ? 'Les ' + passees + ' actions « Pas cette semaine » te seront reproposées lundi.' : 'L’action « Pas cette semaine » te sera reproposée lundi.') : ''),
-recommencer: function () { self.setState({ pile: null, i: 0, hist: [], assez: false }); }
-};
-}
-}
-return Component;
-})();
-E["RendezVous"]=(function(){
-class Component extends DCLogic {
-constructor(props) {
-super(props);
-this.state = { heure: '11 h', depart: 'Chez moi', avec: 'Un proche' };
-}
-renderVals() {
-var self = this;
-var s = this.state;
-var groupe = function (cle, titre, noms) {
-return {
-titre: titre,
-choix: noms.map(function (nom) {
-var actif = s[cle] === nom;
-return { nom: nom, actif: actif, choisir: function () { var n = {}; n[cle] = nom; self.setState(n); } };
-})
-};
-};
-var depart = { 'Chez moi': 'de chez moi', 'Ma famille': 'de chez ma famille', 'Ailleurs': "d'un autre endroit" };
-var avec = { 'En solo': '', 'Un proche': ' avec un proche', 'Plusieurs': ' à plusieurs' };
-return {
-groupes: [
-groupe('heure', 'À quelle heure ?', ['9 h', '11 h', '15 h', '17 h']),
-groupe('depart', "D'où je pars ?", ['Chez moi', 'Ma famille', 'Ailleurs']),
-groupe('avec', 'Avec qui ?', ['En solo', 'Un proche', 'Plusieurs'])
-],
-phrase: "J'irai voter à " + s.heure + ', en partant ' + depart[s.depart] + (avec[s.avec] ? ',' + avec[s.avec] : '') + '.'
-};
-}
-}
-return Component;
-})();
-E["Former"]=(function(){
-class Component extends DCLogic {
-constructor(props) { super(props); this.state = { filtre: '' }; }
-componentWillUnmount() { this.state.filtre = ''; }
-componentDidMount() { var v = null; try { v = window.memoireDemo.getItem('osm-theme-voulu'); window.memoireDemo.removeItem('osm-theme-voulu'); } catch (e) {} if (v !== null) this.setState({ filtre: v }); }
-renderVals() {
-var sortie = function (u) { return (/youtube\.com|youtu\.be/.test(u) ? 'YouTube' : /instagram\.com/.test(u) ? 'Instagram' : /bsky\.app/.test(u) ? 'Bluesky' : 'Site') + ' ↗'; };
-var picto = "place-items:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:#541B38;color:#FFFFFF;vertical-align:middle;position:relative;top:-1px;display:";
-var self = this, filtre = this.state.filtre;
-var RES = [
-{ theme: "Féminisme", titre: "Violences sexistes et sexuelles", video: true, editeur: "#NousToutes, 33 min", url: "https://indymotion.fr/w/jbGuZKGAWBGAbkWXeXV9wM" },
-{ theme: "Migrations", titre: "Migrations : pour un débat éclairé", editeur: "Dossier, Désinfox-Migrations", url: "https://desinfoxmigrations.fr/pour-un-debat-eclaire-sur-les-migrations-dossier/" },
-{ theme: "Extrême droite", titre: "Chronologie du FN-RN", editeur: "Article et PDF, La Horde", url: "https://lahorde.info/Chronologie-du-FN-RN-des-origines-a-nos-jours-mise-a-jour-2026" },
-{ theme: "Médias", titre: "Médias : qui possède quoi ?", editeur: "Carte, Acrimed", url: "https://www.acrimed.org/Medias-francais-qui-possede-quoi" },
-{ theme: "Extrême droite", titre: "« On ne les a jamais essayés »", editeur: "On a déjà essayé, enquêtes par région", url: "https://www.mediacites.fr/on-a-deja-essaye/" }
-];
-var parTheme = {};
-RES.forEach(function (l) { parTheme[l.theme] = (parTheme[l.theme] || 0) + 1; });
-var noms = Object.keys(parTheme).sort(function (a, b) { return parTheme[b] - parTheme[a] || a.localeCompare(b, 'fr'); });
-var vus = RES.filter(function (l) { return !filtre || l.theme === filtre; });
-var RUB = [['Chiffres.dc.html', 'Chiffres clés', 'Chiffres clés', 'À retenir, avec sources et limites', 6, 'chiffres'], ['Exemples.dc.html', 'Ils l’ont fait', 'Ils l’ont fait', 'En France et à l’étranger', 7, 'exemples']];
-return {
-proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'former'); } catch (e) {} },
-rubriques: RUB.map(function (r) { return { url: r[0], titre: r[1], court: r[2], texte: r[3], n: r[4], aria: r[1] + ', ' + r[4] + ' ' + r[5] }; }),
-compte: vus.length + (vus.length > 1 ? ' ressources' : ' ressource'),
-filtres: [['', 'Tout', RES.length]].concat(noms.map(function (n) { return [n, n, parTheme[n]]; })).map(function (x) {
-var actif = (filtre || '') === x[0];
-return { nom: x[1], n: x[2], actif: actif, choisir: function () { self.setState({ filtre: x[0] }); } };
-}),
-liens: vus.map(function (l) { return Object.assign({}, l, { sortie: sortie(l.url), stylePicto: picto + (l.video ? 'inline-grid' : 'none') }); })
-};
-}
-}
-return Component;
-})();
-E["Chiffres"]=(function(){
-class Component extends DCLogic {
-constructor(props) {
-super(props);
-this.state = { choisi: null, mode: 'Logement', copie: {}, vue: 'cartes', revele: false, forcer: null };
-}
-cleListe() { return 'on-s-y-met-a-lui-dire'; }
-lireListe() {
-try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
-try { if (window.aLuiDire) return window.aLuiDire; } catch (e) {}
-return [
-{ pour: 'n', id: 'RSA', titre: '560 000 foyers ont droit au RSA et ne le perçoivent pas.', source: 'Drees, mai 2026', url: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021', limite: 'Limite : C’est une estimation, pour la fin 2021. Seuls les logements ordinaires de France métropolitaine sont comptés.', dit: false },
-{ pour: 'n', id: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', titre: '43 % des ménages vivent dans un logement subventionné', source: 'Vienne, Autriche', url: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', limite: 'Limite : les loyers moyens ont augmenté d’un tiers depuis 2015. Article de 2024.', dit: false },
-{ pour: 't', id: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', titre: 'Quand le RN avance ses pions dans l’opposition', source: 'On a déjà essayé', url: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', dit: false }
-];
-}
-ecrireListe(liste) {
-try { window.aLuiDire = liste; } catch (e) {}
-try { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(liste)); } catch (e) {}
-try { window.dispatchEvent(new Event('a-lui-dire')); } catch (e) {}
-this.setState({ liste: liste });
-}
-componentDidMount() {
-var self = this;
-this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
-this.suivreTheme = function () {
-var x = null;
-try { x = JSON.parse(window.memoireDemo.getItem('on-s-y-met-theme')); } catch (e) {}
-try { x = window.themeVise || x; } catch (e) {}
-if (!x || x.ecran !== 'Chiffres.dc.html') return;
-try { window.themeVise = null; } catch (e) {}
-try { window.memoireDemo.removeItem('on-s-y-met-theme'); } catch (e) {}
-self.setState({ mode: x.theme, vue: 'cartes' });
-setTimeout(function () { self.allerA(x.theme, false); }, 0);
-};
-try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); window.addEventListener('theme-vise', this.suivreTheme); window.addEventListener('storage', this.suivreTheme); } catch (e) {}
-this.suivreTheme();
-var el = this.cartes();
-if (el) {
-this.allerA(this.state.mode, false);
-el.addEventListener('scroll', function () {
-if (self.state.vue !== 'cartes') return;
-var arts = el.querySelectorAll('article'); if (arts.length < 2) return;
-var pas = arts[1].offsetLeft - arts[0].offsetLeft, i = Math.round(el.scrollLeft / pas), nom = self.ordre[i];
-if (nom && nom !== self.state.mode) self.setState({ mode: nom });
-}, { passive: true });
-}
-}
-cartes() { return document.querySelector('#tel [data-cartes]') || document.querySelector('[data-cartes]'); }
-allerA(nom, doux) {
-var el = this.cartes(); if (!el) return;
-var art = el.querySelectorAll('article')[this.ordre.indexOf(nom)]; if (!art) return;
-var g = art.offsetLeft - el.querySelectorAll('article')[0].offsetLeft;
-try { el.scrollTo({ left: g, behavior: doux ? 'smooth' : 'auto' }); } catch (e) { el.scrollLeft = g; }
-}
-voirCarte(nom) {
-var self = this;
-this.setState({ vue: 'cartes', mode: nom });
-setTimeout(function () { self.allerA(nom, false); }, 0);
-}
-componentWillUnmount() {
-this.state.vue = 'cartes'; this.state.revele = false; this.state.forcer = null;
-try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); window.removeEventListener('theme-vise', this.suivreTheme); window.removeEventListener('storage', this.suivreTheme); } catch (e) {}
-}
-garder(x) {
-var self = this;
-var pris = this.lireListe().some(function (l) { return l.id === x.id; });
-return {
-ouvrir: function () { self.setState({ choisi: x }); },
-aria: (pris ? 'Dans une liste. Changer pour qui : ' : 'En parler à un proche : ') + x.titre,
-trace: pris ? 'M5 12.500l4.500 4.500L19 7.500' : 'M15 20v-1.500a4 4 0 0 0-4-4H6.500a4 4 0 0 0-4 4V20M8.750 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM19 8v6M22 11h-6',
-pris: pris ? 'oui' : 'non'
-};
-}
-panneau() {
-var self = this;
-var x = this.state.choisi;
-var liste = this.lireListe();
-return {
-style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
-titre: x ? x.titre : '',
-fermer: function () { self.setState({ choisi: null }); },
-touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
-var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
-return {
-nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
-choisir: function () {
-if (!x) return;
-self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
-}
-};
-})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
-versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
-gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
-var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
-return {
-nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
-choisir: function () {
-if (!x) return;
-self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
-}
-};
-})
-};
-}
-lireApp() {
-try { var x = window.memoireDemo.getItem('on-s-y-met-apprendre'); if (x) return JSON.parse(x); } catch (e) {}
-try { if (window.osmApprendre) return window.osmApprendre; } catch (e) {}
-return {};
-}
-ecrireApp(o) {
-try { window.osmApprendre = o; } catch (e) {}
-try { window.memoireDemo.setItem('on-s-y-met-apprendre', JSON.stringify(o)); } catch (e) {}
-}
-apprendre(chiffres, actif) {
-var self = this, ordre = this.ordre, suivi = this.lireApp(), maint = Date.now(), J = 864e5, forcer = this.state.forcer;
-var echeance = function (n) { return (suivi[n] || {}).due || 0; };
-var file = forcer ? forcer.slice() : ordre.filter(function (n) { return echeance(n) <= maint + 20 * 6e4; }).sort(function (a, b) { return echeance(a) - echeance(b); });
-var nom = file[0], c = nom ? chiffres[nom] : null, revele = !!c && this.state.revele;
-var s = (nom && suivi[nom]) || { e: 2.5, iv: 0, n: 0 };
-var jours = function (d) { return d < 30 ? d + (d > 1 ? ' jours' : ' jour') : d < 365 ? Math.round(d / 30) + ' mois' : Math.round(d / 365) + (d >= 548 ? ' ans' : ' an'); };
-var h, g, f;
-if (!s.n) { h = 1; g = 2; f = 4; } else { h = Math.max(s.iv + 1, Math.round(s.iv * 1.2)); g = Math.max(h + 1, Math.round(s.iv * s.e)); f = Math.max(g + 1, Math.round(s.iv * s.e * 1.3)); }
-var choix = [['À revoir', 0, -0.2], ['Difficile', h, -0.15], ['Correct', g, 0], ['Facile', f, 0.15]];
-var noter = function (k) {
-var x = choix[k], o = self.lireApp();
-o[nom] = { e: Math.max(1.3, s.e + x[2]), iv: x[1], n: x[1] ? (s.n || 0) + 1 : 0, due: Date.now() + (x[1] ? x[1] * J : 6e4) };
-self.ecrireApp(o);
-var fo = self.state.forcer;
-if (fo) { fo = fo.slice(1); if (!x[1]) fo.push(nom); }
-self.setState({ revele: false, forcer: fo && fo.length ? fo : null });
-};
-var futur = ordre.map(echeance).filter(function (d) { return d > maint; });
-var prochain = futur.length ? Math.min.apply(null, futur) - maint : 0;
-var bouton = 'display:';
-return {
-style: 'flex:1;min-height:0;flex-direction:column;gap:12px;display:' + (actif ? 'flex' : 'none'),
-compte: c ? (forcer ? 'Révision libre, encore ' : 'Encore ') + file.length + (file.length > 1 ? ' cartes' : ' carte') + (forcer ? '.' : ' aujourd’hui.') : '',
-theme: nom || '', question: c ? c.question : '', nombre: c ? c.nombre : '', fait: c ? c.fait : '', source: c ? c.source : '', url: c ? c.url : '', limite: c ? c.limite : '',
-styleCarte: 'display:' + (c ? 'flex' : 'none'),
-styleReponse: 'padding-top:16px;border-top:1px solid #10312B1F;flex-direction:column;gap:10px;display:' + (revele ? 'flex' : 'none'),
-styleVoir: bouton + (c && !revele ? 'flex' : 'none'),
-voir: function () { self.setState({ revele: true }); },
-styleNotes: 'flex:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;display:' + (revele ? 'grid' : 'none'),
-notes: choix.map(function (x, k) { var d = x[1] ? jours(x[1]) : '1 min'; return { nom: x[0], delai: d, aria: x[0] + ', revient dans ' + d, choisir: function () { noter(k); } }; }),
-styleFin: 'display:' + (c ? 'none' : 'flex'),
-prochaine: !prochain ? '' : prochain < 30 * 6e4 ? 'La prochaine carte revient dans quelques minutes.' : Math.round(prochain / J) <= 1 ? 'La prochaine carte revient demain.' : 'La prochaine carte revient dans ' + jours(Math.round(prochain / J)) + '.',
-tout: function () { self.setState({ forcer: ordre.slice(), revele: false }); }
-};
-}
-renderVals() {
-var self = this;
-var mode = this.state.mode;
-var insee = 'https://www.insee.fr/fr/statistiques/';
-var chiffres = {
-'Logement': { question: 'Quelle part des ménages détient la moitié des logements loués par des particuliers ?', nombre: '3,5 %', fait: 'des ménages détiennent 50 % des logements loués par des particuliers. Chacun en possède au moins cinq.', source: 'Insee, France, portrait social 2021', url: insee + '5432517?sommaire=5435421', limite: 'Les données datent de 2017. Les HLM et les logements d’entreprises sont exclus. Rien sur les impayés que ces ménages subissent.', pour: 'Un petit bailleur qui se sent visé par le débat, ou un locataire.', phrase: 'D’après l’Insee, sur des données de 2017, 3,5 % des ménages détiennent 50 % des logements loués par des particuliers.' },
-'Pauvreté': { question: 'Combien de personnes vivent sous le seuil de pauvreté en France métropolitaine, en 2024 ?', nombre: '9,8 millions', fait: 'de personnes vivent sous le seuil de pauvreté, soit 15,4 % : le plus haut niveau depuis 1996.', source: 'Insee Première, juillet 2026', url: insee + '9019316', limite: 'Les données datent de 2024. Le taux est stable sur un an. L’outre-mer, les personnes sans domicile et les ménages étudiants sont exclus.', pour: 'Quelqu’un qui pense que la pauvreté recule.', phrase: 'D’après l’Insee, en 2024, 9,8 millions de personnes vivaient sous le seuil de pauvreté en France métropolitaine.' },
-'Impôts': { question: 'Quel taux d’imposition pour les 0,0002 % les plus riches, quand les 0,1 % les plus riches sont à 46 % ?', nombre: '26 %', fait: 'd’imposition pour les 0,0002 % les plus riches, contre 46 % pour les 0,1 % les plus riches.', source: 'Institut des politiques publiques, 2023', url: 'https://www.ipp.eu/wp-content/uploads/2025/05/92_Note_IPP_Billionaires-version-actualisee.pdf', limite: 'Les données datent de 2016. Le revenu compté inclut les bénéfices non distribués de leurs sociétés. La TVA est exclue.', pour: 'Quelqu’un qui trouve qu’on taxe déjà beaucoup les plus riches.', phrase: 'D’après l’Institut des politiques publiques, en 2016, le taux d’imposition passait de 46 % pour les 0,1 % les plus riches à 26 % pour les 0,0002 %.' },
-'Entreprises': { question: 'Combien d’aides publiques les entreprises ont-elles reçues en 2023, au sens large ?', nombre: '211 milliards', fait: 'd’euros d’aides publiques aux entreprises en 2023, au sens large.', source: 'Sénat, commission d’enquête, 2025', url: 'https://www.senat.fr/rap/r24-808-1/r24-808-1.html', limite: 'Au sens strict, c’est 108 milliards. Les deux montants sont des ordres de grandeur, et le rapport ne compte ni les aides locales ni les aides européennes.', pour: 'Quelqu’un qui demande où trouver l’argent.', phrase: 'D’après une commission d’enquête du Sénat, les aides publiques aux entreprises vont de 108 à 211 milliards d’euros en 2023, selon ce qu’on compte.' },
-'RSA': { question: 'Combien de foyers ont droit au RSA et ne le perçoivent pas ?', nombre: '560 000', fait: 'foyers ont droit au RSA et ne le perçoivent pas, soit 33 à 37 % des foyers éligibles.', source: 'Drees, Études et résultats, mai 2026', url: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021', limite: 'C’est une estimation, pour la fin 2021. Seuls les logements ordinaires de France métropolitaine sont comptés.', pour: 'Quelqu’un qui pense que les aides sont surtout réclamées à tort.', phrase: 'D’après la Drees, fin 2021, plus d’un tiers des foyers qui avaient droit au RSA ne le percevaient pas.' },
-'Vote': { question: 'En 2022, quelle part du quart le plus modeste des inscrits a voté à tous les tours ? Et du quart le plus aisé ?', nombre: '30 % et 48 %', fait: 'En 2022, 30 % du quart le plus modeste des inscrits ont voté à tous les tours, et 48 % du quart le plus aisé.', source: 'Insee Première, novembre 2022', url: insee + '6658145', limite: 'Les tours de la présidentielle et des législatives sont comptés ensemble. Les personnes non inscrites sont exclues. Rien sur leur choix.', pour: 'Quelqu’un qui pense que son vote ne change rien.', phrase: 'D’après l’Insee, en 2022, parmi les inscrits, 30 % du quart le plus modeste ont voté à tous les tours, contre 48 % du quart le plus aisé.' }
-};
-self.ordre = Object.keys(chiffres);
-var vue = this.state.vue, carte = vue === 'cartes';
-return {
-vues: [['cartes', 'Cartes'], ['mosaique', 'Mosaïque'], ['apprendre', 'Apprendre']].map(function (x) { return { nom: x[1], actif: vue === x[0], choisir: function () { if (x[0] === 'cartes') self.voirCarte(self.state.mode); else self.setState({ vue: x[0], revele: false }); } }; }),
-app: self.apprendre(chiffres, vue === 'apprendre'),
-styleCartes: 'flex:1;min-height:0;margin:0 -20px;padding:0 20px;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;display:' + (carte ? 'flex' : 'none'),
-styleMosaique: 'flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px;overflow-y:auto;overscroll-behavior:contain;display:' + (vue === 'mosaique' ? 'grid' : 'none'),
-panneau: this.panneau(),
-cartes: self.ordre.map(function (nom) {
-var c = chiffres[nom], copie = self.state.copie[nom] || '';
-return Object.assign({}, c, {
-aria: nom + ' : ' + c.nombre,
-rang: (self.ordre.indexOf(nom) + 1) + ' sur ' + self.ordre.length,
-theme: nom,
-ariaCase: 'Ouvrir la carte ' + nom + ' : ' + c.nombre,
-ouvrir: function () { self.voirCarte(nom); },
-g: self.garder({ id: nom, titre: c.fait.indexOf('En ') === 0 ? c.fait : c.nombre + ' ' + c.fait, source: c.source, url: c.url, limite: 'Limite : ' + c.limite }),
-bouton: copie || 'Copier la phrase',
-copier: function () {
-var mettre = function (m) { var o = Object.assign({}, self.state.copie); o[nom] = m; self.setState({ copie: o }); };
-try { navigator.clipboard.writeText(c.phrase).then(function () { mettre('Copié'); }, function () { mettre('Copie impossible ici'); }); } catch (e) { mettre('Copie impossible ici'); }
-}
-});
-})
-};
-}
-}
-return Component;
-})();
-E["Exemples"]=(function(){
-class Component extends DCLogic {
-constructor(props) {
-super(props);
-this.state = { choisi: null, mode: 'En France' };
-}
-cleListe() { return 'on-s-y-met-a-lui-dire'; }
-lireListe() {
-try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
-try { if (window.aLuiDire) return window.aLuiDire; } catch (e) {}
-return [
-{ pour: 'n', id: 'RSA', titre: '560 000 foyers ont droit au RSA et ne le perçoivent pas.', source: 'Drees, mai 2026', url: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021', limite: 'Limite : C’est une estimation, pour la fin 2021. Seuls les logements ordinaires de France métropolitaine sont comptés.', dit: false },
-{ pour: 'n', id: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', titre: '43 % des ménages vivent dans un logement subventionné', source: 'Vienne, Autriche', url: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/', limite: 'Limite : les loyers moyens ont augmenté d’un tiers depuis 2015. Article de 2024.', dit: false },
-{ pour: 't', id: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', titre: 'Quand le RN avance ses pions dans l’opposition', source: 'On a déjà essayé', url: 'https://www.mediacites.fr/on-a-deja-essaye/quand-le-rn-avance-ses-pions-dans-lopposition/', dit: false }
-];
-}
-ecrireListe(liste) {
-try { window.aLuiDire = liste; } catch (e) {}
-try { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(liste)); } catch (e) {}
-try { window.dispatchEvent(new Event('a-lui-dire')); } catch (e) {}
-this.setState({ liste: liste });
-}
-componentDidMount() {
-var self = this;
-this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
-this.suivreTheme = function () {
-var x = null;
-try { x = JSON.parse(window.memoireDemo.getItem('on-s-y-met-theme')); } catch (e) {}
-try { x = window.themeVise || x; } catch (e) {}
-if (!x || x.ecran !== 'Exemples.dc.html') return;
-try { window.themeVise = null; } catch (e) {}
-try { window.memoireDemo.removeItem('on-s-y-met-theme'); } catch (e) {}
-self.setState({ mode: x.theme });
-};
-try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); window.addEventListener('theme-vise', this.suivreTheme); window.addEventListener('storage', this.suivreTheme); } catch (e) {}
-this.suivreTheme();
-}
-componentWillUnmount() {
-try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); window.removeEventListener('theme-vise', this.suivreTheme); window.removeEventListener('storage', this.suivreTheme); } catch (e) {}
-}
-garder(x) {
-var self = this;
-var pris = this.lireListe().some(function (l) { return l.id === x.id; });
-return {
-ouvrir: function () { self.setState({ choisi: x }); },
-aria: (pris ? 'Dans une liste. Changer pour qui : ' : 'En parler à un proche : ') + x.titre,
-trace: pris ? 'M5 12.500l4.500 4.500L19 7.500' : 'M15 20v-1.500a4 4 0 0 0-4-4H6.500a4 4 0 0 0-4 4V20M8.750 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM19 8v6M22 11h-6',
-pris: pris ? 'oui' : 'non'
-};
-}
-panneau() {
-var self = this;
-var x = this.state.choisi;
-var liste = this.lireListe();
-return {
-style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
-titre: x ? x.titre : '',
-fermer: function () { self.setState({ choisi: null }); },
-touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
-var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
-return {
-nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
-choisir: function () {
-if (!x) return;
-self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
-}
-};
-})[0]), styleAucun: 'flex-direction:column;gap:12px;display:' + ((function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().length ? 'none' : 'flex'),
-versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
-gens: (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })().map(function (g) {
-var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
-return {
-nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
-choisir: function () {
-if (!x) return;
-self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: x.limite || '', dit: false }]));
-}
-};
-})
-};
-}
-renderVals() {
-var self = this;
-var mode = this.state.mode;
-var exemples = {
-'En France': [
-{ theme: 'Alimentation', lieu: 'Mouans-Sartoux, commune', fait: 'Cantines 100 % bio depuis 2012, avec une ferme municipale', limite: 'Limite : le bio coûte 20 à 40 % plus cher, compensé en réduisant le gaspillage, selon un élu.', url: 'https://www.banquedesterritoires.fr/alimentation-mouans-sartoux-veut-ensemencer-les-municipales-de-2026' },
-{ theme: 'Logement', lieu: 'Paris, commune', fait: 'Loyers encadrés : 5 % plus bas que sans la mesure, selon l’Apur', limite: 'Limite : près d’une annonce sur deux dépasse le seuil. Mesure provisoire.', url: 'https://www.banquedesterritoires.fr/encadrement-des-loyers-968-euros-economises-par-pour-les-locataires-parisiens-selon-lapur' },
-{ theme: 'Alimentation', lieu: 'Gironde, département', fait: 'Une caisse commune de l’alimentation, testée par 391 personnes', limite: 'Limite : un effet réel sur la précarité alimentaire, mais temporaire.', url: 'https://www.gironde.fr/sites/default/files/2026-02/SSA%20Rapport%20scientifique%20-%20R%C3%A9sum%C3%A9.pdf' },
-{ theme: 'Transports', lieu: 'Occitanie, région', fait: 'Trains et cars gratuits pour les 12‑26 ans, dès 11 trajets par mois', limite: 'Limite : pas de bilan chiffré trouvé.', url: 'https://www.banquedesterritoires.fr/des-trains-et-cars-gratuits-pour-les-jeunes-en-occitanie-sous-conditions' }
-],
-'À l’étranger': [
-{ theme: 'Logement', lieu: 'Vienne, Autriche', fait: '43 % des ménages vivent dans un logement subventionné', limite: 'Limite : les loyers moyens ont augmenté d’un tiers depuis 2015. Article de 2024.', url: 'https://policyoptions.irpp.org/fr/2024/03/vienne-crise-logement/' },
-{ theme: 'Logement', lieu: 'Berlin, Allemagne', fait: 'En 2021, des sociétés publiques rachètent 14 750 logements à de grands bailleurs', limite: 'Limite : le plafond des loyers a été annulé en 2021, et l’expropriation votée la même année n’est pas faite. Page en allemand.', url: 'https://www.berlin.de/sen/finanzen/presse/pressemitteilungen/pressemitteilung.1127587.php' },
-{ theme: 'Logement', lieu: 'Finlande', fait: 'Un logement d’abord : le sans-abrisme a reculé pendant plus de dix ans', limite: 'Limite : il remonte depuis 2024, de 20 % en 2025. Page en anglais.', url: 'https://ysaatio.fi/en/housing-first/homelessness-in-finland/' }
-]
-};
-var base = 'min-height:46px;padding:0 4px;border:0;border-radius:999px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;color:';
-return {
-proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'exemples'); } catch (e) {} },
-modes: ['En France', 'À l’étranger'].map(function (nom) {
-var actif = nom === mode;
-return { nom: nom, actif: actif, choisir: function () { self.setState({ mode: nom }); }, style: base + (actif ? '#FFFFFF;background:#10312B' : '#10312B;background:#E6F3EA') };
-}),
-panneau: this.panneau(),
-exemples: exemples['En France'].concat(exemples['À l’étranger']).map(function (x) { return Object.assign({}, x, { g: self.garder({ id: x.url, titre: x.fait, source: x.lieu, url: x.url, limite: x.limite }) }); })
-};
-}
-}
-return Component;
-})();
 E["Financer"]=(function(){
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { mode: 'Campagne' };
+this.state = { mode: 'Campagne', themesFin: 'non' };
 }
+// Thèmes : « fin » quand le dernier thème est visible (ou qu'ils tiennent tous dans la largeur).
+componentDidMount() {
+var self = this;
+this.voirThemes = function () { var z = document.querySelector('[data-themes]'); if (!z) return; var fin = z.scrollLeft + z.clientWidth >= z.scrollWidth - 4 ? 'oui' : 'non'; if (fin !== self.state.themesFin) self.setState({ themesFin: fin }); };
+try { var z = document.querySelector('[data-themes]'); if (z) { z.addEventListener('scroll', this.voirThemes, { passive: true }); window.setTimeout(this.voirThemes, 0); window.addEventListener('resize', this.voirThemes); } } catch (e) {}
+}
+componentDidUpdate() { try { if (this.voirThemes) this.voirThemes(); } catch (e) {} }
+componentWillUnmount() { try { window.removeEventListener('resize', this.voirThemes); } catch (e) {} }
 renderVals() {
 var self = this;
 var commun = false; try { commun = (JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}).objet === 'commun'; } catch (e) {}
@@ -4935,6 +3877,8 @@ proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'financ
 styleListe: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:flex',
 styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:block',
 avisTexte: mode === 'Campagne' ? 'Pour donner à la campagne ou à Victoires Populaires, il faut être de nationalité française ou résider en France.' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
+themesFin: this.state.themesFin,
+themesSuite: function () { try { var z = document.querySelector('[data-themes]'); if (z) z.scrollBy({ left: Math.round(z.clientWidth * 0.6), behavior: 'smooth' }); } catch (e) {} },
 themes: (commun ? [] : ['Campagne']).concat(Object.keys(themes)).map(function (nom, k) {
 var actif = nom === mode;
 return { nom: nom, actif: actif, choisir: function () { self.setState({ mode: nom }); } };

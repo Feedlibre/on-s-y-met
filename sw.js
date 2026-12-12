@@ -6,13 +6,13 @@ self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim(
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { texte: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.titre || 'Ta semaine commence', {
-    body: d.texte || 'Ton temps, tes envies, puis tes actions.',
+  e.waitUntil(self.registration.showNotification(d.titre || 'Nouvelle semaine de campagne', {
+    body: d.texte || 'Ce qui se passe, et ce que tu peux faire.',
     icon: 'icone-180.png',
     badge: 'badge.png',
     tag: d.tag || 'rappel',
     renotify: true,
-    data: { url: d.url || './index.html#Hebdo' }
+    data: { url: d.url || './index.html#Main' }
   }));
 });
 
