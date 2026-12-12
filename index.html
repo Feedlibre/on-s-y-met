@@ -369,6 +369,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .fin-affiche .article-source{font-size:13px;font-weight:700}
 .fin-affiche .bloc-article .bouton{align-self:flex-start}
 @media (max-width:389px){.fin-affiche .bloc-article .bouton{padding:0 14px;gap:6px}}
+/* Grammaire de l'identité (11 décembre) : la bande d'en-tête prend la couleur de la porte de l'écran sur l'accueil. */
+.fin-affiche.fin-clair .fin-bande{background:#86CFA3;color:#10312B}
+.fin-affiche.fin-jaune .filtres{--fond-pastille:#FFFFFF}
+.fin-affiche.fin-jaune .filtres .pastille{color:#10312B}
+.fin-affiche.fin-jaune .filtres .pastille[aria-pressed="true"]{background:#10312B;color:#FFFFFF}
+/* Un filet épais encre ouvre une section : entre son titre et sa première entrée. */
+.ouvre-sections .etiquette:not([style*="display:none"])+.carte{border-top:4px solid #10312B}
+/* Famille « semaine » sur l'encre : le message de partage garde un contour pour se distinguer de la page. */
+.partage{box-shadow:inset 0 0 0 1.5px #285B50}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -638,10 +647,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Semaine"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #CFE7D8; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Semaine"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a> <h1 class="titre-ecran grand">Ta semaine</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-<a href="Hebdo.dc.html" onClick="{{ changer }}" aria-label="{{ resumeAria }}" style="flex: none; min-height: 44px; display: flex; align-items: center; gap: 12px; color: #10312B; text-decoration: none"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25">{{ resume }}</span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeAction }}</span></a>
-<a href="Parcourir.dc.html" class="bouton fonce"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="16" rx="3"></rect><path d="M4 7v10a3 3 0 003 3h8"></path></svg><span style="flex: 1">Prépare ta semaine</span><span aria-hidden="true">→</span></a>
+<a href="Hebdo.dc.html" onClick="{{ changer }}" aria-label="{{ resumeAria }}" style="flex: none; min-height: 44px; display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.25">{{ resume }}</span><span style="flex: none; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{{ resumeAction }}</span></a>
+<a href="Parcourir.dc.html" class="bouton jaune"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="12" height="16" rx="3"></rect><path d="M4 7v10a3 3 0 003 3h8"></path></svg><span style="flex: 1">Prépare ta semaine</span><span aria-hidden="true">→</span></a>
 <p style="{{ styleAide }}">{{ aide }}</p>
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px">
 <sc-for list="{{actions}}" as="a" hint-placeholder-count="5">
@@ -657,7 +666,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 <div style="{{ styleVide }}">
 <p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Ta semaine est encore vide.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">Dans Prépare ta semaine, touche « Je le fais cette semaine » : l’action s’ajoute ici.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #B9D3C9">Dans Prépare ta semaine, touche « Je le fais cette semaine » : l’action s’ajoute ici.</p>
 </div>
 </div>
 <div role="status" class="partage" style="{{ stylePartage }}">
@@ -685,7 +694,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Hebdo"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 20px; display: flex; flex-direction: column; gap: 14px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Hebdo"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 20px; display: flex; flex-direction: column; gap: 14px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
@@ -695,16 +704,16 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <p style="{{ stylePassee }}">{{ passee }}</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{ questionTemps }}</p>
-<div class="pastilles trois blanches">
+<div class="pastilles trois sur-fonce">
 <sc-for list="{{temps}}" as="q" hint-placeholder-count="6"><button type="button" onClick="{{ q.choisir }}" aria-pressed="{{ q.actif }}" class="pastille">{{ q.nom }}</button></sc-for>
 </div>
 </div>
 <div style="{{ styleEnvies }}">
-<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Qu’est-ce qui te tente ? <span style="font-weight: 400; color: #47695F">Plusieurs choix possibles</span></p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9">
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">Qu’est-ce qui te tente ? <span style="font-weight: 400; color: #B9D3C9">Plusieurs choix possibles</span></p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #285B50">
 <sc-for list="{{envies}}" as="e" hint-placeholder-count="5"><button type="button" role="checkbox" onClick="{{ e.choisir }}" aria-checked="{{ e.actif }}" style="{{ e.style }}"><span aria-hidden="true" style="{{ e.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ e.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0">{{ e.nom }}</span></button></sc-for>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.35; color: #47695F">Les actions essentielles restent proposées tant qu’elles ne sont pas faites.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.35; color: #B9D3C9">Les actions essentielles restent proposées tant qu’elles ne sont pas faites.</p>
 </div>
 <div style="{{ stylePause }}">
 <p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15">C’est noté.</p>
@@ -713,8 +722,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <div style="flex: none; display: flex; flex-direction: column; gap: 6px">
 <p style="{{ styleAide }}">{{ aide }}</p>
-<a href="{{ allerUrl }}" class="bouton fonce" style="{{ styleAller }}"><span style="flex: 1">{{ allerNom }}</span><span aria-hidden="true">→</span></a>
-<a href="Main.dc.html" class="bouton fonce" style="{{ styleAccueil }}">Retour à l’accueil</a>
+<a href="{{ allerUrl }}" class="bouton jaune" style="{{ styleAller }}"><span style="flex: 1">{{ allerNom }}</span><span aria-hidden="true">→</span></a>
+<a href="Main.dc.html" class="bouton trait sur-fonce" style="{{ styleAccueil }}">Retour à l’accueil</a>
 </div>
 
 </div></template>
@@ -826,19 +835,18 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-ALire"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-ALire"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div style="height: 100%; display: flex; flex-direction: column; gap: 18px">
-<div style="flex: none; display: flex; align-items: center; justify-content: flex-end"><a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px">
-<h1 class="titre-ecran grand">À lire plus tard</h1>
+<div class="entete"><h1 class="titre-ecran grand">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 <p style="margin: 0; font-size: 16px; line-height: 1.4">Ce que tu gardes pour toi. Tout reste sur ton téléphone.</p>
 </div>
-<div class="encart blanc etire">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
 <p style="{{ styleVide }}">{{ texteVide }}</p>
 <sc-for list="{{aDire}}" as="d" hint-placeholder-count="2">
-<div style="flex: none; padding: 7px 0; display: flex; align-items: center; gap: 12px">
+<div style="flex: none; padding: 12px 0; border-top: 1px solid #C9D9D0; display: flex; align-items: center; gap: 12px">
 <button type="button" onClick="{{ d.basculer }}" aria-pressed="{{ d.dit }}" aria-label="{{ d.ariaDit }}" style="{{ d.styleRond }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ d.trace }}"></path></svg></button>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="{{ d.styleTitre }}">{{ d.titre }}</span>
@@ -856,7 +864,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Bienvenue"><div data-ecran style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Bienvenue"><div data-ecran style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div data-pages style="flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain">
 <section aria-label="1 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
@@ -1265,14 +1273,16 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-Agir"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<template id="t-Agir"><div class="fin-affiche fin-clair" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<div class="fin-bande">
+<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran grand">Agir</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">Agir</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <div role="tablist" class="onglets">
 <sc-for list="{{onglets}}" as="o" hint-placeholder-count="2"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for>
 </div>
-<div class="en-articles defile">
+</div>
+<div class="en-articles defile ouvre-sections">
 <sc-for list="{{lignes}}" as="l" hint-placeholder-count="6">
 <h2 class="etiquette" style="{{ l.styleSection }}">{{ l.section }}</h2>
 <div class="carte carte-proche">
@@ -1366,13 +1376,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-RendezVous"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 15px; background: #86CFA3; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-RendezVous"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 15px; background: #10312B; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div style="display: flex; align-items: center; gap: 10px">
 <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<button type="button" class="bouton fonce droite">Nouveau rendez-vous</button> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<button type="button" class="bouton jaune droite">Nouveau rendez-vous</button> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 40px; line-height: 0.98; letter-spacing: -0.03em; white-space: nowrap">Mes rendez-vous</h1>
 
@@ -1574,7 +1584,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Financer"><div class="fin-affiche fin-vert" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Financer"><div class="fin-affiche fin-jaune" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="fin-bande">
 <div class="entete">
@@ -1590,44 +1600,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 
-<div data-fondu-bas style="{{ styleCampagne }}">
-<div class="bloc-article">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h2 class="article-titre">La campagne</h2>
-<span class="article-detail">Jean-Luc Mélenchon 2027.</span>
-</div>
-<a href="https://actionpopulaire.fr/don/campagne/" class="bouton rouge">Donner à la campagne
-<span class="bulle">Site ↗</span>
-</a>
-</div>
-
-<div class="bloc-article">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h2 class="article-titre">La mobilisation</h2>
-<span class="article-detail">Formations et actions de terrain, hors LFI.</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<a href="https://www.victoirespopulaires.fr/dons/" class="bouton fonce">Donner à Victoires Populaires
-<span class="bulle">Site ↗</span>
-</a>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 0 16px">
-<p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4">Sur ces deux dons, tu verses 10 €. Si tu paies l'impôt sur le revenu, il peut baisser de 6,60 €.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.4">Il faut être de nationalité française ou résider en France.</p>
-</div>
-<div class="bloc-article">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<h2 class="article-titre">Les réseaux sociaux</h2>
-<span class="article-detail">Vidéos engagées pour Mélenchon.</span>
-</div>
-<a href="https://fr.tipeee.com/glupatate" class="bouton fonce">Soutenir Glupatate
-<span class="bulle">Site ↗</span>
-</a>
-</div>
-<div style="flex: none; margin-top: auto; padding-top: 16px; display: flex"><a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer une structure</a></div>
-</div>
-
 <div data-fondu-bas style="{{ styleListe }}">
 <sc-for list="{{liens}}" as="l" hint-placeholder-count="4">
 <a class="article" href="{{ l.url }}"><span class="article-corps"><span class="article-source">{{ l.site }}</span><span class="article-titre">{{ l.titre }}</span><span class="article-detail">{{ l.pourquoi }}</span><span class="article-detail" style="{{ l.styleRepere }}">{{ l.repere }}</span></span></a>
@@ -1635,7 +1607,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: none; margin-top: auto; padding-top: 16px; display: flex"><a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer une structure</a></div>
 </div>
 
-<p style="{{ styleAvis }}">Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.</p>
+<p style="{{ styleAvis }}">{{ avisTexte }}</p>
 </div></template>
 <script>
 window.memoireDemo=(function(){var m={},s=null;try{s=window.localStorage;s.setItem('on-s-y-met-essai','1');s.removeItem('on-s-y-met-essai')}catch(e){s=null}return s||{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})();if(!window.osmExemples){window.osmProchesVide=true;try{if(!window.memoireDemo.getItem('on-s-y-met-a-lui-dire'))window.aLuiDire=[]}catch(e){}}
@@ -3071,7 +3043,7 @@ changer: function () { try { window.memoireDemo.setItem('osm-hebdo-depuis', 'sem
 resume: resume, resumeAction: prepare ? 'Changer →' : 'Choisir →', resumeAria: (prepare ? 'Changer ton temps et tes envies. ' : 'Choisir ton temps et tes envies. ') + resume,
 temps: [['jour', '5 min/jour'], ['heure', '1 h'], ['soiree', 'Une soirée']].map(function (x) { return { nom: x[1], actif: temps === x[0], style: pil + (temps === x[0] ? 'background:#10312B;color:#FFFFFF' : 'background:#FFFFFF;color:#10312B'), choisir: function () { var n = self.lire('osm-reglages'); n.temps = x[0]; n.tempsLe = auj; self.ecrire('osm-reglages', n); } }; }),
 onglets: [['essentiel', 'Essentiel'], ['terrain', 'Terrain'], ['ligne', 'En ligne'], ['apprendre', 'Apprendre']].map(function (x) { return { nom: x[1], actif: onglet === x[0], choisir: function () { self.setState({ onglet: x[0], partage: null }); } }; }),
-styleAide: 'flex:none;margin:-4px 0 0;font-size:14px;line-height:1.35;color:#47695F;display:' + (liste.length ? 'block' : 'none'),
+styleAide: 'flex:none;margin:-4px 0 0;font-size:14px;line-height:1.35;color:#B9D3C9;display:' + (liste.length ? 'block' : 'none'),
 aide: nAFaire ? nAFaire + ' à faire' + (nFaites ? ', ' + nFaites + (nFaites > 1 ? ' faites' : ' faite') : '') + ' cette semaine.' : 'Tout est fait cette semaine : ' + nFaites + (nFaites > 1 ? ' actions.' : ' action.'),
 styleVide: 'flex-direction:column;gap:6px;padding:8px 2px;display:' + (liste.length ? 'none' : 'flex'),
 actions: liste.map(function (a) {
@@ -3127,13 +3099,13 @@ passee: n ? (dim ? 'Cette semaine' : 'La semaine dernière') + ' : ' + (n > 1 ? 
 stylePassee: 'margin:0;font-size:16px;line-height:1.35;display:' + (n ? 'block' : 'none'),
 temps: TEMPS.map(function (x) { var a = duree === x[0]; return { nom: x[1], actif: a ? 'true' : 'false', choisir: function () { ecrire(function (y) { y.tempsLe = auj; y.tempsPour = cible; if (x[0]) { y.duree = x[0]; y.dureeNom = x[3]; y.temps = x[2]; delete y.pause; } else { y.pause = cible; } }); } }; }),
 styleEnvies: 'flex-direction:column;gap:10px;display:' + (pause ? 'none' : 'flex'),
-envies: ENVIES.map(function (x) { var a = envies.indexOf(x[0]) >= 0; return { nom: x[1], actif: a ? 'true' : 'false', styleCoche: 'flex:none;display:' + (a ? 'block' : 'none'), style: 'box-sizing:border-box;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid #B9D3C9;background:transparent;color:#10312B;font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
-styleCase: 'flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'), choisir: function () { ecrire(function (y) { var e = (y.envies || DEFAUT).slice(), k = e.indexOf(x[0]); if (k >= 0) e.splice(k, 1); else e.push(x[0]); y.envies = e; }); } }; }),
+envies: ENVIES.map(function (x) { var a = envies.indexOf(x[0]) >= 0; return { nom: x[1], actif: a ? 'true' : 'false', styleCoche: 'flex:none;display:' + (a ? 'block' : 'none'), style: 'box-sizing:border-box;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid #285B50;background:transparent;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
+styleCase: 'flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;' + (a ? 'background:#FFCB3D;color:#10312B;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'), choisir: function () { ecrire(function (y) { var e = (y.envies || DEFAUT).slice(), k = e.indexOf(x[0]); if (k >= 0) e.splice(k, 1); else e.push(x[0]); y.envies = e; }); } }; }),
 stylePause: 'flex-direction:column;gap:6px;display:' + (pause ? 'flex' : 'none'),
 questionTemps: 'Combien de temps ' + (dim ? 'pour la semaine qui vient' : 'cette semaine') + ' ?',
 pause: dim ? 'Pas de suggestion la semaine qui vient. On se retrouve dimanche prochain.' : 'Pas de suggestion cette semaine. On se retrouve dimanche.',
 aide: duree === null ? 'Choisis ton temps pour continuer.' : !pause && !envies.length ? 'Coche au moins une envie.' : '',
-styleAide: 'margin:0;font-size:14px;line-height:1.35;color:#47695F;text-align:center;display:' + (duree === null || (!pause && !envies.length) ? 'block' : 'none'),
+styleAide: 'margin:0;font-size:14px;line-height:1.35;color:#B9D3C9;text-align:center;display:' + (duree === null || (!pause && !envies.length) ? 'block' : 'none'),
 styleAller: 'display:' + (pret || (retour && pause) ? 'flex' : 'none'),
 styleAccueil: 'display:' + (pause && !retour ? 'flex' : 'none')
 };
@@ -4923,6 +4895,12 @@ var commun = false; try { commun = (JSON.parse(window.memoireDemo.getItem('osm-r
 var mode = commun && this.state.mode === 'Campagne' ? 'Féminisme' : this.state.mode;
 var avis = "";
 var recu = "Réduction d'impôt annoncée sur leur page";
+var impot = "Si tu paies l'impôt sur le revenu : 6,60 € en moins pour 10 € versés";
+var campagne = [
+{ titre: 'Jean-Luc Mélenchon 2027', pourquoi: 'La campagne présidentielle.', repere: impot, url: 'https://actionpopulaire.fr/don/campagne/' },
+{ titre: 'Victoires Populaires', pourquoi: 'Formations et actions de terrain, hors LFI.', repere: impot, url: 'https://www.victoirespopulaires.fr/dons/' },
+{ titre: 'Glupatate', pourquoi: 'Vidéos engagées pour Mélenchon.', repere: avis, url: 'https://fr.tipeee.com/glupatate' }
+];
 var themes = {
 'Féminisme': [
 { titre: '#NousToutes', pourquoi: 'Formations, enquêtes et quiz sur les violences sexistes et sexuelles.', repere: avis, url: 'https://www.helloasso.com/associations/soutenons-nous-toutes' },
@@ -4954,14 +4932,14 @@ var themes = {
 };
 return {
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'financer'); } catch (e) {} },
-styleCampagne: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:' + (mode === 'Campagne' ? 'flex' : 'none'),
-styleListe: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:' + (mode === 'Campagne' ? 'none' : 'flex'),
-styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:' + (mode === 'Campagne' ? 'none' : 'block'),
+styleListe: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:flex',
+styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:block',
+avisTexte: mode === 'Campagne' ? 'Pour donner à la campagne ou à Victoires Populaires, il faut être de nationalité française ou résider en France.' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
 themes: (commun ? [] : ['Campagne']).concat(Object.keys(themes)).map(function (nom, k) {
 var actif = nom === mode;
 return { nom: nom, actif: actif, choisir: function () { self.setState({ mode: nom }); } };
 }),
-liens: (themes[mode] || []).map(function (l) { return Object.assign({}, l, { site: l.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] + ' ↗', styleRepere: 'display:' + (l.repere ? 'block' : 'none') }); })
+liens: ((mode === 'Campagne' ? campagne : themes[mode]) || []).map(function (l) { return Object.assign({}, l, { site: l.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] + ' ↗', styleRepere: 'display:' + (l.repere ? 'block' : 'none') }); })
 };
 }
 }
