@@ -414,15 +414,12 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .filtres-zone:not([data-fin="oui"]) .filtres{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 110px),transparent calc(100% - 52px));mask-image:linear-gradient(to right,#000 calc(100% - 110px),transparent calc(100% - 52px))}
 .filtres-suite{position:absolute;top:0;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#FFFFFF;color:#10312B;font-family:inherit}
 .filtres-zone[data-fin="oui"] .filtres-suite{display:none}
-/* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
-[data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
+/* Zone qui défile, bas (7 décembre ; 13 décembre, « Oui, ce trio » : plus de fondu, comme l'appli Télérama). La
+   marge laisse sortir la dernière entrée. */
+[data-fondu-bas]{padding-bottom:16px}
 /* Haut de la zone qui défile (13 décembre) : sous une bande de couleur, bord net, le contenu glisse dessous (la zone
-   monte jusqu'à la bande, les 14 px d'écart passent dedans). Sans bande, fondu dont la hauteur suit le défilement :
-   moteur.js pose data-defile et --defile (34 px au plus). */
-[data-defile]{-webkit-mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px));mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px))}
-[data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent)}
+   monte jusqu'à la bande, les 14 px d'écart passent dedans). Sans bande, bord net aussi (13 décembre, plus de fondu). */
 .fin-affiche>.fin-bande~.defile{margin-top:-14px;padding-top:14px}
-.fin-affiche>.fin-bande~.defile[data-defile]{-webkit-mask:none;mask:none}
 .fin-affiche>.fin-bande~.defile .etiquette{box-shadow:0 -14px 0 var(--fond-ecran,#FFFFFF)}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
@@ -454,6 +451,31 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .tout-vert .bouton.fonce{background:#FFFFFF;color:#10312B}
 .tout-vert .bouton.trait,.tout-vert .bouton[data-trait="oui"]{color:#FFFFFF}
 .tout-vert :focus-visible{outline-color:#FFFFFF}
+/* En-tête compact (13 décembre, « Oui, partout ») : écrans marqués tete-compacte. Ronds de 38 px, titre de 22 px, filet
+   permanent sous l'en-tête, aussi quand il est rangé plus bas (À lire plus tard, Voter, fiche de Proches) ; pas de
+   filet dans une bande de couleur. */
+.tete-compacte .entete{gap:10px}
+.tete-compacte .entete .rond{width:38px;height:38px}
+.tete-compacte .entete .rond svg{width:19px;height:19px}
+.tete-compacte .rond-droite~.rond{margin-left:-2px}
+.tete-compacte .titre-ecran{font-size:22px}
+.tete-compacte>.entete,.tete-compacte>div :not(.fin-bande)>.entete,.tete-compacte>div>.entete{margin:0 -20px;padding:0 20px 10px;border-bottom:1px solid #B9D3C9}
+.tout-vert.tete-compacte>.entete{border-bottom-color:rgba(255,255,255,.3)}
+.filet-sombre.tete-compacte>.entete{border-bottom-color:rgba(16,49,43,.2)}
+/* Le premier article porte sa bordure dans son style en ligne : !important pour ne pas doubler le filet. */
+.tete-compacte>.entete+[data-liste]>:first-child{border-top-color:transparent!important}
+/* Financer (« La pastille ») : bande raccourcie ; le thème choisi en pastille foncée, les autres en texte simple, le
+   texte du premier aligné sur le titre. */
+.fin-jaune.tete-compacte .fin-bande{padding:8px 20px 10px;gap:6px}
+.fin-jaune.tete-compacte .filtres-zone .filtres{-webkit-mask:none;mask:none;gap:2px;padding:0 20px 0 8px}
+.fin-jaune.tete-compacte .filtres-suite{display:none}
+.fin-jaune.tete-compacte .filtres .pastille{min-height:34px;padding:0 12px;border-radius:999px;background:transparent;border-bottom:0;font-size:15px;font-weight:600;color:#36524A}
+.fin-jaune.tete-compacte .filtres .pastille[aria-pressed="true"]{background:#10312B;color:#FFFFFF}
+/* Segments de pages (13 décembre, maquette) : un segment par page, celui de la page en cours plein (data-page, posé
+   par moteur.js ; sans data-page, la première). */
+.segments{flex:none;display:flex;gap:6px;padding:0 20px}
+.segments span{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.2;transition:opacity .2s}
+:not([data-page])>.segments span:first-child,[data-page="0"]>.segments span:nth-child(1),[data-page="1"]>.segments span:nth-child(2),[data-page="2"]>.segments span:nth-child(3){opacity:1}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -600,7 +622,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Actualite"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Actualite"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 0; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
 <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
@@ -643,7 +665,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Suivre"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Suivre"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
 <a href="Actualite.dc.html" aria-label="Retour à Actualité" class="rond">
@@ -683,7 +705,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Reglages"><div class="tout-vert" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Reglages"><div class="tout-vert tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
@@ -744,7 +766,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 
 </div></template>
-<template id="t-APropos"><div class="tout-vert" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-APropos"><div class="tout-vert tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
@@ -762,7 +784,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-Proposer"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Proposer"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
@@ -793,7 +815,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-ALire"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-ALire"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div style="height: 100%; display: flex; flex-direction: column; gap: 18px">
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px">
@@ -821,8 +843,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Bienvenue"><div data-ecran class="tout-vert" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #2F7A5E; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Bienvenue"><div data-ecran class="tout-vert" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 16px 0 28px; display: flex; flex-direction: column; gap: 10px; background: #2F7A5E; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
+<div class="segments" aria-hidden="true"><span></span><span></span><span></span></div>
 <div data-pages style="flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain">
 <section aria-label="1 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
 <h1 class="titre-ecran grand">Prendre part</h1>
@@ -870,7 +893,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 </div></template>
-<template id="t-Voter"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Voter"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 
 
@@ -936,7 +959,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Proches"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Proches"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div style="{{ styleListe }}">
 <div style="flex: none; margin-bottom: 16px; display: flex; align-items: center; gap: 10px">
@@ -1109,7 +1132,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Arguments"><div class="fin-affiche fin-saumon" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; --fond-proche: #E6F3EA; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Arguments"><div class="fin-affiche fin-saumon tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; --fond-proche: #E6F3EA; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="fin-bande">
 <div class="entete">
@@ -1145,7 +1168,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Programme"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Programme"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
 <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
@@ -1177,7 +1200,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Reponses"><div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 32px 20px 24px; display: flex; flex-direction: column; gap: 12px; background: #FFB9A3; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Reponses"><div class="tete-compacte filet-sombre" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; background: #FFB9A3; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
 <a hidden href="Arguments.dc.html" aria-label="Retour à Arguments" class="rond clair">
@@ -1224,7 +1247,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Agir"><div class="fin-affiche fin-clair" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Agir"><div class="fin-affiche fin-clair tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 <div class="fin-bande">
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
@@ -1275,7 +1298,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Financer"><div class="fin-affiche fin-jaune" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Financer"><div class="fin-affiche fin-jaune tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="fin-bande">
 <div class="entete">
@@ -1505,6 +1528,9 @@ function demarrer(){
   });
   // Haut de la zone qui défile (13 décembre) : data-defile sur une zone qui a quitté son haut, pour le filet et le fondu de
   // charte.css. Pas sur une zone à coins arrondis (feuille, panneau) ni sur une petite zone (texte à partager).
+  // Pages horizontales (13 décembre, maquette) : data-page sur le parent d'une zone data-pages, pour les segments de charte.css.
+  racine.addEventListener('scroll',function(e){var z=e.target;if(z&&z.nodeType===1&&z.hasAttribute('data-pages')&&z.clientWidth)
+    z.parentNode.setAttribute('data-page',Math.round(z.scrollLeft/z.clientWidth));},true);
   racine.addEventListener('scroll',function(e){var z=e.target;if(!z||z.nodeType!==1||z.clientHeight<160||parseFloat(getComputedStyle(z).borderTopLeftRadius))return;
     z.parentNode.style.setProperty('--defile',Math.max(0,Math.min(z.scrollTop,34))+'px');
     if(z.scrollTop>0)z.setAttribute('data-defile','');else z.removeAttribute('data-defile');},true);
