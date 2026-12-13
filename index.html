@@ -900,6 +900,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" data-preparer-ouvrir aria-label="Préparer une conversation" onClick="{{ ouvrirPreparer }}" class="bouton seul" style="{{ styleOuvrirPreparer }}">Préparer une conversation →</button>
 <div data-zone-liste style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 32px; margin: 0 -20px -24px; padding: 8px 20px 24px">
 <div style="{{ stylePrenoms }}">
+<p style="{{ styleAide }}">Touche un prénom pour retrouver ce que tu as gardé pour cette personne.</p>
 <sc-for list="{{proches}}" as="p" hint-placeholder-count="4">
 <button type="button" onClick="{{ p.choisir }}" class="carte">
 <span aria-hidden="true" style="flex: none; width: 50px; height: 50px; border-radius: 50%; background: #B9D3C9; color: #10312B; display: grid; place-items: center; font-size: 18px; font-weight: 600">{{ p.initiale }}</span>
@@ -931,8 +932,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 <div data-guide style="{{ styleGuide }}">
-<div role="tablist" aria-label="Moments de la conversation" class="onglets moments"><sc-for list="{{temps}}" as="o" hint-placeholder-count="3"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for></div>
-<div role="tabpanel" aria-label="{{ nomTemps }}" style="display: flex; flex-direction: column; gap: 28px">
+<div role="tablist" aria-label="Moments de la conversation" class="onglets moments" style="gap: 10px"><sc-for list="{{tempsListe}}" as="o" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet" style="{{ o.style }}">{{ o.nom }}</button></sc-for></div>
+<div role="tabpanel" aria-label="{{ nomTemps }}" style="{{ stylePanneauListe }}">
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px"><sc-for list="{{pointsHaut}}" as="g" hint-placeholder-count="3"><li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.4"><span aria-hidden="true" style="{{ g.stylePuce }}"></span><span style="{{ g.styleNum }}">{{ g.num }}</span><span style="flex: 1; min-width: 0">{{ g.texte }}</span></li></sc-for></ul>
 <div data-situations style="{{ styleSituations }}">
 <h3 class="chapeau-liste">Où en est la personne ?</h3>
@@ -945,10 +946,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <ul style="{{ styleBas }}"><sc-for list="{{pointsBas}}" as="g" hint-placeholder-count="2"><li style="display: flex; gap: 12px; font-size: 16px; line-height: 1.4"><span aria-hidden="true" style="{{ g.stylePuce }}"></span><span style="{{ g.styleNum }}">{{ g.num }}</span><span style="flex: 1; min-width: 0">{{ g.texte }}</span></li></sc-for></ul>
 </div>
 </div>
-<div data-preparer style="{{ styleAllerLoin }}">
-<h2 class="titre-section">Pour aller plus loin</h2>
+<div data-preparer role="tabpanel" aria-label="Pour approfondir" style="{{ styleAllerLoin }}">
 <div style="display: flex; flex-direction: column">
-<a class="article" href="https://vp-boite-a-outils.notion.site/p/La-conversation-intentionnelle-3dc3a69056a0807a94cdcda2485fa90a"><span class="article-corps"><span class="article-source">Victoires Populaires ↗</span><span class="article-titre">La conversation intentionnelle</span></span></a>
+<a class="article" style="border-top:0;padding-top:0" href="https://vp-boite-a-outils.notion.site/p/La-conversation-intentionnelle-3dc3a69056a0807a94cdcda2485fa90a"><span class="article-corps"><span class="article-source">Victoires Populaires ↗</span><span class="article-titre">La conversation intentionnelle</span></span></a>
 <a class="article" href="https://www.youtube.com/watch?v=aVkwNaVEqCo"><span class="article-corps"><span class="article-source">Victoires Populaires ↗</span><span class="article-titre">Le pouvoir de la conversation intentionnelle</span><span class="article-detail">54 min, YouTube</span></span></a>
 <a class="article" href="https://www.youtube.com/watch?v=rjKmUalPMLQ"><span class="article-corps"><span class="article-source">Victoires Populaires ↗</span><span class="article-titre">Argumenter à table</span><span class="article-detail">57 min, YouTube</span></span></a>
 <a class="article" href="https://www.instagram.com/p/DfpXfDQKu9b/"><span class="article-corps"><span class="article-source">L’Astérisque ↗</span><span class="article-titre">Convaincre quelqu’un qui vote RN</span><span class="article-detail">Ce que dit la science, Instagram</span></span></a>
@@ -956,7 +956,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 
-<p style="{{ styleAide }}">Touche un prénom pour retrouver ce que tu as gardé pour cette personne.</p>
 </div>
 </div>
 
@@ -2692,7 +2691,7 @@ var self = this, s = this.state, r = this.lireReglages();
 var bloc = 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:18px;display:';
 return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, true), {
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', ''); } catch (e) {} },
-onglets: [['regler', 'Régler'], ['rappels', 'Rappels'], ['decouvrir', 'Découvrir']].map(function (x) { return { nom: x[1], actif: s.onglet === x[0], choisir: function () { self.setState({ onglet: x[0] }); } }; }),
+onglets: [['regler', 'Régler'], ['rappels', 'Rappels'], ['decouvrir', 'À propos']].map(function (x) { return { nom: x[1], actif: s.onglet === x[0], choisir: function () { self.setState({ onglet: x[0] }); } }; }),
 styleRegler: bloc + (s.onglet === 'regler' ? 'flex' : 'none'),
 recommencer: {
 styleBouton: s.confirmer ? 'none' : 'flex',
@@ -3247,7 +3246,7 @@ styleRetourPreparer: 'display:' + (s.partie === 'preparer' ? 'grid' : 'none'),
 styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-0.03em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
 styleTitreProches: 'min-width:0;flex-direction:column;gap:2px;display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 stylePrenoms: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'proches' ? 'flex' : 'none'),
-styleAide: 'margin:0;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
+styleAide: 'margin:0 0 4px;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
 styleVideProches: 'margin:0;font-size:16px;line-height:1.4;display:' + (proches.length ? 'none' : 'block'),
 styleBoutonAjout: 'display:' + (s.ajout || s.toutEffacer ? 'none' : 'flex'),
 styleBoutonToutEffacer: 'margin-top:4px;display:' + (proches.length && !s.ajout && !s.toutEffacer ? 'flex' : 'none'),
@@ -3286,7 +3285,9 @@ demanderRetrait: function () { self.setState({ retrait: true, modif: false }); }
 annulerRetrait: function () { self.setState({ retrait: false }); },
 confirmerRetrait: function () { self.retirerProche(id); },
 styleGuide: 'flex:none;flex-direction:column;gap:16px;display:' + (s.partie === 'preparer' ? 'flex' : 'none'),
-styleAllerLoin: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'preparer' ? 'flex' : 'none'),
+styleAllerLoin: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'preparer' && s.temps === 'approfondir' ? 'flex' : 'none'),
+stylePanneauListe: 'flex-direction:column;gap:28px;display:' + (s.temps === 'approfondir' ? 'none' : 'flex'),
+tempsListe: GUIDE.map(function (g) { return { nom: g.nom, actif: g.id === temps.id && s.temps !== 'approfondir', choisir: function () { self.remonterGuide(); self.setState({ temps: g.id }); }, style: 'font-size:15px;white-space:nowrap' }; }).concat([{ nom: 'Pour approfondir', actif: s.temps === 'approfondir', choisir: function () { self.remonterGuide(); self.setState({ temps: 'approfondir' }); }, style: 'font-size:15px;flex:0 1 auto;min-width:0' }]),
 styleFiche: bloc + (s.choix ? 'flex' : 'none') + ';gap:16px',
 proches: proches.map(function (p) {
 var n = tout.filter(function (l) { return l.pour === p.id && !l.dit; }).length;
