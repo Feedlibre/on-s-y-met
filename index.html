@@ -652,7 +652,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 
 <div style="{{ styleRegler }}">
-<p style="margin: 0; font-size: 16px; line-height: 1.4">Tes choix trient les gestes de l’accueil.</p>
 <div style="display: flex; flex-direction: column"><h3 class="chapeau-liste">Tu t’y mets pour quoi&nbsp;?</h3>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9" role="radiogroup" aria-label="Tu t’y mets pour quoi ?">
 <sc-for list="{{buts}}" as="c" hint-placeholder-count="2"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
@@ -2708,7 +2707,7 @@ demander: function () { self.setState({ confirmer: true }); },
 annuler: function () { self.setState({ confirmer: false }); },
 effacer: function () { self.toutEffacer(); }
 },
-buts: [['campagne', 'Faire élire Jean-Luc Mélenchon', 'Toute l’appli.'], ['commun', 'Battre l’extrême droite, sans soutenir de candidat', 'Sans le programme, sans les réponses qui défendent LFI, sans rejoindre ni financer Victoires Populaires.']].map(function (x) { return ligne(x[1], x[2], r.objet === x[0], true, function () { self.garder({ objet: x[0] }); }); }),
+buts: [['campagne', 'Soutenir la campagne de La France insoumise', 'Tous les contenus de l’appli seront visibles.'], ['commun', 'Battre l’extrême droite, sans soutenir de candidat', 'Sans les contenus liés à la campagne de La France insoumise.']].map(function (x) { return ligne(x[1], x[2], r.objet === x[0], true, function () { self.garder({ objet: x[0] }); }); }),
 styleFacons: 'flex-direction:column;display:' + (r.objet === 'commun' ? 'none' : 'flex'),
 facons: [['militants', 'Avec La France insoumise', 'Avec un groupe d’action près de chez toi.'], ['autres', 'Avec un groupe indépendant, comme Victoires Populaires', 'Sur le terrain ou à distance.'], ['seul', 'Seul·e, à mon rythme', 'En ligne et auprès de tes proches, quand tu peux.']].map(function (x) { var f = r.facons || (r.facon ? [r.facon] : []), a = f.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { var n = f.filter(function (y) { return y !== x[0]; }); if (!a) n.push(x[0]); self.garder({ facons: n, facon: null }); }); }),
 rappels: this.choixDe('rappel', [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Non merci']]),
@@ -2895,9 +2894,9 @@ toutes: s.toutes,
 libelleToutes: s.toutes ? 'Voir seulement les ' + PREMIERES + ' premiers' : 'Voir les ' + (SOURCES.length - PREMIERES) + ' autres',
 basculerToutes: function () { self.setState({ toutes: !s.toutes }); },
 styleToutes: montre(SOURCES.length > PREMIERES) + ';align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#10312B;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer',
-// « Faire élire » mène à la page 3 ; « sans soutenir de candidat » ouvre l'appli, sans la question « avec qui ».
-campagne: { titre: 'Faire élire Jean-Luc Mélenchon', detail: 'Toute l’appli.', choisir: function (e) { self.choisir('objet', 'campagne'); avance(e); } },
-commun: { titre: 'Battre l’extrême droite, sans soutenir de candidat', detail: 'Sans le programme, sans les réponses qui défendent LFI, sans rejoindre ni financer Victoires Populaires.', choisir: function () { self.choisir('objet', 'commun', true); } },
+// « Soutenir la campagne » mène à la page 3 ; « sans soutenir de candidat » ouvre l'appli, sans la question « avec qui ».
+campagne: { titre: 'Soutenir la campagne de La France insoumise', detail: 'Tous les contenus de l’appli seront visibles.', choisir: function (e) { self.choisir('objet', 'campagne'); avance(e); } },
+commun: { titre: 'Battre l’extrême droite, sans soutenir de candidat', detail: 'Sans les contenus liés à la campagne de La France insoumise.', choisir: function () { self.choisir('objet', 'commun', true); } },
 facons: [["militants", "Avec La France insoumise", "Avec un groupe d’action près de chez toi."], ["autres", "Avec un groupe indépendant, comme Victoires Populaires", "Sur le terrain ou à distance."], ["seul", "Seul·e, à mon rythme", "En ligne et auprès de tes proches, quand tu peux."]].map(function (x) { var a = s.facons.indexOf(x[0]) >= 0; return { titre: x[1], detail: x[2], actif: a ? 'true' : 'false',
 style: 'box-sizing:border-box;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid #B9D3C9;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
 styleCase: 'flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'),
