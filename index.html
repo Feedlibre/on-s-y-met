@@ -476,6 +476,17 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .segments{flex:none;display:flex;gap:6px;padding:0 20px}
 .segments span{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.2;transition:opacity .2s}
 :not([data-page])>.segments span:first-child,[data-page="0"]>.segments span:nth-child(1),[data-page="1"]>.segments span:nth-child(2),[data-page="2"]>.segments span:nth-child(3){opacity:1}
+/* « C'est noté » (13 décembre) : entre Bienvenue et l'accueil, les choix se cochent un à un. */
+.cest-note{position:absolute;inset:0;z-index:5;box-sizing:border-box;padding:32px 20px;flex-direction:column;justify-content:center;gap:24px;background:#2F7A5E;color:#FFFFFF;text-decoration:none;animation:cn-arrive .2s ease-out both}
+.cest-note ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.cest-note li{display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.35;font-weight:600;animation:cn-arrive .3s ease-out .2s both}
+.cest-note li:nth-child(2){animation-delay:.45s}
+.cest-note li:nth-child(3){animation-delay:.7s}
+.cest-note li:nth-child(4){animation-delay:.95s}
+.cest-note p{margin:0;font-size:16px;line-height:1.45;color:#E6F3EA}
+.cn-coche{flex:none;width:28px;height:28px;border-radius:50%;background:#FFCB3D;color:#10312B;display:grid;place-items:center}
+@keyframes cn-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cest-note,.cest-note li{animation:none}}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -713,7 +724,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 
 <div style="{{ styleRegler }}">
-<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.35)">
+<div style="display: flex; flex-direction: column">
 <button type="button" onClick="{{ ent.but.choisir }}" aria-expanded="{{ ent.but.ouverte }}" style="{{ ent.but.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.but.titre }}</span><span style="{{ ent.but.styleDetail }}">{{ ent.but.detail }}</span></span><span aria-hidden="true" style="{{ ent.but.styleChevron }}">›</span></button>
 <div style="{{ vues.but }}">
 <div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Tu t’y mets pour quoi ?">
@@ -775,12 +786,12 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column; gap: 0">
 <p style="margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">Prendre part à la campagne d’ici au 2 mai, avec tes proches, à ton rythme.</p>
 <sc-for list="{{reperes}}" as="r" hint-placeholder-count="3">
-<div class="bloc-article" style="gap: 4px">
+<div class="bloc-article" style="gap: 4px; border-top: 0">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.25">{{ r.titre }}</span>
 <span style="font-size: 15px; line-height: 1.4">{{ r.texte }}</span>
 </div>
 </sc-for>
-<a href="Bienvenue.dc.html" class="bouton contour seul">Revoir la présentation <span aria-hidden="true">→</span></a>
+<a href="Bienvenue.dc.html" class="bouton contour seul" style="margin-top: 24px">Revoir la présentation <span aria-hidden="true">→</span></a>
 </div>
 
 </div></template>
@@ -857,16 +868,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <li>des contenus faits pour l’appli</li>
 </ul></div>
 <p style="margin: 0; font-size: 17px; line-height: 1.45"><b>Indépendante.</b> Faite par un collectif de sensibilités variées. Ni La France insoumise ni la campagne ne la publient.</p>
-<div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.35); padding-bottom: 20px">
-<button type="button" onClick="{{ basculerSources }}" aria-expanded="{{ sourcesOuvert }}" class="repli"><span style="flex: 1; min-width: 0; font-weight: 600">Les sources</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeSources }}</span></button>
+<div style="display: flex; flex-direction: column; padding-bottom: 20px">
+<button type="button" onClick="{{ basculerSources }}" aria-expanded="{{ sourcesOuvert }}" class="repli" style="border-bottom: 0"><span style="flex: 1; min-width: 0; font-weight: 600">Les sources</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeSources }}</span></button>
 <div style="{{ styleSources }}">
-<p style="margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: #E6F3EA">{{ resumeSources }}</p>
 <sc-for list="{{sources}}" as="s" hint-placeholder-count="10">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.35); font-size: 15px"><span>{{ s.nom }}<span style="color: #E6F3EA">{{ s.precision }}</span></span><span style="color: #E6F3EA">{{ s.n }}</span></div>
+<div style="padding: 6px 0; font-size: 15px; line-height: 1.35">{{ s.nom }}<span style="color: #E6F3EA">{{ s.precision }}</span></div>
 </sc-for>
 <button type="button" onClick="{{ basculerToutes }}" aria-expanded="{{ toutes }}" style="{{ styleToutes }}">{{ libelleToutes }}</button>
 </div>
-<button type="button" onClick="{{ basculerNous }}" aria-expanded="{{ nousOuvert }}" class="repli"><span style="flex: 1; min-width: 0; font-weight: 600">Qui sommes-nous</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeNous }}</span></button>
+<button type="button" onClick="{{ basculerNous }}" aria-expanded="{{ nousOuvert }}" class="repli" style="border-bottom: 0"><span style="flex: 1; min-width: 0; font-weight: 600">Qui sommes-nous</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeNous }}</span></button>
 <div style="{{ styleNous }}">
 <p style="margin: 0; font-size: 16px; line-height: 1.45">Un collectif indépendant, de sensibilités variées.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.4; color: #E6F3EA">[À écrire par le collectif : qui nous sommes, pourquoi cette appli, comment nous joindre.]</p>
@@ -892,6 +902,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </section>
 </div>
 
+<a href="Main.dc.html" data-suite class="cest-note" style="{{ styleFin }}"><div role="status" style="display: contents">
+<h2 class="titre-ecran grand">C’est noté</h2>
+<ul><sc-for list="{{choix}}" as="c" hint-placeholder-count="4"><li><span class="cn-coche" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>{{ c.titre }}</span></li></sc-for></ul>
+<p>Tu pourras changer ça dans les réglages.</p>
+</div></a>
 </div></template>
 <template id="t-Voter"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
@@ -2824,14 +2839,15 @@ var buts = [['campagne', 'Soutenir la campagne de La France insoumise', 'Tous le
 var facons = [['militants', 'Avec La France insoumise', 'Avec un groupe d’action près de chez toi.'], ['autres', 'Avec un groupe indépendant, comme Victoires Populaires', 'Sur le terrain ou à distance.'], ['seul', 'Seul·e, à mon rythme', 'En ligne et auprès de tes proches, quand tu peux.']];
 var rappels = [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Non merci']];
 var mes = r.facons || (r.facon ? [r.facon] : []);
+if (!mes.length && !r.aucune) mes = ['militants', 'autres', 'seul'];
 var choisis = function (liste, cles) { return liste.filter(function (x) { return cles.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }).join(' · ') || 'Aucun choix'; };
 var entrees = [['but', 'Mon but', choisis(buts, [r.objet])], ['facons', 'Comment m’y mettre', choisis(facons, mes)], ['rappel', 'Rappel', choisis(rappels, [r.rappel])]]
 var sans = function (k) { return k === 'facons' && r.objet === 'commun'; }, ent = {};
 entrees.forEach(function (x) { var o = s.vue === x[0] && !sans(x[0]), l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: o ? '' : x[0], confirmer: false }); });
-l.style += (o ? '' : ';border-bottom:1px solid rgba(255,255,255,.35)') + (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
+l.style += (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
 l.styleDetail = 'font-size:14px;line-height:1.35;color:#E6F3EA;display:' + (x[2] && !o ? 'block' : 'none');
 l.styleChevron = 'flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
-var vues = {}, voir = function (k, v) { return 'flex-direction:column;border-bottom:1px solid rgba(255,255,255,.35);padding:0 0 ' + (k === 'rappel' ? '14px' : '0') + ' 6px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
+var vues = {}, voir = function (k, v) { return 'flex-direction:column;margin:0 0 12px 2px;border-left:2px solid #FFFFFF;padding:0 0 ' + (k === 'rappel' ? '6px' : '0') + ' 14px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
 ['but', 'facons', 'rappel'].forEach(function (k) { vues[k] = voir(k, k); });
 vues.sommaire = 'display:flex;flex-direction:column';
 var bloc = 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:';
@@ -2848,7 +2864,7 @@ annuler: function () { self.setState({ confirmer: false }); },
 effacer: function () { self.toutEffacer(); }
 },
 buts: buts.map(function (x) { return ligne(x[1], x[2], r.objet === x[0], true, function () { self.garder({ objet: x[0] }); }); }),
-facons: facons.map(function (x) { var f = r.facons || (r.facon ? [r.facon] : []), a = f.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { var n = f.filter(function (y) { return y !== x[0]; }); if (!a) n.push(x[0]); self.garder({ facons: n, facon: null }); }); }),
+facons: facons.map(function (x) { var f = mes, a = f.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { var n = f.filter(function (y) { return y !== x[0]; }); if (!a) n.push(x[0]); self.garder({ facons: n, facon: null, aucune: !n.length }); }); }),
 rappels: rappels.map(function (x) { return ligne(x[1], '', r.rappel === x[0], true, function () { self.garder({ rappel: x[0] }); }); }),
 styleSuite: 'flex-direction:column;gap:18px;display:' + (r.rappel ? 'flex' : 'none'),
 styleTelDetecte: 'align-items:center;justify-content:space-between;gap:12px;display:' + (ap.os && !s.telChoix ? 'flex' : 'none'),
@@ -2982,19 +2998,34 @@ ajouterIdee: noter
 return Component;
 })();
 E["Bienvenue"]=(function(){
-// Les sites d’où viennent les contenus, par nombre de contenus repris : [nom, précision, nombre].
-// Recopiés de marques/releve.csv par variante/premiere_visite.py (à faire : par la fabrication).
-var SOURCES = [["FaireVoterLFI", "collectif militant", 177], ["Mélenchon 2027", "site de la campagne", 128], ["YouTube", "plusieurs chaînes", 62], ["Désinfox-Migrations", "association", 51], ["Désintox", "La France insoumise", 26], ["Bon Pote", "", 19], ["L’Astérisque", "média", 19], ["Action populaire", "fiches LFI", 19], ["Victoires Populaires", "boîte à outils", 7], ["actions-victoires-populaires.qomon.org", "", 6], ["StreetPress", "", 6], ["instagram.com", "", 5], ["actionpopulaire.fr", "", 4], ["insee.fr", "", 4], ["banquedesterritoires.fr", "", 3], ["helloasso.com", "", 3], ["mediacites.fr", "", 3], ["oned-fr.org", "", 3], ["victoirespopulaires.fr", "", 3], ["acrimed.org", "", 2], ["amnesty.fr", "", 2], ["materiel.actionpopulaire.fr", "", 2], ["berlin.de", "", 1], ["bsky.app", "", 1], ["coop-medias.org", "", 1], ["don.planning-familial.org", "", 1], ["drees.solidarites-sante.gouv.fr", "", 1], ["feedlibre.github.io", "", 1], ["fondsdesluttes.fr", "", 1], ["fondspresselibre.org", "", 1], ["fr.tipeee.com", "", 1], ["france.attac.org", "", 1], ["gironde.fr", "", 1], ["gisti.org", "", 1], ["histoirescrepues.fr", "", 1], ["indymotion.fr", "", 1], ["ipp.eu", "", 1], ["jlmv.fr", "", 1], ["lacimade.org", "", 1], ["lahorde.info", "", 1], ["leurs-votes.fr", "", 1], ["multinationales.org", "", 1], ["osezlefeminisme.fr", "", 1], ["policyoptions.irpp.org", "", 1], ["senat.fr", "", 1], ["service-public.gouv.fr", "", 1], ["soutenir.antipub.org", "", 1], ["soutenir.ldh-france.org", "", 1], ["soutenir.streetpress.com", "", 1], ["ysaatio.fi", "", 1]];
+// Les sources des onglets Arguments et Agir, une ligne par organisation : [nom, précision].
+// Écrites par variante/sources-bienvenue.py.
+var SOURCES = [["FaireVoterLFI", "collectif militant"], ["YouTube", "plusieurs chaînes"], ["Bon Pote", ""], ["On a déjà essayé", ""], ["Désinfox-Migrations", "association"], ["Rue89", "Bordeaux, Lyon, Strasbourg"], ["L’Astérisque", "média"], ["Victoires Populaires", "boîte à outils"], ["Action populaire", "fiches LFI"], ["Marsactu", ""], ["Made In Perpignan", ""], ["Le Poulpe", ""], ["Mélenchon 2027", "site de la campagne"], ["Policy Options", ""], ["Drees", ""], ["Poum Poume", "Instagram"], ["Gessia Waltz", "Instagram"], ["jlmv.fr", ""], ["gauche2027.fr", ""]];
 var PREMIERES = 10;
 
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { ouvert: '', toutes: false, facons: [], but: '' };
+var r = {};
+try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
+var f = r.facons || (r.facon ? [r.facon] : []);
+this.state = { ouvert: '', toutes: false, facons: f.length || r.aucune ? f : ['militants', 'autres', 'seul'], but: '', fin: false };
 }
 componentDidMount() {
 var el = document.querySelector('#tel [data-pages]') || document.querySelector('[data-pages]');
 if (el) el.scrollLeft = 0;
+if (this.state.fin) this.setState({ fin: false });
+}
+componentWillUnmount() { clearTimeout(this.minuterie); }
+// « C'est noté » (13 décembre) : les choix s'affichent, puis le lien de cet écran ouvre l'accueil.
+noter(e, etat) {
+if (e && e.preventDefault) e.preventDefault();
+clearTimeout(this.minuterie);
+this.setState(Object.assign({ fin: true }, etat));
+this.minuterie = setTimeout(function () {
+var a = document.querySelector('#tel [data-suite]') || document.querySelector('[data-suite]');
+if (a) a.click();
+}, 2000);
 }
 // À l'ouverture d'une ligne repliable, la ligne monte en haut de la page qui défile (7 décembre).
 amener(e) {
@@ -3025,22 +3056,28 @@ styleCoche: 'flex:none;display:' + (a ? 'block' : 'none') }; };
 var montre = function (oui, style) { return 'display:' + (oui ? style || 'flex' : 'none'); };
 var liste = s.toutes ? SOURCES : SOURCES.slice(0, PREMIERES);
 var bascule = function (k) { return function (e) { var ouvre = s.ouvert !== k; self.setState({ ouvert: ouvre ? k : '' }); if (ouvre) self.amener(e); }; };
-var total = SOURCES.reduce(function (t, x) { return t + x[2]; }, 0);
 return {
 sourcesOuvert: s.ouvert === 'sources', signeSources: s.ouvert === 'sources' ? '−' : '+', basculerSources: bascule('sources'),
 styleSources: montre(s.ouvert === 'sources') + ';flex-direction:column;padding:12px 0 4px',
 nousOuvert: s.ouvert === 'nous', signeNous: s.ouvert === 'nous' ? '−' : '+', basculerNous: bascule('nous'),
 styleNous: montre(s.ouvert === 'nous') + ';flex-direction:column;gap:8px;padding:12px 0 16px',
-resumeSources: SOURCES.length + ' sites, ' + total + ' contenus. Le chiffre donne le nombre de contenus repris de chacun.',
-sources: liste.map(function (x) { return { nom: x[0], precision: x[1] ? ' · ' + x[1] : '', n: x[2] }; }),
+sources: liste.map(function (x) { return { nom: x[0], precision: x[1] ? ' · ' + x[1] : '' }; }),
 toutes: s.toutes,
-libelleToutes: s.toutes ? 'Voir seulement les ' + PREMIERES + ' premiers' : 'Voir les ' + (SOURCES.length - PREMIERES) + ' autres',
+libelleToutes: s.toutes ? 'Voir moins' : 'Voir les autres',
 basculerToutes: function () { self.setState({ toutes: !s.toutes }); },
 styleToutes: montre(SOURCES.length > PREMIERES) + ';align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer',
 campagne: ligne('Soutenir la campagne de La France insoumise', 'Tous les contenus de l’appli seront visibles.', s.but === 'campagne', true, function (e) { self.choisir('objet', 'campagne'); self.setState({ but: 'campagne' }); avance(e); }),
-commun: ligne('Battre l’extrême droite, sans soutenir de candidat', 'Sans les contenus liés à la campagne de La France insoumise.', s.but === 'commun', true, function () { self.choisir('objet', 'commun', true); }),
+commun: ligne('Battre l’extrême droite, sans soutenir de candidat', 'Sans les contenus liés à la campagne de La France insoumise.', s.but === 'commun', true, function (e) { self.choisir('objet', 'commun', true); self.noter(e, { but: 'commun' }); }),
 facons: [["militants", "Avec La France insoumise", "Avec un groupe d’action près de chez toi."], ["autres", "Avec un groupe indépendant, comme Victoires Populaires", "Sur le terrain ou à distance."], ["seul", "Seul·e, à mon rythme", "En ligne et auprès de tes proches, quand tu peux."]].map(function (x) { var a = s.facons.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { self.setState({ facons: a ? s.facons.filter(function (y) { return y !== x[0]; }) : s.facons.concat([x[0]]) }); }); }),
-entrer: function () { self.choisir('facons', s.facons, true); },
+entrer: function (e) { self.choisir('facons', s.facons, true); self.choisir('aucune', !s.facons.length, true); self.noter(e, {}); },
+styleFin: montre(s.fin),
+choix: (function () {
+var r = {};
+try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
+var but = s.but || r.objet, noms = { militants: 'Avec La France insoumise', autres: 'Avec un groupe indépendant, comme Victoires Populaires', seul: 'Seul·e, à mon rythme' };
+var l = but === 'commun' ? ['Battre l’extrême droite, sans soutenir de candidat'] : (but === 'campagne' ? ['Soutenir la campagne de La France insoumise'] : []).concat(Object.keys(noms).filter(function (k) { return s.facons.indexOf(k) >= 0; }).map(function (k) { return noms[k]; }));
+return l.map(function (x) { return { titre: x }; });
+})(),
 suivant: avance
 };
 }
