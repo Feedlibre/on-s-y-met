@@ -858,9 +858,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <span style="{{ styleDetail }}">{{ detail }}</span>
 <a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">Site ↗</span></a>
 </div>
-<div data-proches style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+<div data-proches>
+<div class="encart" style="gap: 12px; --fond-proche: #FFFFFF">
 <span style="font-weight: 600; font-size: 18px; line-height: 1.3">Et tes proches ?</span>
-<button type="button" class="bouton" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="bouton" style="background: #FFFFFF" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div id="aide-proches" style="{{ styleAide }}">
 <sc-for list="{{conseilsProches}}" as="c" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -872,6 +873,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </sc-for>
+</div>
 </div>
 </div>
 </div>
