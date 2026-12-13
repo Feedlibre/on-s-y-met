@@ -403,6 +403,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .filtres-zone[data-fin="oui"] .filtres-suite{display:none}
 /* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
 [data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
+/* Haut de la zone qui défile (13 décembre) : dès qu'on a défilé, un filet au bord de ce qui reste fixe, et le contenu
+   s'efface sur 20 px en passant dessous. moteur.js pose data-defile. Le premier calque du masque garde le filet visible. */
+[data-defile]{border-top:1px solid rgba(16,49,43,.14);-webkit-mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px) padding-box;mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px) padding-box}
+[data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent) padding-box;mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent) padding-box}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
@@ -1316,7 +1320,7 @@ function accorder(a,b){
     if(!o){a.appendChild(n);installer(n);continue;}
     if(o.nodeType!==n.nodeType||o.nodeName!==n.nodeName){a.replaceChild(n,o);installer(n);continue;}
     if(o.nodeType===3){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;continue;}
-    Array.prototype.slice.call(o.attributes).forEach(function(t){if(!n.hasAttribute(t.name))o.removeAttribute(t.name);});
+    Array.prototype.slice.call(o.attributes).forEach(function(t){if(!n.hasAttribute(t.name)&&t.name!=='data-defile')o.removeAttribute(t.name);});
     Array.prototype.slice.call(n.attributes).forEach(function(t){if(o.getAttribute(t.name)!==t.value)o.setAttribute(t.name,t.value);});
     o.__h=n.__h;o.__v=n.__v;
     if(o.localName!=='textarea')accorder(o,n);
@@ -1461,6 +1465,10 @@ function demarrer(){
       }
     });
   });
+  // Haut de la zone qui défile (13 décembre) : data-defile sur une zone qui a quitté son haut, pour le filet et le fondu de
+  // charte.css. Pas sur une zone à coins arrondis (feuille, panneau) ni sur une petite zone (texte à partager).
+  racine.addEventListener('scroll',function(e){var z=e.target;if(!z||z.nodeType!==1||z.clientHeight<160||parseFloat(getComputedStyle(z).borderTopLeftRadius))return;
+    if(z.scrollTop>1)z.setAttribute('data-defile','');else z.removeAttribute('data-defile');},true);
   window.addEventListener('hashchange',selonAdresse);['resize','load','pageshow','orientationchange'].forEach(function(t){window.addEventListener(t,taille);});
   taille();selonAdresse();
 }
