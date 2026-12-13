@@ -666,11 +666,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ c.choisir }}" aria-pressed="{{ c.actif }}" class="pastille">{{ c.nom }}</button>
 </sc-for>
 </div></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="titre-section">Recommencer</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #47695F">Efface sur ce téléphone tes réglages, tes proches et tes listes, puis rouvre l’appli comme à ta première visite.</p>
-<button type="button" onClick="{{ recommencer.demander }}" class="bouton trait" style="display: {{ recommencer.styleBouton }}">Tout effacer</button>
-<div style="display: {{ recommencer.styleConfirmer }}; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4">Tout ce que tu as noté dans l’appli sera perdu.</p>
-<div class="deux-colonnes"><button type="button" onClick="{{ recommencer.annuler }}" class="bouton trait">Annuler</button><button type="button" onClick="{{ recommencer.effacer }}" class="bouton rouge">Effacer</button></div>
+<div data-beta style="display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding: 14px; border: 1.5px dashed #47695F; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace"><h2 style="margin: 0; font-size: 14px; font-weight: 700; line-height: 1.3">Recommencer · bêta-test</h2>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #47695F">Efface sur ce téléphone tes réglages, tes proches et tes listes, puis rouvre l’appli comme à ta première visite.</p>
+<button type="button" onClick="{{ recommencer.demander }}" class="bouton trait" style="display: {{ recommencer.styleBouton }}; font-family: inherit; font-size: 13px">Tout effacer</button>
+<div style="display: {{ recommencer.styleConfirmer }}; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 12px; font-weight: 700; line-height: 1.5">Tout ce que tu as noté dans l’appli sera perdu.</p>
+<div class="deux-colonnes"><button type="button" onClick="{{ recommencer.annuler }}" class="bouton trait" style="font-family: inherit; font-size: 13px">Annuler</button><button type="button" onClick="{{ recommencer.effacer }}" class="bouton rouge" style="font-family: inherit; font-size: 13px">Effacer</button></div>
 </div>
 </div>
 </div>
