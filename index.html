@@ -856,7 +856,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div class="encart" style="{{ styleConseil }}">
 <span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.15">{{ titre }}</span>
 <span style="{{ styleDetail }}">{{ detail }}</span>
-<a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">Site ↗</span></a>
+<a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">{{ marqueSortie }}</span></a>
 </div>
 <div data-proches>
 <div class="encart" style="gap: 12px; --fond-proche: #FFFFFF">
@@ -3066,7 +3066,7 @@ fermerPartage: function () { self.setState({ partage: null }); },
 styleBouton: r[3] === 'Proches.dc.html' ? 'display:none' : '',
 styleDetail: 'font-size:15px;line-height:1.4;display:' + (r[1] ? 'block' : 'none'),
 panneau: self.panneau(),
-titre: r[0], detail: r[1], bouton: r[2], lien: r[3], styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 ? 'inline-block' : 'none')
+titre: r[0], detail: r[1], bouton: r[2], lien: r[3], marqueSortie: String(r[2]).indexOf('sur Service-Public') > 0 ? '↗' : 'Site ↗', styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 ? 'inline-block' : 'none')
 };
 }
 }
