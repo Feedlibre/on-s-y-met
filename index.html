@@ -415,10 +415,14 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .filtres-zone[data-fin="oui"] .filtres-suite{display:none}
 /* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
 [data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
-/* Haut de la zone qui défile (13 décembre) : dès qu'on a défilé, un filet au bord de ce qui reste fixe, et le contenu
-   s'efface sur 20 px en passant dessous. moteur.js pose data-defile. Le premier calque du masque garde le filet visible. */
-[data-defile]{border-top:1px solid rgba(16,49,43,.14);-webkit-mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px) padding-box;mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px) padding-box}
-[data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent) padding-box;mask:linear-gradient(#000,#000) top/100% 1px no-repeat border-box,linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent) padding-box}
+/* Haut de la zone qui défile (13 décembre) : dès qu'on a défilé, le contenu s'efface sur 20 px, sans trait. Sous une
+   bande de couleur, un dégradé de cette couleur part du bord de la bande et couvre les 14 px d'écart. moteur.js pose
+   data-defile. */
+[data-defile]{-webkit-mask:linear-gradient(transparent,#000 20px);mask:linear-gradient(transparent,#000 20px)}
+[data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 20px,#000 calc(100% - 40px),transparent)}
+.fin-affiche .fin-bande:has(~[data-defile]){position:relative}
+.fin-affiche .fin-bande:has(~[data-defile])::after{content:"";position:absolute;z-index:1;top:100%;left:0;right:0;height:34px;background:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.fin-affiche .fin-bande~p{position:relative;z-index:2}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
