@@ -1,6 +1,6 @@
 {
- "name": "On s'y met",
- "short_name": "On s'y met",
+ "name": "Prendre part",
+ "short_name": "Prendre part",
  "lang": "fr",
  "start_url": "./index.html",
  "scope": "./",
