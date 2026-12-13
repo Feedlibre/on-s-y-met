@@ -39,6 +39,7 @@ body{display:grid;grid-template-columns:minmax(230px,1fr) auto minmax(230px,1fr)
 #menu .marque{padding-left:12px}
 }
 @media (max-width:819px){
+body{min-height:0}
 #cale{border-radius:0;margin:0 auto}
 #menu{display:none}
 #barre{position:fixed}
@@ -573,7 +574,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <h2 id="aide-titre" class="panneau-titre">Installer l’appli</h2>
 <ol style="display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none">
 <sc-for list="{{installer.etapes}}" as="e" hint-placeholder-count="3">
-<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #10312B"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #10312B"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}<span role="img" aria-label="les trois points" style="display:{{ e.debout }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="12" cy="20" r="2.6"></circle></svg></span><span role="img" aria-label="les trois points" style="display:{{ e.couche }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="20" cy="12" r="2.6"></circle></svg></span>{{ e.apres }}</span></li>
 </sc-for>
 </ol>
 <button type="button" onClick="{{ installer.fermerAide }}" class="bouton fonce">Fermer</button>
@@ -714,7 +715,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <ol style="{{ styleEtapes }}">
 <sc-for list="{{etapes}}" as="e" hint-placeholder-count="3">
-<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #10312B"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}</span></li>
+<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #10312B"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}<span role="img" aria-label="les trois points" style="display:{{ e.debout }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="12" cy="20" r="2.6"></circle></svg></span><span role="img" aria-label="les trois points" style="display:{{ e.couche }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="20" cy="12" r="2.6"></circle></svg></span>{{ e.apres }}</span></li>
 </sc-for>
 </ol>
 <button type="button" onClick="{{ installer }}" class="bouton trait" style="{{ styleInstaller }}">Installer l’appli</button>
@@ -1380,7 +1381,7 @@ function rendre(){
   if(b)accorder(z,bd);
   var o=Array.prototype.some.call(racine.querySelectorAll('[role=dialog]'),function(x){return x.style.display!=='none';});
   z.hidden=o||!b;
-  if(o&&!panneauOuvert){hauteur=window.scrollY;window.scrollTo(0,document.documentElement.scrollHeight);}
+  if(o&&!panneauOuvert){hauteur=window.scrollY;window.scrollTo(0,0);}
   if(!o&&panneauOuvert)window.scrollTo(0,hauteur);
   panneauOuvert=o;
   if(!enRoute)suivreVue(false);
@@ -1450,7 +1451,9 @@ function fenetreOuverte(){return Array.prototype.some.call(racine.querySelectorA
 function taille(besoin){
   if(typeof besoin!=='number')besoin=0;// appelée aussi par resize, load… avec un événement (7 décembre)
   // clientHeight et non innerHeight : certains navigateurs mobiles annoncent un innerHeight bien plus grand que l'écran
-  var r=document.documentElement,w=r.clientWidth,v=r.clientHeight,large=window.matchMedia('(min-width:820px)').matches;
+  var r=document.documentElement,w=r.clientWidth,large=window.matchMedia('(min-width:820px)').matches;
+  // les marges de zone sûre s'ajoutent à la page (13 décembre) : sans les retirer, elle défile en plus de l'écran
+  var sur=getComputedStyle(r),v=r.clientHeight-(parseFloat(sur.paddingTop)||0)-(parseFloat(sur.paddingBottom)||0);
   // largeur réelle à toute taille de téléphone (7 décembre) : plus de mise à l'échelle sous 480 px
   var k=large?Math.min(1,(v-40)/844):1;
   // L'accueil aussi (5 décembre) : s'il demande plus que l'écran, il s'allonge et la page défile, sans écraser les tuiles.
@@ -1555,10 +1558,10 @@ return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: ins
 function consignes(ap) {
 var os = ap.os, e = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
-else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + '.'];
+else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, touche d’abord ⋯ pour le trouver.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + '.'];
 else if (os === 'android' && !ap.installee) e = ({
 samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
-firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+firefox: ['Dans Firefox, touche ⋮ pour ouvrir le menu.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
 brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
 autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
 }[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']);
@@ -2364,7 +2367,7 @@ bouton: installee ? 'Choisir' : 'Installer',
 titre: installee ? 'Un rappel ?' : 'Garde l’appli sur ton écran d’accueil',
 suite: installee ? 'Le dimanche soir ou chaque jour, tu choisis.' : 'Et reçois des rappels. Tu choisis lesquels.',
 styleAide: this.state.aide ? 'display:flex' : 'display:none',
-etapes: etapes.map(function (t, i) { return { numero: String(i + 1), texte: t, styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (etapes.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:#10312B;color:#FFFFFF' }; }),
+etapes: etapes.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: String(i + 1), styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (etapes.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:#10312B;color:#FFFFFF' }; }),
 fermerAide: function () { self.setState({ aide: false }); },
 // Appli pas installée : l’invitation du navigateur si elle existe, sinon la consigne du téléphone. Sinon, Réglages.
 oui: function (ev) {
@@ -2692,10 +2695,10 @@ var ap = appareil(), os = s.os || ap.os, sans = r.rappel === 'jamais';
 var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#47695F' : '#CFE3D8';
 var e = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
-else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
+else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, touche d’abord ⋯ pour le trouver.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
 else if (os === 'android' && !ap.installee) e = ({
 samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
-firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+firefox: ['Dans Firefox, touche ⋮ pour ouvrir le menu.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
 brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
 autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
 }[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
@@ -2713,7 +2716,7 @@ try { invitation = window.invitationInstaller || null; } catch (x) {}
 return {
 telephones: [['iphone', 'iPhone'], ['android', 'Android']].map(function (x) { return { nom: x[1], actif: os === x[0], choisir: function () { self.setState({ os: x[0] }); } }; }),
 styleEtapes: 'display:' + (e.length ? 'flex' : 'none') + ';flex-direction:column;gap:10px;margin:0;padding:0;list-style:none',
-etapes: e.map(function (t, i) { return { numero: e.length > 1 ? String(i + 1) : '', texte: t, styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }),
+etapes: e.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: e.length > 1 ? String(i + 1) : '', styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }),
 styleInstaller: 'display:' + (invitation && !ap.installee && os === 'android' ? 'flex' : 'none'),
 installer: function () { try { window.invitationInstaller.prompt(); } catch (x) {} },
 libelleActiver: p === 'granted' ? 'Rappels activés' : 'Activer les rappels',
