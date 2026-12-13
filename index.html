@@ -780,7 +780,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <template id="t-Bienvenue"><div data-ecran style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 28px 0 28px; display: flex; flex-direction: column; gap: 14px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div data-pages style="flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain">
-<section aria-label="1 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
+<section aria-label="1 sur 2" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
 <h1 class="titre-ecran grand">Prendre part</h1>
 <div style="font-size: 17px; line-height: 1.45">Pour la présidentielle de 2027, une appli qui te propose des actions pour la campagne, selon ta situation et tes envies. Tu peux t’y mettre sans être d’accord sur tout avec LFI. Tout est à portée de main&nbsp;:
 <ul style="margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
@@ -807,21 +807,21 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <button type="button" onClick="{{ suivant }}" class="bouton fonce">Commencer</button>
 </section>
-<section aria-label="2 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
-<h2 class="titre-ecran">Tu t’y mets pour quoi&nbsp;?</h2>
-<div class="acc-affiche"><div style="display: flex; flex-direction: column; gap: 6px">
-<button type="button" onClick="{{ campagne.choisir }}" class="tuile vert"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 0"><span class="tuile-titre">{{ campagne.titre }}</span><span style="font-size: 14px; line-height: 1.35">{{ campagne.detail }}</span></span><span aria-hidden="true" style="font-size: 24px; line-height: 1">›</span></button>
-<a href="Main.dc.html" onClick="{{ commun.choisir }}" class="tuile vert"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 0"><span class="tuile-titre">{{ commun.titre }}</span><span style="font-size: 14px; line-height: 1.35">{{ commun.detail }}</span></span><span aria-hidden="true" style="font-size: 24px; line-height: 1">›</span></a>
-</div></div>
-</section>
-<section aria-label="3 sur 3" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 6px"><h2 class="titre-ecran">Comment veux-tu t’y mettre&nbsp;?</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.4; color: #47695F">Plusieurs choix possibles.</p></div>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9">
-<sc-for list="{{facons}}" as="c" hint-placeholder-count="3"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
+<section aria-label="2 sur 2" data-fondu-bas style="flex: 0 0 100%; box-sizing: border-box; padding-left: 20px; padding-right: 20px; scroll-snap-align: start; overflow-y: auto; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column"><h2 class="chapeau-liste">Tu t’y mets pour quoi&nbsp;?</h2>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9" role="radiogroup" aria-label="Tu t’y mets pour quoi ?">
+<sc-for list="{{buts}}" as="c" hint-placeholder-count="2"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
 </div>
+</div>
+<div data-suite style="{{ styleFacons }}"><h3 class="chapeau-liste">Comment veux-tu t’y mettre&nbsp;? <span style="display: block; font-size: 15px; font-weight: 400; color: #47695F">Plusieurs choix possibles.</span></h3>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9">
+<sc-for list="{{facons}}" as="c" hint-placeholder-count="3"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
+</div>
+</div>
+<div style="{{ styleSuite }}">
 <a href="Main.dc.html" onClick="{{ entrer }}" class="bouton fonce">Ouvrir l’appli</a>
 <p style="margin: 0; font-size: 16px; line-height: 1.45"><b>Pas de compte.</b> Tes réponses restent sur ton téléphone, sauf si tu choisis de les synchroniser avec un autre appareil. Elles partent alors chiffrées.</p>
+</div>
 </section>
 </div>
 
@@ -840,7 +840,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: 1 0 auto; display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.12">{{ q.texte }}</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 1.3">{{ q.texte }}</span>
 <div class="pastilles jaune">
 <button type="button" onClick="{{ q.oui }}" aria-pressed="{{ q.estOui }}" class="pastille">Oui</button>
 <button type="button" onClick="{{ q.non }}" aria-pressed="{{ q.estNon }}" class="pastille">{{ q.libelleNon }}</button>
@@ -853,7 +853,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">Site ↗</span></a>
 </div>
 <div data-proches style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
-<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.12">Et tes proches ?</span>
+<span style="font-weight: 600; font-size: 18px; line-height: 1.3">Et tes proches ?</span>
 <button type="button" class="bouton" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div id="aide-proches" style="{{ styleAide }}">
 <sc-for list="{{conseilsProches}}" as="c" hint-placeholder-count="3">
@@ -2852,7 +2852,7 @@ var PREMIERES = 10;
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { ouvert: '', toutes: false, facons: [] };
+this.state = { ouvert: '', toutes: false, facons: [], but: '' };
 }
 componentDidMount() {
 var el = document.querySelector('#tel [data-pages]') || document.querySelector('[data-pages]');
@@ -2865,7 +2865,18 @@ var z = l && l.closest('section');
 if (!z) return;
 setTimeout(function () { z.scrollTo({ top: z.scrollTop + l.getBoundingClientRect().top - z.getBoundingClientRect().top, behavior: 'smooth' }); }, 50);
 }
-// Une réponse de l'ouverture : objet (page 2), puis facon (page 3), qui ouvre l'appli.
+// La seconde question apparaît sous la première : défiler juste assez pour voir « Ouvrir l'appli », sans dépasser son titre.
+montrerSuite(e) {
+var z = e && e.target && e.target.closest ? e.target.closest('section') : null;
+if (!z) return;
+setTimeout(function () {
+var q = z.querySelector('[data-suite]'), o = z.querySelector('a.bouton');
+if (!q || !o) return;
+var h = z.getBoundingClientRect().top, haut = q.getBoundingClientRect().top - h, bas = o.getBoundingClientRect().bottom - h + 56 - z.clientHeight;
+if (bas > 0) z.scrollTo({ top: z.scrollTop + Math.min(haut, bas), behavior: 'smooth' });
+}, 80);
+}
+// Une réponse de l'ouverture : objet, puis facons sur la même page ; « Ouvrir l'appli » enregistre.
 choisir(cle, valeur, fin) {
 var r = {};
 try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; } catch (e) {}
@@ -2879,6 +2890,11 @@ var x = e && e.target && e.target.closest ? e.target.closest('[data-ecran]') : n
 var el = (x && x.querySelector('[data-pages]')) || document.querySelector('[data-pages]');
 if (el) el.scrollTo({ left: el.scrollLeft + el.clientWidth, behavior: 'smooth' });
 };
+var ligne = function (titre, detail, a, rond, choisir) { return { titre: titre, detail: detail, actif: a ? 'true' : 'false', choisir: choisir,
+style: 'box-sizing:border-box;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #B9D3C9;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
+styleTitre: 'font-weight:' + (a ? '700' : '400'),
+styleCase: 'flex:none;box-sizing:border-box;width:22px;height:22px;border-radius:' + (rond ? '50%' : '6px') + ';display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'),
+styleCoche: 'flex:none;display:' + (a ? 'block' : 'none') }; };
 var montre = function (oui, style) { return 'display:' + (oui ? style || 'flex' : 'none'); };
 var liste = s.toutes ? SOURCES : SOURCES.slice(0, PREMIERES);
 var bascule = function (k) { return function (e) { var ouvre = s.ouvert !== k; self.setState({ ouvert: ouvre ? k : '' }); if (ouvre) self.amener(e); }; };
@@ -2894,15 +2910,11 @@ toutes: s.toutes,
 libelleToutes: s.toutes ? 'Voir seulement les ' + PREMIERES + ' premiers' : 'Voir les ' + (SOURCES.length - PREMIERES) + ' autres',
 basculerToutes: function () { self.setState({ toutes: !s.toutes }); },
 styleToutes: montre(SOURCES.length > PREMIERES) + ';align-self:flex-start;min-height:44px;padding:0;border:0;background:transparent;color:#10312B;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer',
-// « Soutenir la campagne » mène à la page 3 ; « sans soutenir de candidat » ouvre l'appli, sans la question « avec qui ».
-campagne: { titre: 'Soutenir la campagne de La France insoumise', detail: 'Tous les contenus de l’appli seront visibles.', choisir: function (e) { self.choisir('objet', 'campagne'); avance(e); } },
-commun: { titre: 'Battre l’extrême droite, sans soutenir de candidat', detail: 'Sans les contenus liés à la campagne de La France insoumise.', choisir: function () { self.choisir('objet', 'commun', true); } },
-facons: [["militants", "Avec La France insoumise", "Avec un groupe d’action près de chez toi."], ["autres", "Avec un groupe indépendant, comme Victoires Populaires", "Sur le terrain ou à distance."], ["seul", "Seul·e, à mon rythme", "En ligne et auprès de tes proches, quand tu peux."]].map(function (x) { var a = s.facons.indexOf(x[0]) >= 0; return { titre: x[1], detail: x[2], actif: a ? 'true' : 'false',
-style: 'box-sizing:border-box;width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid #B9D3C9;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
-styleCase: 'flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'),
-styleCoche: 'flex:none;display:' + (a ? 'block' : 'none'),
-choisir: function () { self.setState({ facons: a ? s.facons.filter(function (y) { return y !== x[0]; }) : s.facons.concat([x[0]]) }); } }; }),
-entrer: function () { self.choisir('facons', s.facons, true); },
+buts: [['campagne', 'Soutenir la campagne de La France insoumise', 'Tous les contenus de l’appli seront visibles.'], ['commun', 'Battre l’extrême droite, sans soutenir de candidat', 'Sans les contenus liés à la campagne de La France insoumise.']].map(function (x) { return ligne(x[1], x[2], s.but === x[0], true, function (e) { self.choisir('objet', x[0]); self.setState({ but: x[0] }); if (x[0] === 'campagne') self.montrerSuite(e); }); }),
+styleFacons: montre(s.but === 'campagne') + ';flex-direction:column',
+styleSuite: montre(s.but !== '') + ';flex-direction:column;gap:18px;padding-bottom:20px',
+facons: [["militants", "Avec La France insoumise", "Avec un groupe d’action près de chez toi."], ["autres", "Avec un groupe indépendant, comme Victoires Populaires", "Sur le terrain ou à distance."], ["seul", "Seul·e, à mon rythme", "En ligne et auprès de tes proches, quand tu peux."]].map(function (x) { var a = s.facons.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { self.setState({ facons: a ? s.facons.filter(function (y) { return y !== x[0]; }) : s.facons.concat([x[0]]) }); }); }),
+entrer: function () { if (s.but === 'commun') self.choisir('objet', 'commun', true); else self.choisir('facons', s.facons, true); },
 suivant: avance
 };
 }
