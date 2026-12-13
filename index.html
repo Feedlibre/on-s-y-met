@@ -142,13 +142,13 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #2C4FA3;outline-off
 /* En-tête d'écran (5 décembre) : retour, titre, puis à droite « Proposer » et accueil.
    .rond : bouton rond de 46 px, foncé sur un écran blanc. Variante .clair : blanc, sur un écran de couleur.
    .rond-droite : le premier bouton poussé à droite ; le suivant s'en rapproche.
-   .titre-ecran : 34 px. Variante .grand : 40 px, pour un titre court qui tient seul sur sa ligne. */
+   .titre-ecran : 28 px sur tous les écrans (13 décembre). .grand : 40 px, réservé au nom de l'appli sur Bienvenue. */
 .entete{flex:none;display:flex;align-items:center;gap:14px}
 .rond{flex:none;width:46px;height:46px;border-radius:50%;background:#10312B;color:#FFFFFF;display:grid;place-items:center;text-decoration:none}
 .rond.clair{background:#FFFFFF;color:#10312B}
 .rond-droite{margin-left:auto}
 .rond-droite~.rond{margin-left:-4px}
-.titre-ecran{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:34px;line-height:.98;letter-spacing:-.03em;text-wrap:balance}
+.titre-ecran{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.03em;text-wrap:balance}
 .titre-ecran.grand{font-size:40px}
 /* Bouton « Proposer » (5 décembre) : en bas d'une liste, une pastille blanche avec un + dans un rond foncé. */
 .proposer{flex:none;min-height:46px;padding:0 18px 0 8px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px rgba(16,49,43,.16);display:flex;align-items:center;gap:10px;color:#10312B;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none}
@@ -186,6 +186,7 @@ button.rond{padding:0;border:0;font-family:inherit;cursor:pointer}
 .panneau-texte{margin:0;font-size:16px;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .panneau-note{margin:0;font-size:14px;line-height:1.35}
 .deux-colonnes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.panneau>.deux-colonnes:not(:has(button)){display:none}
 .choix-proche{box-sizing:border-box;min-height:56px;padding:6px 12px 6px 7px;border:0;border-radius:999px;background:#E6F3EA;color:#10312B;font-family:inherit;font-size:17px;font-weight:600;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer}
 .choix-proche[aria-pressed="true"]{background:#FFCB3D}
 .choix-proche-rond{flex:none;width:42px;height:42px;border-radius:50%;background:#10312B;color:#FFFFFF;display:grid;place-items:center}
@@ -389,9 +390,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 /* Financer, aligné sur l'accueil « L'affiche » (7 décembre). Bande pleine largeur avec l'en-tête et les onglets,
    fond vert pâle, titres en 800. La séparation des entrées suit la variante (epais, fin ou aucun). */
 .fin-affiche .fin-bande{flex:none;margin:0 -20px;padding:8px 20px 12px;display:flex;flex-direction:column;gap:14px}
-/* En-tête plus bas (7 décembre) : ronds de 40 px, titre de 28 px, filtres de 34 px sur une rangée. */
+/* En-tête plus bas (7 décembre) : ronds de 40 px, filtres de 34 px sur une rangée. */
 .fin-bande .rond{width:40px;height:40px}
-.fin-bande .titre-ecran{font-size:28px}
 .fin-bande .filtres .pastille{min-height:34px}
 /* Rangée de pastilles qui défile (12 décembre) : fondu à droite et flèche, tant que la dernière pastille n'est pas visible. */
 .filtres-zone{position:relative;flex:none;margin:0 -20px}
@@ -435,7 +435,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <script src="actualite.js" defer></script>
 </head>
 <body>
-<nav id="menu" aria-label="Les écrans"><p class="marque">Prendre part</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Reglages" data-n="Reglages">Ton compagnon</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Arguments" data-n="Arguments" class=tete>Arguments</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
+<nav id="menu" aria-label="Les écrans"><p class="marque">Prendre part</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Reglages" data-n="Reglages">Réglages</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Arguments" data-n="Arguments" class=tete>Arguments</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
@@ -547,19 +547,14 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="En parler à qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">En parler à qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -571,10 +566,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <h1 class="titre-ecran">Actualité</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div style="display: flex; flex-direction: column; gap: 2px">
-<p style="margin: 0; font-size: 16px; line-height: 1.4">Extrême droite et présidentielle, sur 30 jours.</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.35; color: #47695F">Chaque article s’ouvre sur le site de son média ↗</p>
-</div>
 
 <div data-liste style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
 <sc-for list="{{articles}}" as="a" hint-placeholder-count="8">
@@ -598,20 +589,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -630,7 +616,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<p class="feuille-note en-tete">Chaque compte s’ouvre sur {{ reseau }} ↗</p>
 <div class="articles">
 <sc-for list="{{comptes}}" as="c" hint-placeholder-count="8">
 <div class="article">
@@ -644,20 +629,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -665,7 +645,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">Ton compagnon</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">Réglages</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div class="pastilles blanches">
 <sc-for list="{{onglets}}" as="o" hint-placeholder-count="3">
@@ -770,8 +750,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div style="height: 100%; display: flex; flex-direction: column; gap: 18px">
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px">
-<div class="entete"><h1 class="titre-ecran grand">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
-<p style="margin: 0; font-size: 16px; line-height: 1.4">Ce que tu gardes pour toi. Tout reste sur ton téléphone.</p>
+<div class="entete"><h1 class="titre-ecran">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 </div>
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
@@ -851,8 +830,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran grand">Voter sans obstacle</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
-<p style="margin: 0; font-size: 16px; line-height: 1.4">Trois questions, pour toi ou pour un proche. Tes réponses restent sur ton téléphone.</p>
+</a> <h1 class="titre-ecran">Voter sans obstacle</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 </div>
 
 <div class="defile" style="gap: 18px">
@@ -866,12 +844,46 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </sc-for>
-</div>
-
-<div class="encart">
+<div class="encart" style="{{ styleConseil }}">
 <span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.15">{{ titre }}</span>
-<span style="font-size: 15px; line-height: 1.4">{{ detail }}</span>
-<a href="{{ lien }}" class="bouton jaune">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">Site ↗</span></a>
+<span style="{{ styleDetail }}">{{ detail }}</span>
+<a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">Site ↗</span></a>
+</div>
+<div data-proches style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+<span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.12">Et tes proches ?</span>
+<button type="button" class="bouton" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div id="aide-proches" style="{{ styleAide }}">
+<sc-for list="{{conseilsProches}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{ c.titre }}</span>
+<span style="font-size: 15px; line-height: 1.4">{{ c.texte }}</span>
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 2px">
+<a href="{{ c.url }}" class="bulle bulle-lien">{{ c.lien }} <span aria-hidden="true">↗</span></a>
+<button type="button" class="bouton-proche" data-pris="{{ c.g.pris }}" onClick="{{ c.g.ouvrir }}" aria-label="{{ c.g.aria }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.g.trace }}"></path></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div role="status" class="partage" style="{{ stylePartage }}">
+<p style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35">{{ partageMessage }}</p>
+<div style="{{ styleTextePartage }}">{{ partageTexte }}</div>
+<button type="button" onClick="{{ fermerPartage }}" style="align-self: flex-end; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #FFCB3D; color: #10312B; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Fermer</button>
+</div>
+<div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
+<div class="panneau">
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
+<sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
+</sc-for>
+</div>
+<div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
+<button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -884,7 +896,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a>
 <button type="button" data-preparer-retour data-retour onClick="{{ retourProches }}" aria-label="Retour à la liste de mes proches" class="rond" style="{{ styleRetourPreparer }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button><h1 style="{{ styleTitrePreparer }}">Préparer une conversation</h1><div style="{{ styleTitreProches }}">
 <h1 class="titre-ecran">Mes proches</h1>
-<p style="margin: 0; font-size: 16px; font-style: italic; line-height: 1.4">Tout reste sur ton téléphone.</p>
 </div> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <button type="button" data-preparer-ouvrir aria-label="Préparer une conversation" onClick="{{ ouvrirPreparer }}" class="bouton seul" style="{{ styleOuvrirPreparer }}">Préparer une conversation →</button>
 <div data-zone-liste style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 32px; margin: 0 -20px -24px; padding: 8px 20px 24px">
@@ -1074,20 +1085,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1111,20 +1117,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1137,7 +1138,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h1 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">{{ h1 }}</h1>
+<h1 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.03em; text-wrap: balance">{{ h1 }}</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.4">{{ intro }}</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.35; color: #10312B">{{ sortie }}</p>
 </div>
@@ -1163,20 +1164,15 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1218,21 +1214,16 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
-<h2 class="panneau-titre">Pour qui ?</h2>
-<p class="panneau-texte">{{ panneau.titre }}</p>
-<div class="deux-colonnes">
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
+<p class="panneau-texte">Noter d’en parler plus tard avec :</p>
+<div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
 <button type="button" onClick="{{ g.choisir }}" aria-pressed="{{ g.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ g.initiale }}</span>{{ g.nom }}</button>
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<p class="panneau-note">Un pense-bête sur ton téléphone : ton proche ne reçoit rien.</p>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
-<div class="deux-colonnes">
-<a href="{{ panneau.lien }}" class="bouton">Voir mes listes</a>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">C'est noté</button>
-</div>
+<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1464,7 +1455,7 @@ function demarrer(){
   taille();selonAdresse();
 }
 
-var ORDRE=["Main", "Actualite", "Suivre", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Arguments", "Programme", "Reponses", "Agir", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Reglages": "Ton compagnon", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Arguments": "Arguments", "Programme": "Le programme", "Reponses": "Réponses", "Agir": "Agir", "Financer": "Financer"},E={};
+var ORDRE=["Main", "Actualite", "Suivre", "Reglages", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Arguments", "Programme", "Reponses", "Agir", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Reglages": "Réglages", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Arguments": "Arguments", "Programme": "Le programme", "Reponses": "Réponses", "Agir": "Agir", "Financer": "Financer"},E={};
 E["Main"]=(function(){
 (function () {
 if (window.osmGlisser) return; window.osmGlisser = true;
@@ -2254,7 +2245,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -2423,7 +2414,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -2519,7 +2510,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -2814,7 +2805,7 @@ self.ecrireListe(tout.concat([{ pour: id, id: 'idee-' + Date.now(), titre: v, so
 };
 var miens = tout.filter(function (l) { return l.pour === id; });
 return {
-texteVide: 'Rien pour l’instant. Touche + sur une page, un chiffre ou un article, puis « À lire plus tard ».',
+texteVide: 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire plus tard ».',
 styleVide: 'margin:6px 0 0;font-size:16px;line-height:1.4;display:' + (miens.length ? 'none' : 'block'),
 aDire: miens.map(function (l) {
 var adr = adresse(l);
@@ -2908,10 +2899,87 @@ suivant: avance
 return Component;
 })();
 E["Voter"]=(function(){
+function adresseAppli() {
+try { var l = window.location; if (/^https?:$/.test(l.protocol) && !/claude/.test(l.hostname)) return l.origin + l.pathname; } catch (e) {}
+return '(adresse de l’appli à venir)';
+}
+function texteAPartager(a) {
+var appli = adresseAppli();
+var tete = a.titre + (a.detail ? (/[?!.]$/.test(a.titre) ? ' ' : '. ') + a.detail : '');
+return tete + '\n' + a.url + '\n\nTrouvé sur Prendre part, l’appli pour faire campagne à son rythme : ' + appli;
+}
+function partagerAction(self, a) {
+var t = texteAPartager(a);
+var montrer = function (m, texte) { self.setState({ partage: { message: m, texte: texte || '' } }); };
+var copier = function () {
+var rate = function () { montrer('Copie impossible ici. Sélectionne le texte pour le copier.', t); };
+try { navigator.clipboard.writeText(t).then(function () { montrer('Copié. Colle-le où tu veux.'); setTimeout(function () { try { self.setState({ partage: null }); } catch (e) {} }, 2600); }, rate); } catch (e) { rate(); }
+};
+try {
+if (navigator.share) { navigator.share({ text: t }).then(function () {}, function (e) { if (!e || e.name !== 'AbortError') copier(); }); return; }
+} catch (e) {}
+copier();
+}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { inscrit: 'oui', endroit: 'oui', present: 'non' };
+this.state = { inscrit: null, endroit: null, present: null, aide: false, partage: null, choisi: null };
+}
+cleListe() { return 'on-s-y-met-a-lui-dire'; }
+lireListe() {
+try { var t = window.memoireDemo.getItem(this.cleListe()); if (t) return JSON.parse(t); } catch (e) {}
+try { if (window.aLuiDire) return window.aLuiDire; } catch (e) {}
+return [];
+}
+ecrireListe(liste) {
+try { window.aLuiDire = liste; } catch (e) {}
+try { window.memoireDemo.setItem(this.cleListe(), JSON.stringify(liste)); } catch (e) {}
+try { window.dispatchEvent(new Event('a-lui-dire')); } catch (e) {}
+this.setState({ liste: liste });
+}
+componentDidMount() {
+var self = this;
+this.suivreListe = function () { self.setState({ liste: self.lireListe() }); };
+try { window.addEventListener('a-lui-dire', this.suivreListe); window.addEventListener('storage', this.suivreListe); } catch (e) {}
+}
+componentWillUnmount() {
+this.state.partage = null; this.state.choisi = null;
+try { window.removeEventListener('a-lui-dire', this.suivreListe); window.removeEventListener('storage', this.suivreListe); } catch (e) {}
+}
+garder(x) {
+var self = this;
+var pris = this.lireListe().some(function (l) { return l.id === x.id; });
+return {
+ouvrir: function () { self.setState({ choisi: x, partage: null }); },
+aria: (pris ? 'Dans une liste. Changer pour qui : ' : 'En parler à un proche : ') + x.titre,
+trace: pris ? 'M5 12.500l4.500 4.500L19 7.500' : 'M15 20v-1.500a4 4 0 0 0-4-4H6.500a4 4 0 0 0-4 4V20M8.750 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM19 8v6M22 11h-6',
+pris: pris ? 'oui' : 'non'
+};
+}
+panneau() {
+var self = this;
+var x = this.state.choisi;
+var liste = this.lireListe();
+var gens = (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })();
+return {
+style: 'display:' + (x ? 'flex' : 'none'),
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
+fermer: function () { self.setState({ choisi: null }); },
+touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
+envoyer: function () { self.setState({ choisi: null }); if (x) partagerAction(self, x); },
+styleAucun: 'flex-direction:column;gap:12px;display:' + (gens.length ? 'none' : 'flex'),
+versAjout: function () { try { window.memoireDemo.setItem('osm-proches-voulu', 'ajouter'); } catch (e) {} },
+gens: gens.map(function (g) {
+var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
+return {
+nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
+choisir: function () {
+if (!x) return;
+self.ecrireListe(pris ? liste.filter(function (l) { return l.pour !== g[0] || l.id !== x.id; }) : liste.concat([{ pour: g[0], id: x.id, titre: x.titre, source: x.source, url: x.url, limite: '', dit: false }]));
+}
+};
+})
+};
 }
 renderVals() {
 var self = this;
@@ -2921,16 +2989,47 @@ var set = function (v) { return function () { var n = {}; n[cle] = v; self.setSt
 return { texte: texte, libelleNon: libelleNon, oui: set('oui'), non: set('non'), estOui: s[cle] === 'oui', estNon: s[cle] === 'non' };
 };
 var r;
+var conseil = function (titre, texte, lien, url) {
+return { titre: titre, texte: texte, lien: lien, url: url,
+g: self.garder({ id: 'voter-' + url, titre: lien, source: 'Service-Public', url: url }) };
+};
+var pret = s.inscrit === 'non' || (s.inscrit === 'oui' && (s.endroit === 'non' || (s.endroit === 'oui' && s.present === 'non')));
 if (s.inscrit === 'non') r = ['Inscris-toi d’ici au 12 mars', "La démarche se fait en ligne ou en mairie.", "S'inscrire sur Service-Public", 'https://www.service-public.gouv.fr/particuliers/vosdroits/R16396'];
 else if (s.endroit === 'non') r = ["Change d'adresse d’ici au 12 mars", 'Une nouvelle inscription dans ta commune suffit.', "S'inscrire sur Service-Public", 'https://www.service-public.gouv.fr/particuliers/vosdroits/R16396'];
-else if (s.present === 'non') r = ['Prépare une procuration', "Cherche d'abord parmi tes proches, puis dans l'espace procurations d'Action Populaire.", 'Voir mes proches', 'Proches.dc.html'];
-else r = ['Prends une procuration', 'Un·e proche ne sera pas là ? Tu peux voter à sa place.', 'Voir mes proches', 'Proches.dc.html'];
+else if (s.present === 'non') r = ['Prépare une procuration', 'Choisis un·e proche pour voter à ta place, même inscrit·e dans une autre commune. Aucun justificatif n’est demandé.', 'Faire une procuration', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1604'];
+else r = ['', '', '', ''];
 return {
 questions: [
 q('inscrit', 'Es-tu inscrit·e sur les listes ?', 'Non, ou je doute'),
 q('endroit', 'Au bon endroit ?', 'Non, ou je doute'),
 q('present', 'Est-ce que tu seras là les 18 avril et 2 mai ?', 'Pas les deux')
 ],
+styleConseil: 'display:' + (pret ? 'flex' : 'none'),
+aideOuverte: !!s.aide,
+basculerAide: function () {
+var ouvrir = !s.aide;
+self.setState({ aide: ouvrir, partage: null });
+setTimeout(function () { try {
+var e = document.querySelector('[data-proches]'), z = e.closest('.defile');
+e.style.minHeight = ouvrir ? z.clientHeight + 'px' : '';
+if (ouvrir) { var k = z.getBoundingClientRect().height / z.offsetHeight || 1; z.scrollTo({ top: z.scrollTop + (e.getBoundingClientRect().top - z.getBoundingClientRect().top) / k, behavior: 'smooth' }); }
+} catch (x) {} }, 60);
+},
+styleAide: s.aide ? 'display:flex;flex-direction:column;gap:20px;padding-top:6px' : 'display:none',
+styleFlecheAide: 'flex:none;transition:transform .15s;transform:rotate(' + (s.aide ? '180' : '0') + 'deg)',
+conseilsProches: [
+conseil('Vérifier ensemble', 'La vérification se fait avec sa propre connexion : propose-lui de la faire ensemble, sur son téléphone.', 'Vérifier son inscription', 'https://www.service-public.gouv.fr/particuliers/vosdroits/services-en-ligne-et-formulaires/ISE'),
+conseil('Un déménagement ?', 'Après un déménagement, même celui des parents pour un jeune, il faut se réinscrire, au plus tard le 12 mars 2027.', 'S’inscrire en ligne', 'https://www.service-public.gouv.fr/particuliers/vosdroits/R16396'),
+conseil('Absent un des deux dimanches ?', 'Pas besoin de justificatif. Tu peux voter pour lui ou elle, même d’une autre commune, dans son bureau de vote. Il lui faudra ta date de naissance et ton numéro d’électeur.', 'Faire une procuration', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1604')
+],
+partageMessage: s.partage ? s.partage.message : '',
+partageTexte: s.partage ? s.partage.texte : '',
+stylePartage: 'display:' + (s.partage ? 'flex' : 'none'),
+styleTextePartage: 'box-sizing:border-box;width:100%;max-height:200px;overflow-y:auto;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;color:#10312B;background:#FFFFFF;display:' + (s.partage && s.partage.texte ? 'block' : 'none'),
+fermerPartage: function () { self.setState({ partage: null }); },
+styleBouton: r[3] === 'Proches.dc.html' ? 'display:none' : '',
+styleDetail: 'font-size:15px;line-height:1.4;display:' + (r[1] ? 'block' : 'none'),
+panneau: self.panneau(),
 titre: r[0], detail: r[1], bouton: r[2], lien: r[3], styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 ? 'inline-block' : 'none')
 };
 }
@@ -3145,7 +3244,7 @@ ouvrirPreparer: function () { self.setState({ partie: 'preparer', situation: nul
 retourProches: function () { self.setState({ partie: 'proches', situation: null, emotion: null, temps: 'avant' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
 styleOuvrirPreparer: 'display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 styleRetourPreparer: 'display:' + (s.partie === 'preparer' ? 'grid' : 'none'),
-styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:700;font-size:28px;line-height:1;letter-spacing:-0.02em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
+styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-0.03em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
 styleTitreProches: 'min-width:0;flex-direction:column;gap:2px;display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 stylePrenoms: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'proches' ? 'flex' : 'none'),
 styleAide: 'margin:0;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
@@ -3233,7 +3332,7 @@ styleBoutonsMessage: 'flex:none;gap:8px;display:' + (id === 'moi' ? 'none' : 'fl
 styleRecit: 'flex:none;flex-direction:column;gap:8px;display:' + (id === 'moi' ? 'none' : 'flex'),
 recit: s.recits[id] || '',
 ecrireRecit: function (e) { var o = Object.assign({}, s.recits); o[id] = e.target.value; if (!o[id]) delete o[id]; self.ecrireObjet('osm-recits', o); self.setState({ recits: o }); },
-texteVide: id === 'moi' ? 'Rien pour l’instant. Touche + sur une page, un chiffre ou un article, puis « À lire plus tard ».' : 'Rien pour l’instant. Touche + à côté d’un chiffre, d’un article ou d’une vidéo, ou écris une idée ici.',
+texteVide: id === 'moi' ? 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire plus tard ».' : 'Rien pour l’instant. Touche + à côté d’un chiffre, d’un article ou d’une vidéo, ou écris une idée ici.',
 prenom: personne.prenom,
 etape: personne.etape,
 styleVide: 'margin:6px 0 0;font-size:16px;line-height:1.4;display:' + (miens.length ? 'none' : 'block'),
@@ -3444,7 +3543,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3567,7 +3666,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3682,7 +3781,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3825,7 +3924,7 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-lien: x && !liste.some(function (l) { return l.pour !== 'moi' && l.id === x.id; }) && liste.some(function (l) { return l.pour === 'moi' && l.id === x.id; }) ? 'ALire.dc.html' : 'Proches.dc.html',
+bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3957,8 +4056,8 @@ var themes = {
 return {
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'financer'); } catch (e) {} },
 styleListe: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:flex',
-styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:block',
-avisTexte: mode === 'Campagne' ? 'Pour donner à la campagne ou à Victoires Populaires, il faut être de nationalité française ou résider en France.' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
+styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:' + (mode === 'Campagne' ? 'none' : 'block'),
+avisTexte: mode === 'Campagne' ? '' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
 themesFin: this.state.themesFin,
 themesSuite: function () { try { var z = document.querySelector('[data-themes]'); if (z) z.scrollBy({ left: Math.round(z.clientWidth * 0.6), behavior: 'smooth' }); } catch (e) {} },
 themes: (commun ? [] : ['Campagne']).concat(Object.keys(themes)).map(function (nom, k) {
