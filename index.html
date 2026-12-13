@@ -731,14 +731,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </a> <h1 class="titre-ecran">À propos</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column; gap: 0">
-<p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Un compagnon pour faire campagne d’ici au 2 mai, à ton rythme.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">Prendre part à la campagne d’ici au 2 mai, avec tes proches, à ton rythme.</p>
 <sc-for list="{{reperes}}" as="r" hint-placeholder-count="3">
 <div class="bloc-article" style="gap: 4px">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.25">{{ r.titre }}</span>
 <span style="font-size: 15px; line-height: 1.4">{{ r.texte }}</span>
 </div>
 </sc-for>
-<a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer" style="align-self: flex-start"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer un lien</a>
 <a href="Bienvenue.dc.html" class="bouton contour seul">Revoir la présentation <span aria-hidden="true">→</span></a>
 </div>
 
@@ -2775,7 +2774,6 @@ E["APropos"]=(function(){
 class Component extends DCLogic {
 renderVals() {
 return {
-proposer: function () { try { window.memoireDemo.setItem('osm-proposer', ''); } catch (e) {} },
 reperes: [
 { titre: 'Indépendante', texte: 'Ni La France insoumise ni la campagne ne la publient. Elle renvoie vers leurs sites et vers d’autres.' },
 { titre: 'Rien ne quitte ton téléphone', texte: 'Pas de compte. Si tu actives les rappels, seule l’adresse d’abonnement de ton téléphone est gardée.' },
