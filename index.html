@@ -422,6 +422,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 [data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent)}
 .fin-affiche>.fin-bande~.defile{margin-top:-14px;padding-top:14px}
 .fin-affiche>.fin-bande~.defile[data-defile]{-webkit-mask:none;mask:none}
+.fin-affiche>.fin-bande~.defile .etiquette{box-shadow:0 -14px 0 var(--fond-ecran,#FFFFFF)}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
@@ -1293,7 +1294,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: none; margin-top: auto; padding-top: 16px; display: flex"><a href="Proposer.dc.html" onClick="{{ proposer }}" class="proposer"><span aria-hidden="true" class="proposer-plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer une structure</a></div>
 </div>
 
-<p style="{{ styleAvis }}">{{ avisTexte }}</p>
 </div></template>
 <script>
 window.memoireDemo=(function(){var m={},s=null;try{s=window.localStorage;s.setItem('on-s-y-met-essai','1');s.removeItem('on-s-y-met-essai')}catch(e){s=null}return s||{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})();if(!window.osmExemples){window.osmProchesVide=true;try{if(!window.memoireDemo.getItem('on-s-y-met-a-lui-dire'))window.aLuiDire=[]}catch(e){}}
@@ -1445,6 +1445,8 @@ function selonAdresse(){
   }finally{enRoute=false;}
   suivreVue(true);
 }
+// Fenêtre ouverte (13 décembre) : l’écran garde la hauteur du téléphone, pour qu’elle soit visible sans défiler.
+function fenetreOuverte(){return Array.prototype.some.call(racine.querySelectorAll('.voile'),function(v){return v.offsetParent;});}
 function taille(besoin){
   if(typeof besoin!=='number')besoin=0;// appelée aussi par resize, load… avec un événement (7 décembre)
   // clientHeight et non innerHeight : certains navigateurs mobiles annoncent un innerHeight bien plus grand que l'écran
@@ -1463,13 +1465,14 @@ function taille(besoin){
   c.style.borderRadius=large?36*k+'px':'';
   var z=document.getElementById('barre');z.style.transform='scale('+k+')';z.style.width=L+'px';
   z.style.left=large?'0':(w-L*k)/2+'px';
-  var e=nom==='Main'&&!large&&!besoin&&racine.firstElementChild;
+  var e=nom==='Main'&&!large&&!besoin&&!fenetreOuverte()&&racine.firstElementChild;
   if(e&&e.scrollHeight>e.clientHeight+1)taille(e.scrollHeight);
   fond();
 }
 // Fond de la page (5 décembre) : sur téléphone, la couleur du bas de l'écran affiché. Quand la barre d'adresse du navigateur
 // se replie, la place libérée prend cette couleur, et plus le gris du cadre.
 function fond(){
+  if(fenetreOuverte())return;
   var large=window.matchMedia('(min-width:820px)').matches,c='';
   if(!large&&racine&&racine.firstElementChild){
     var q=racine.getBoundingClientRect(),n=document.elementFromPoint(q.left+3,Math.min(q.bottom,window.innerHeight)-3);
@@ -4168,8 +4171,6 @@ var themes = {
 return {
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'financer'); } catch (e) {} },
 styleListe: 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:0;display:flex',
-styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:' + (mode === 'Campagne' ? 'none' : 'block'),
-avisTexte: mode === 'Campagne' ? '' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
 themesFin: this.state.themesFin,
 themesSuite: function () { try { var z = document.querySelector('[data-themes]'); if (z) z.scrollBy({ left: Math.round(z.clientWidth * 0.6), behavior: 'smooth' }); } catch (e) {} },
 themes: (commun ? [] : ['Campagne']).concat(Object.keys(themes)).map(function (nom, k) {
