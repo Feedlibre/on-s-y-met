@@ -566,6 +566,18 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div>
+<div role="dialog" aria-modal="true" aria-labelledby="aide-titre" class="voile" style="{{ installer.styleAide }}">
+<button type="button" onClick="{{ installer.fermerAide }}" aria-label="Fermer" class="voile-fermer"></button>
+<div class="panneau">
+<h2 id="aide-titre" class="panneau-titre">Installer l’appli</h2>
+<ol style="display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none">
+<sc-for list="{{installer.etapes}}" as="e" hint-placeholder-count="3">
+<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #10312B"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}</span></li>
+</sc-for>
+</ol>
+<button type="button" onClick="{{ installer.fermerAide }}" class="bouton fonce">Fermer</button>
+</div>
+</div>
 <div role="dialog" aria-label="En parler à qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
@@ -1524,6 +1536,31 @@ document.addEventListener('pointercancel', fin, true);
 document.addEventListener('click', function (e) { var c = carte(e); if (c && c.osmGlisse && Date.now() - c.osmGlisse < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 var sortie = function (u) { return (/youtube\.com|youtu\.be/.test(u) ? 'YouTube' : /instagram\.com/.test(u) ? 'Instagram' : /bsky\.app/.test(u) ? 'Bluesky' : 'Site') + ' ↗'; };
+function appareil() {
+var ua = '', n = {};
+try { n = window.navigator || {}; ua = n.userAgent || ''; } catch (e) {}
+var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && n.maxTouchPoints > 1);
+var android = /Android/i.test(ua);
+var installee = false;
+try { installee = window.matchMedia('(display-mode: standalone)').matches || n.standalone === true; } catch (e) {}
+var nav = '';
+if (android) { var brave = false; try { brave = !!n.brave; } catch (e) {}
+nav = /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : brave ? 'brave' : /Chrome/.test(ua) && !/EdgA|OPR|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi/.test(ua) ? 'chrome' : 'autre'; }
+return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
+}
+// Consignes d’installation, reprises de Réglages par la recette.
+function consignes(ap) {
+var os = ap.os, e = [];
+if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
+else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, il est dans le menu ⋯.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + '.'];
+else if (os === 'android' && !ap.installee) e = ({
+samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
+firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
+brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
+autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
+}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']);
+return e;
+}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -2312,6 +2349,7 @@ try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; 
 try { installee = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
 try { visite = window.sessionStorage.getItem('osm-visite'); if (!visite) { visite = String(Date.now()); window.sessionStorage.setItem('osm-visite', visite); } ici = window.sessionStorage.getItem('osm-bandeau-ferme') === '1'; } catch (e) {}
 var garder = function (n) { Object.assign(b, n); try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} self.setState({ rev: Date.now() }); };
+var etapes = this.state.aide ? consignes(appareil()) : [];
 var rien = (installee && r.rappel) || b.non || ici || (b.fermes || 0) >= 2;
 if (!rien && !b.premiere) { b.premiere = visite; try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} }
 var fenetre = !rien && !b.clic && b.premiere !== visite;
@@ -2322,7 +2360,21 @@ texte: installee ? 'Un rappel ? Le dimanche soir ou chaque jour, tu choisis.' :
 bouton: installee ? 'Choisir' : 'Installer',
 titre: installee ? 'Un rappel ?' : 'Garde l’appli sur ton écran d’accueil',
 suite: installee ? 'Le dimanche soir ou chaque jour, tu choisis.' : 'Et reçois des rappels. Tu choisis lesquels.',
-oui: function () { try { window.memoireDemo.setItem('osm-reglages-voulu', 'rappels'); } catch (e) {} garder({ clic: true }); },
+styleAide: this.state.aide ? 'display:flex' : 'display:none',
+etapes: etapes.map(function (t, i) { return { numero: String(i + 1), texte: t, styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (etapes.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:#10312B;color:#FFFFFF' }; }),
+fermerAide: function () { self.setState({ aide: false }); },
+// Appli pas installée : l’invitation du navigateur si elle existe, sinon la consigne du téléphone. Sinon, Réglages.
+oui: function (ev) {
+var inv = null; try { inv = window.invitationInstaller || null; } catch (e) {}
+if (!installee && inv) {
+if (ev && ev.preventDefault) ev.preventDefault();
+window.invitationInstaller = null; garder({ clic: true });
+try { inv.prompt(); inv.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { try { window.sessionStorage.setItem('osm-bandeau-ferme', '1'); } catch (e) {} self.setState({ rev: Date.now() }); } }); } catch (e) {}
+return;
+}
+if (!installee && appareil().os) { if (ev && ev.preventDefault) ev.preventDefault(); self.setState({ aide: true }); garder({ clic: true }); return; }
+try { window.memoireDemo.setItem('osm-reglages-voulu', 'rappels'); } catch (e) {} garder({ clic: true });
+},
 non: function () { garder({ non: true }); },
 fermer: function () { try { window.sessionStorage.setItem('osm-bandeau-ferme', '1'); } catch (e) {} garder({ fermes: (b.fermes || 0) + 1 }); }
 };
@@ -2641,7 +2693,7 @@ else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager :
 else if (os === 'android' && !ap.installee) e = ({
 samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
 firefox: ['Dans Firefox, touche le menu ⋮.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
-brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».'],
+brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
 autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
 }[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
 else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les rappels », puis « Autoriser ».'];
