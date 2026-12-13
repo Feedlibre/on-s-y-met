@@ -415,14 +415,13 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .filtres-zone[data-fin="oui"] .filtres-suite{display:none}
 /* Zone qui défile, bas en fondu (7 décembre) : montre qu'il y a une suite. La marge laisse sortir la dernière entrée. */
 [data-fondu-bas]{padding-bottom:40px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 40px),transparent)}
-/* Haut de la zone qui défile (13 décembre) : dès qu'on a défilé, le contenu s'efface sur 20 px, sans trait. Sous une
-   bande de couleur, un dégradé de cette couleur part du bord de la bande et couvre les 14 px d'écart. moteur.js pose
-   data-defile, et --defile (le défilement, 34 px au plus) pour que le fondu grandisse avec lui. */
+/* Haut de la zone qui défile (13 décembre) : sous une bande de couleur, bord net, le contenu glisse dessous (la zone
+   monte jusqu'à la bande, les 14 px d'écart passent dedans). Sans bande, fondu dont la hauteur suit le défilement :
+   moteur.js pose data-defile et --defile (34 px au plus). */
 [data-defile]{-webkit-mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px));mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px))}
 [data-fondu-bas][data-defile]{-webkit-mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent);mask:linear-gradient(transparent,#000 min(var(--defile,34px),20px),#000 calc(100% - 40px),transparent)}
-.fin-affiche .fin-bande:has(~[data-defile]){position:relative}
-.fin-affiche .fin-bande:has(~[data-defile])::after{content:"";position:absolute;z-index:1;top:100%;left:0;right:0;height:var(--defile,34px);background:inherit;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-.fin-affiche .fin-bande~p{position:relative;z-index:2}
+.fin-affiche>.fin-bande~.defile{margin-top:-14px;padding-top:14px}
+.fin-affiche>.fin-bande~.defile[data-defile]{-webkit-mask:none;mask:none}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
