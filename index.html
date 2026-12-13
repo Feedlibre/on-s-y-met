@@ -652,23 +652,22 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 
 <div style="{{ styleRegler }}">
-<div style="{{ vues.sommaire }}">
 <div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9">
-<sc-for list="{{entrees}}" as="c" hint-placeholder-count="4"><button type="button" onClick="{{ c.choisir }}" style="{{ c.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ c.titre }}</span><span style="{{ c.styleDetail }}">{{ c.detail }}</span></span><span aria-hidden="true" style="font-size: 24px; line-height: 1">›</span></button></sc-for>
-</div></div>
+<button type="button" onClick="{{ ent.but.choisir }}" aria-expanded="{{ ent.but.ouverte }}" style="{{ ent.but.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.but.titre }}</span><span style="{{ ent.but.styleDetail }}">{{ ent.but.detail }}</span></span><span aria-hidden="true" style="{{ ent.but.styleChevron }}">›</span></button>
 <div style="{{ vues.but }}">
-<h2 class="chapeau-liste">Tu t’y mets pour quoi&nbsp;?</h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9" role="radiogroup" aria-label="Tu t’y mets pour quoi ?">
+<div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Tu t’y mets pour quoi ?">
 <sc-for list="{{buts}}" as="c" hint-placeholder-count="2"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
 </div></div>
+<button type="button" onClick="{{ ent.facons.choisir }}" aria-expanded="{{ ent.facons.ouverte }}" style="{{ ent.facons.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.facons.titre }}</span><span style="{{ ent.facons.styleDetail }}">{{ ent.facons.detail }}</span></span><span aria-hidden="true" style="{{ ent.facons.styleChevron }}">›</span></button>
 <div style="{{ vues.facons }}">
-<h2 class="chapeau-liste">Comment veux-tu t’y mettre&nbsp;? <span style="display: block; font-size: 15px; font-weight: 400; color: #47695F">Plusieurs choix possibles.</span></h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9">
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: #47695F">Plusieurs choix possibles.</p>
+<div style="display: flex; flex-direction: column">
 <sc-for list="{{facons}}" as="c" hint-placeholder-count="3"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #47695F">{{ c.detail }}</span></span></button></sc-for>
 </div></div>
+<button type="button" onClick="{{ ent.rappel.choisir }}" aria-expanded="{{ ent.rappel.ouverte }}" style="{{ ent.rappel.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.rappel.titre }}</span><span style="{{ ent.rappel.styleDetail }}">{{ ent.rappel.detail }}</span></span><span aria-hidden="true" style="{{ ent.rappel.styleChevron }}">›</span></button>
 <div data-rappels style="{{ vues.rappel }}">
-<div style="display: flex; flex-direction: column"><h2 class="chapeau-liste">Un rappel&nbsp;?</h2>
-<div style="display: flex; flex-direction: column; border-top: 1px solid #B9D3C9" role="radiogroup" aria-label="Un rappel ?">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Un rappel ?">
 <sc-for list="{{rappels}}" as="c" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span></span></button></sc-for>
 </div></div>
 <div style="{{ styleSuite }}">
@@ -689,6 +688,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <button type="button" onClick="{{ installer }}" class="bouton trait" style="{{ styleInstaller }}">Installer l’appli</button>
 <button type="button" onClick="{{ activer }}" class="bouton jaune" data-trait="{{ traitActiver }}" style="{{ styleActiver }}">{{ libelleActiver }}</button>
 <p style="{{ styleStatut }}">{{ statut }}</p>
+</div>
 </div>
 </div>
 <div style="{{ vues.sommaire }}">
@@ -2663,9 +2663,7 @@ if (v === 'rappels') setTimeout(function () { self.setState({ vue: 'rappel' }); 
 this.suivreInstall = function () { self.setState({ rev: Date.now() }); };
 try { window.addEventListener('installable', this.suivreInstall); } catch (e) {}
 }
-// Chaque ligne du sommaire a son écran : l'adresse suit (#Reglages/but), le retour du téléphone revient au sommaire.
-vueActuelle() { return this.state.vue; }
-vueAdresse(v) { this.setState({ vue: ['but', 'facons', 'rappel'].indexOf(v) >= 0 ? v : '', confirmer: false }); }
+// Lignes repliables (13 décembre) : une seule ouverte à la fois ; l'adresse reste #Reglages.
 componentWillUnmount() {
 try { window.removeEventListener('installable', this.suivreInstall); } catch (e) {}
 }
@@ -2712,15 +2710,18 @@ var rappels = [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamai
 var mes = r.facons || (r.facon ? [r.facon] : []);
 var choisis = function (liste, cles) { return liste.filter(function (x) { return cles.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }).join(' · ') || 'Aucun choix'; };
 var entrees = [['but', 'Mon but', choisis(buts, [r.objet])], ['facons', 'Comment m’y mettre', choisis(facons, mes)], ['rappel', 'Rappel', choisis(rappels, [r.rappel])]]
-.filter(function (x) { return x[0] !== 'facons' || r.objet !== 'commun'; })
-.map(function (x) { var l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: x[0], confirmer: false }); }); l.styleDetail = 'font-size:14px;line-height:1.35;color:#47695F;display:' + (x[2] ? 'block' : 'none'); return l; });
-var vues = {}, voir = function (k, v) { return 'flex-direction:column;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v ? 'flex' : 'none'); };
+var sans = function (k) { return k === 'facons' && r.objet === 'commun'; }, ent = {};
+entrees.forEach(function (x) { var o = s.vue === x[0] && !sans(x[0]), l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: o ? '' : x[0], confirmer: false }); });
+l.style += (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
+l.styleDetail = 'font-size:14px;line-height:1.35;color:#47695F;display:' + (x[2] && !o ? 'block' : 'none');
+l.styleChevron = 'flex:none;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
+var vues = {}, voir = function (k, v) { return 'flex-direction:column;padding:0 0 ' + (k === 'rappel' ? '14px' : '0') + ' 34px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
 ['but', 'facons', 'rappel'].forEach(function (k) { vues[k] = voir(k, k); });
-vues.sommaire = voir('sommaire', '');
+vues.sommaire = 'display:flex;flex-direction:column';
 var bloc = 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:18px;display:';
 return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, true), {
-styleRetour: s.vue ? '' : 'display:none',
-entrees: entrees,
+styleRetour: 'display:none',
+ent: ent,
 vues: vues,
 styleRegler: bloc + 'flex',
 recommencer: {
