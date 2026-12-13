@@ -461,9 +461,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .tete-compacte .titre-ecran{font-size:22px}
 .tete-compacte>.entete,.tete-compacte>div :not(.fin-bande)>.entete,.tete-compacte>div>.entete{margin:0 -20px;padding:0 20px 10px;border-bottom:1px solid #B9D3C9}
 .tout-vert.tete-compacte>.entete{border-bottom-color:rgba(255,255,255,.3)}
-.filet-sombre.tete-compacte>.entete{border-bottom-color:rgba(16,49,43,.2)}
+.tete-compacte .fin-bande>.entete,.filet-sombre.tete-compacte>.entete{border-bottom-color:transparent}
 /* Le premier article porte sa bordure dans son style en ligne : !important pour ne pas doubler le filet. */
 .tete-compacte>.entete+[data-liste]>:first-child{border-top-color:transparent!important}
+.tete-compacte>.entete+[data-corps].en-articles>.carte:nth-child(-n+4){border-top-color:transparent!important}
 /* Financer (« La pastille ») : bande raccourcie ; le thème choisi en pastille foncée, les autres en texte simple, le
    texte du premier aligné sur le titre. */
 .fin-jaune.tete-compacte .fin-bande{padding:8px 20px 10px;gap:6px}
@@ -977,11 +978,11 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <template id="t-Proches"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div style="{{ styleListe }}">
-<div style="flex: none; margin-bottom: 16px; display: flex; align-items: center; gap: 10px">
+<div class="entete" style="flex: none; display: flex; align-items: center; gap: 10px">
 <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<button type="button" data-preparer-retour data-retour onClick="{{ retourProches }}" aria-label="Retour à la liste de mes proches" class="rond" style="{{ styleRetourPreparer }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button><h1 style="{{ styleTitrePreparer }}">Préparer une conversation</h1><div style="{{ styleTitreProches }}">
+<button type="button" data-preparer-retour data-retour onClick="{{ retourProches }}" aria-label="Retour à la liste de mes proches" class="rond" style="{{ styleRetourPreparer }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button><h1 class="titre-ecran" style="{{ styleTitrePreparer }}">Préparer une conversation</h1><div style="{{ styleTitreProches }}">
 <h1 class="titre-ecran">Mes proches</h1>
 </div> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <button type="button" data-preparer-ouvrir aria-label="Préparer une conversation" onClick="{{ ouvrirPreparer }}" class="bouton seul" style="{{ styleOuvrirPreparer }}">Préparer une conversation →</button>
@@ -3403,7 +3404,7 @@ var EMO = [
 { id: 'joie', nom: 'Joie', besoins: 'partage, expression, connexion, liberté, vitalité, créativité' }
 ];
 var temps = GUIDE.filter(function (g) { return g.id === s.temps; })[0] || GUIDE[0];
-var point = function (x, n) { return { texte: x, num: temps.numerote ? n + '.' : '', stylePuce: 'flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#7FA395;display:' + (temps.numerote ? 'none' : 'block'), styleNum: 'flex:none;min-width:18px;font-family:\'Bricolage Grotesque\',system-ui,sans-serif;font-weight:700;color:#47695F;display:' + (temps.numerote ? 'block' : 'none') }; };
+var point = function (x, n) { return { texte: x, num: n + '.', stylePuce: 'display:none', styleNum: 'flex:none;min-width:18px;font-family:\'Bricolage Grotesque\',system-ui,sans-serif;font-weight:700;color:#47695F;display:block' }; };
 var fleche = function (o) { return 'flex:none;transition:transform .15s;transform:rotate(' + (o ? '180' : '0') + 'deg)'; };
 var detail = function (o) { return 'flex-direction:column;gap:10px;padding:0 0 18px;display:' + (o ? 'flex' : 'none'); };
 var enLigne = function (titre, lignes) { var seul = lignes.length === 1 && lignes[0].charAt(0) !== '«'; return { styleTitre: 'font-size:14px;font-weight:600;line-height:1.3;color:#47695F;display:' + (seul ? 'none' : 'block'), lignes: lignes.map(function (t) { var l = ligne(seul ? t.charAt(0).toLowerCase() + t.slice(1) : t); l.label = seul ? titre + ' : ' : ''; l.styleLabel = 'font-weight:600;display:' + (seul ? 'inline' : 'none'); return l; }) }; };
@@ -3430,7 +3431,7 @@ ouvrirPreparer: function () { self.setState({ partie: 'preparer', situation: nul
 retourProches: function () { self.setState({ partie: 'proches', situation: null, emotion: null, temps: 'avant' }); try { document.querySelector('[data-zone-liste]').scrollTop = 0; } catch (e) {} },
 styleOuvrirPreparer: 'display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 styleRetourPreparer: 'display:' + (s.partie === 'preparer' ? 'grid' : 'none'),
-styleTitrePreparer: 'flex:1;min-width:0;margin:0 0 0 4px;font-family:\'Bricolage Grotesque\', system-ui, sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-0.03em;text-wrap:balance;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
+styleTitrePreparer: 'flex:1;min-width:0;display:' + (s.partie === 'preparer' ? 'block' : 'none'),
 styleTitreProches: 'min-width:0;flex-direction:column;gap:2px;display:' + (s.partie === 'preparer' ? 'none' : 'flex'),
 stylePrenoms: 'flex:none;flex-direction:column;gap:8px;display:' + (s.partie === 'proches' ? 'flex' : 'none'),
 styleAide: 'margin:0 0 4px;font-size:14px;line-height:1.4;display:' + (s.partie === 'proches' && proches.length ? 'block' : 'none'),
