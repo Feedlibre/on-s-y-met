@@ -2700,7 +2700,7 @@ return liste.map(function (x) { return { nom: x[1], actif: r[cle] === x[0], choi
 renderVals() {
 var self = this, s = this.state, r = this.lireReglages(), ap = appareil(), os = s.os || ap.os;
 var ligne = function (titre, detail, a, rond, choisir) { return { titre: titre, detail: detail, actif: a ? 'true' : 'false', choisir: choisir,
-style: 'box-sizing:border-box;width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid #B9D3C9;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
+style: 'box-sizing:border-box;width:100%;min-height:48px;padding:10px 0;border:0;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer',
 styleTitre: 'font-weight:' + (a ? '700' : '400'),
 styleCase: 'flex:none;box-sizing:border-box;width:22px;height:22px;border-radius:' + (rond ? '50%' : '6px') + ';display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #7FA395'),
 styleCoche: 'flex:none;display:' + (a ? 'block' : 'none') }; };
@@ -2712,10 +2712,10 @@ var choisis = function (liste, cles) { return liste.filter(function (x) { return
 var entrees = [['but', 'Mon but', choisis(buts, [r.objet])], ['facons', 'Comment m’y mettre', choisis(facons, mes)], ['rappel', 'Rappel', choisis(rappels, [r.rappel])]]
 var sans = function (k) { return k === 'facons' && r.objet === 'commun'; }, ent = {};
 entrees.forEach(function (x) { var o = s.vue === x[0] && !sans(x[0]), l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: o ? '' : x[0], confirmer: false }); });
-l.style += (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
+l.style += (o ? '' : ';border-bottom:1px solid #B9D3C9') + (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
 l.styleDetail = 'font-size:14px;line-height:1.35;color:#47695F;display:' + (x[2] && !o ? 'block' : 'none');
 l.styleChevron = 'flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
-var vues = {}, voir = function (k, v) { return 'flex-direction:column;padding:0 0 ' + (k === 'rappel' ? '14px' : '0') + ' 34px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
+var vues = {}, voir = function (k, v) { return 'flex-direction:column;border-bottom:1px solid #B9D3C9;padding:0 0 ' + (k === 'rappel' ? '14px' : '0') + ' 6px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
 ['but', 'facons', 'rappel'].forEach(function (k) { vues[k] = voir(k, k); });
 vues.sommaire = 'display:flex;flex-direction:column';
 var bloc = 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:';
