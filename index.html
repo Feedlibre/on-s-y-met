@@ -570,7 +570,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <h1 class="titre-ecran">Actualité</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 
-<div data-liste style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+<div data-liste style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
 <sc-for list="{{articles}}" as="a" hint-placeholder-count="8">
 <div style="flex: none; border-top: 1px solid #C9D9D0; display: flex; align-items: center; gap: 12px">
 <a href="{{ a.url }}" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 12px 0; color: #10312B; text-decoration: none; display: flex; align-items: center; gap: 14px">
@@ -619,7 +619,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<div class="articles">
+<div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
 <sc-for list="{{comptes}}" as="c" hint-placeholder-count="8">
 <div class="article">
 <a class="article-lien" href="{{ c.url }}"><span class="article-source">{{ c.detail }}</span><span class="article-titre">{{ c.nom }}</span></a>
@@ -711,7 +711,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a> <h1 class="titre-ecran">À propos</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
-<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 0">
+<div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column; gap: 0">
 <p style="margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Un compagnon pour faire campagne d’ici au 2 mai, à ton rythme.</p>
 <sc-for list="{{reperes}}" as="r" hint-placeholder-count="3">
 <div class="bloc-article" style="gap: 4px">
@@ -762,7 +762,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div class="entete"><h1 class="titre-ecran">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 </div>
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column">
+<div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
 <p style="{{ styleVide }}">{{ texteVide }}</p>
 <sc-for list="{{aDire}}" as="d" hint-placeholder-count="2">
 <div style="flex: none; padding: 12px 0; border-top: 1px solid #C9D9D0; display: flex; align-items: center; gap: 12px">
@@ -2714,11 +2714,11 @@ var sans = function (k) { return k === 'facons' && r.objet === 'commun'; }, ent 
 entrees.forEach(function (x) { var o = s.vue === x[0] && !sans(x[0]), l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: o ? '' : x[0], confirmer: false }); });
 l.style += (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
 l.styleDetail = 'font-size:14px;line-height:1.35;color:#47695F;display:' + (x[2] && !o ? 'block' : 'none');
-l.styleChevron = 'flex:none;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
+l.styleChevron = 'flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
 var vues = {}, voir = function (k, v) { return 'flex-direction:column;padding:0 0 ' + (k === 'rappel' ? '14px' : '0') + ' 34px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
 ['but', 'facons', 'rappel'].forEach(function (k) { vues[k] = voir(k, k); });
 vues.sommaire = 'display:flex;flex-direction:column';
-var bloc = 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:18px;display:';
+var bloc = 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:';
 return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, true), {
 styleRetour: 'display:none',
 ent: ent,
@@ -2775,7 +2775,7 @@ var nomRub = (RUBRIQUES.filter(function (r) { return r[0] === rub; })[0] || [])[
 return {
 lien: s.lien, pourquoi: s.pourquoi, erreur: s.erreur,
 styleErreur: 'margin:-10px 0 0;font-size:14px;line-height:1.35;color:#B3261E;display:' + (s.erreur ? 'block' : 'none'),
-styleFormulaire: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:18px;display:' + (s.envoye ? 'none' : 'flex'),
+styleFormulaire: 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:' + (s.envoye ? 'none' : 'flex'),
 styleMerci: 'flex:none;flex-direction:column;gap:10px;display:' + (s.envoye ? 'flex' : 'none'),
 recu: 'Dans l’appli, ton lien partirait pour être vérifié' + (nomRub && rub !== 'autre' ? ', pour « ' + nomRub + ' »' : '') + '.',
 rubriques: RUBRIQUES.map(function (r) { var a = rub === r[0]; return { nom: r[1], actif: a, choisir: function () { self.setState({ rubrique: a ? '' : r[0] }); } }; }),
@@ -4091,7 +4091,7 @@ var themes = {
 };
 return {
 proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'financer'); } catch (e) {} },
-styleListe: 'flex:1;min-height:0;overflow-y:auto;flex-direction:column;gap:0;display:flex',
+styleListe: 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:0;display:flex',
 styleAvis: 'flex:none;margin:0;font-size:15px;font-weight:600;line-height:1.4;text-wrap:pretty;display:' + (mode === 'Campagne' ? 'none' : 'block'),
 avisTexte: mode === 'Campagne' ? '' : "Ces structures n'ont pas choisi de figurer ici et ne soutiennent pas forcément le candidat.",
 themesFin: this.state.themesFin,
