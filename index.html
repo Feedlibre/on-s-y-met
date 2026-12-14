@@ -599,16 +599,21 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: 1; min-height: 0; overflow-y: auto; flex-direction: column; gap: 6px; display: {{ trouve }}">
 <p role="status" style="{{ styleEtat }}">{{ etat }}</p>
 <a href="Proposer.dc.html" onClick="{{ proposer }}" style="{{ styleProposer }}"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #10312B; color: #FFFFFF; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Proposer un contenu</a>
+<div class="en-articles" style="flex: none; display: flex; flex-direction: column">
 <sc-for list="{{lignes}}" as="l" hint-placeholder-count="5">
-<div class="carte blanche avec-bouton">
-<a href="{{ l.url }}" onClick="{{ l.viser }}" style="flex: 1; min-width: 0; box-sizing: border-box; min-height: 46px; padding: 0; color: #10312B; text-decoration: none; display: flex; flex-direction: column; justify-content: center; gap: 3px">
-<span style="font-size: 16px; font-weight: 600; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{ l.texte }}</span>
-<span style="font-size: 13px; line-height: 1.3; color: #47695F"><span style="{{ l.stylePicto }}"><svg role="img" aria-label="Vidéo" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg></span>{{ l.source }}<span class="bulle sortie" style="{{ l.styleSortie }}">{{ l.sortie }}</span></span>
+<div class="carte carte-proche">
+<div class="carte-corps">
+<a href="{{ l.url }}" onClick="{{ l.viser }}" class="carte-texte">
+<span class="carte-titre">{{ l.texte }}</span>
+<span class="carte-detail"><span style="{{ l.stylePicto }}"><svg role="img" aria-label="Vidéo" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"></path></svg></span>{{ l.source }}</span>
 </a>
-<button type="button" onClick="{{ l.g.ouvrir }}" aria-label="{{ l.g.aria }}" class="bouton-proche" data-pris="{{ l.g.pris }}" style="{{ l.g.style }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ l.g.trace }}"></path></svg></button>
+<span class="bulles" style="{{ l.styleSortie }}"><a href="{{ l.url }}" onClick="{{ l.viser }}" class="bulle" tabindex="-1" aria-hidden="true">{{ l.sortie }}</a></span>
+</div>
+<button type="button" onClick="{{ l.g.ouvrir }}" aria-label="{{ l.g.aria }}" class="bouton-proche" data-pris="{{ l.g.pris }}" style="{{ l.g.style }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ l.g.trace }}"></path></svg></button>
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" style="{{ l.styleFleche }}"><path d="{{ l.trace }}"></path></svg>
 </div>
 </sc-for>
+</div>
 <button type="button" onClick="{{ suite.basculer }}" class="bouton contour" style="{{ suite.style }}">{{ suite.texte }}</button>
 </div>
 
@@ -2500,7 +2505,7 @@ lignes: (s.tout ? res : res.slice(0, 8)).map(function (f) {
 var ou = f.lieu || noms[f.source] + (f.annee ? ', ' + f.annee : '');
 var g = self.garder(f.garde || { id: f.url, titre: f.texte.charAt(0) === '«' && f.source !== 'r' ? 'Réponse à ' + f.texte : f.texte, source: f.lieu || noms[f.source], url: f.url });
 if (f.source === 'a') g.style = 'display:none';
-return { g: g, texte: f.texte, url: f.url, viser: function () { self.viser(f.url, f.theme); }, trace: f.url.indexOf('http') === 0 ? 'M3 11L11 3M5 3h6v6' : 'M2 7h10M8 3l4 4-4 4', styleFleche: f.source === 'a' ? 'flex:none;margin:0 14px' : 'display:none', source: ou, sortie: sortie(f.url), styleSortie: 'display:' + (f.url.indexOf('http') === 0 ? 'inline-block' : 'none'), stylePicto: picto + (f.source === 'v' || f.video ? 'inline-grid' : 'none') };
+return { g: g, texte: f.texte, url: f.url, viser: function () { self.viser(f.url, f.theme); }, trace: f.url.indexOf('http') === 0 ? 'M3 11L11 3M5 3h6v6' : 'M2 7h10M8 3l4 4-4 4', styleFleche: f.source === 'a' ? 'flex:none;margin:0 14px' : 'display:none', source: ou, sortie: sortie(f.url), styleSortie: 'display:' + (f.url.indexOf('http') === 0 ? 'flex' : 'none'), stylePicto: picto + (f.source === 'v' || f.video ? 'inline-grid' : 'none') };
 }),
 suite: {
 texte: s.tout ? 'Réduire' : enPlus > 1 ? 'Voir les ' + enPlus + ' autres' : 'Voir un autre résultat',
