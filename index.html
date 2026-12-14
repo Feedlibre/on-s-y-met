@@ -2505,7 +2505,7 @@ var self = this;
 var s = this.state;
 var q = s.mots.trim();
 var res = q ? this.chercher(q) : [];
-var noms = { f: 'FaireVoterLFI, collectif militant', d: 'Désintox, La France insoumise', m: 'Désinfox-Migrations, association', o: 'L’Astérisque, média', v: 'Idées reçues sur LFI, chaîne militante' };
+var noms = { f: 'FaireVoterLFI, collectif militant', d: 'Désintox, La France insoumise', m: 'Désinfox-Migrations, association', o: 'L’Astérisque, média', v: 'Idées reçues sur LFI' };
 var enPlus = res.length - 8;
 var picto = 'place-items:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:#541B38;color:#FFFFFF;vertical-align:middle;position:relative;top:-1px;display:';
 var n = this.lireListe().filter(function (l) { return !l.dit && l.pour !== 'moi'; }).length;
@@ -2791,7 +2791,7 @@ var comptes = {
 { nom: 'Désinfox-Migrations', detail: 'Association, réponses aux idées reçues', url: bsky + 'desinfoxmig.bsky.social' }
 ],
 'YouTube': [
-{ nom: 'Idées reçues sur LFI', detail: 'Chaîne militante', url: yt + '@ideesrecueslfi' },
+{ nom: 'Idées reçues sur LFI', detail: '', url: yt + '@ideesrecueslfi' },
 { nom: 'Glupatate', detail: 'Vidéos engagées pour Mélenchon', url: yt + '@glupatate' },
 { nom: 'ONED', detail: "Observatoire de l'extrême droite", url: yt + '@ONED2025' },
 { nom: 'Bon Pote', detail: 'Média indépendant', url: yt + '@bonpoteofficiel' },
