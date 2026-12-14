@@ -3308,7 +3308,7 @@ styleProposer: porteur ? '' : 'display:none',
 proposer: function () { partagerAction(self, { message: 'Seras-tu là les 18 avril et 2 mai ? Sinon, je peux voter pour toi.' }); },
 styleDetail: 'font-size:15px;line-height:1.4;display:' + (r[1] ? 'block' : 'none'),
 panneau: self.panneau(),
-titre: r[0], detail: r[1], bouton: r[2], lien: r[3], marqueSortie: String(r[2]).indexOf('sur Service-Public') > 0 ? '↗' : 'Site ↗', styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 ? 'inline-block' : 'none')
+titre: r[0], detail: r[1], bouton: r[2], lien: r[3], marqueSortie: '↗', styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 && String(r[2]).indexOf('sur Service-Public') > 0 ? 'inline-block' : 'none')
 };
 }
 }
