@@ -2435,10 +2435,10 @@ var fenetre = !rien && !b.clic && b.premiere !== visite;
 return {
 styleBandeau: rien || fenetre ? 'none' : 'flex',
 styleFenetre: fenetre ? 'flex' : 'none',
-texte: installee ? 'Des notifications ? Rappel, nouveautés : tu choisis.' : 'Garde l’appli sur ton écran d’accueil, et reçois des notifications.',
+texte: installee ? 'Un petit rappel pour agir ? Tu choisis quand.' : 'Garde l’appli sur ton écran d’accueil : un petit rappel pour agir, quand tu veux.',
 bouton: installee ? 'Choisir' : 'Installer',
-titre: installee ? 'Des notifications ?' : 'Garde l’appli sur ton écran d’accueil',
-suite: installee ? 'Un rappel, les nouveautés de l’appli : tu choisis.' : 'Et reçois des notifications. Tu choisis lesquelles.',
+titre: installee ? 'Un petit rappel pour agir ?' : 'Garde l’appli sur ton écran d’accueil',
+suite: installee ? 'Le dimanche soir ou chaque jour, et les nouveautés de l’appli. Tu choisis.' : 'Un petit rappel pour agir, et les nouveautés de l’appli. Tu choisis.',
 styleAide: this.state.aide ? 'display:flex' : 'display:none',
 etapes: etapes.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: String(i + 1), styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (etapes.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:#10312B;color:#FFFFFF' }; }),
 fermerAide: function () { self.setState({ aide: false }); },
