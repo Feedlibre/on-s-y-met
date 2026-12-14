@@ -501,6 +501,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 #menu a:hover{background-image:none!important}
 :is(.repli,.sujet,.ligne-pleine):hover{box-shadow:-20px 0 0 color-mix(in srgb,currentColor 8%,transparent),20px 0 0 color-mix(in srgb,currentColor 8%,transparent)}
 }
+.etiquette:has(>.repli:is(:hover,:active)){z-index:2}
 :is(.repli,.sujet,.ligne-pleine):active{box-shadow:-20px 0 0 color-mix(in srgb,currentColor 14%,transparent),20px 0 0 color-mix(in srgb,currentColor 14%,transparent)}
 :is(a[href],button:not(:disabled),summary,[role="button"],[role="tab"]):not(.acc-affiche-article,.rep-lien,.carte-texte,.article-lien,.article,.acc-affiche-tout,.lien-article,.lien-retour):not([aria-disabled="true"]):not(.voile-fermer):not(.glissable):active{background-image:linear-gradient(color-mix(in srgb,currentColor 14%,transparent),color-mix(in srgb,currentColor 14%,transparent))!important}
 :is(.acc-affiche-article,.rep-lien,.carte-texte,.article-lien,.article,.acc-affiche-tout,.lien-article,.lien-retour):active{opacity:.6}
