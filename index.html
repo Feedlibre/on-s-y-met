@@ -953,6 +953,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <span style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.15">{{ titre }}</span>
 <span style="{{ styleDetail }}">{{ detail }}</span>
 <a href="{{ lien }}" class="bouton jaune" style="{{ styleBouton }}">{{ bouton }}<span class="bulle" style="{{ styleSortie }}">{{ marqueSortie }}</span></a>
+<button type="button" class="bouton jaune" onClick="{{ proposer }}" style="{{ styleProposer }}">{{ bouton }}</button>
 </div>
 <div data-proches>
 <div class="encart" style="gap: 12px; --fond-proche: #FFFFFF">
@@ -3181,7 +3182,7 @@ var tete = a.titre + (a.detail ? (/[?!.]$/.test(a.titre) ? ' ' : '. ') + a.detai
 return tete + '\n' + a.url + '\n\nTrouvé sur Prendre part, l’appli pour faire campagne à son rythme : ' + appli;
 }
 function partagerAction(self, a) {
-var t = texteAPartager(a);
+var t = a.message || texteAPartager(a);
 var montrer = function (m, texte) { self.setState({ partage: { message: m, texte: texte || '' } }); };
 var copier = function () {
 var rate = function () { montrer('Copie impossible ici. Sélectionne le texte pour le copier.', t); };
@@ -3265,10 +3266,12 @@ var conseil = function (titre, texte, lien, url) {
 return { titre: titre, texte: texte, lien: lien, url: url,
 g: self.garder({ id: 'voter-' + url, titre: lien, source: 'Service-Public', url: url }) };
 };
-var pret = s.inscrit === 'non' || (s.inscrit === 'oui' && (s.endroit === 'non' || (s.endroit === 'oui' && s.present === 'non')));
+var porteur = s.inscrit === 'oui' && s.endroit === 'oui' && s.present === 'oui';
+var pret = porteur || s.inscrit === 'non' || (s.inscrit === 'oui' && (s.endroit === 'non' || (s.endroit === 'oui' && s.present === 'non')));
 if (s.inscrit === 'non') r = ['Inscris-toi d’ici au 12 mars', "La démarche se fait en ligne ou en mairie.", "S'inscrire sur Service-Public", 'https://www.service-public.gouv.fr/particuliers/vosdroits/R16396'];
 else if (s.endroit === 'non') r = ["Change d'adresse d’ici au 12 mars", 'Une nouvelle inscription dans ta commune suffit.', "S'inscrire sur Service-Public", 'https://www.service-public.gouv.fr/particuliers/vosdroits/R16396'];
-else if (s.present === 'non') r = ['Prépare une procuration', 'Choisis un·e proche pour voter à ta place, même inscrit·e dans une autre commune. Aucun justificatif n’est demandé.', 'Faire une procuration', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1604'];
+else if (s.present === 'non') r = ['Prépare une procuration', 'Choisis un·e proche pour voter à ta place, même inscrit·e dans une autre commune. Aucun justificatif n’est demandé. Là un seul dimanche ? Ce jour-là, tu peux aussi voter pour un·e proche.', 'Faire une procuration', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1604'];
+else if (porteur) r = ['Prends une procuration', 'Tu seras là les deux dimanches : propose à un·e proche absent·e de voter à sa place. Une seule par personne, et tu votes dans son bureau.', 'Proposer à un·e proche', ''];
 else r = ['', '', '', ''];
 return {
 questions: [
@@ -3299,7 +3302,9 @@ partageTexte: s.partage ? s.partage.texte : '',
 stylePartage: 'display:' + (s.partage ? 'flex' : 'none'),
 styleTextePartage: 'box-sizing:border-box;width:100%;max-height:200px;overflow-y:auto;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;color:#10312B;background:#FFFFFF;display:' + (s.partage && s.partage.texte ? 'block' : 'none'),
 fermerPartage: function () { self.setState({ partage: null }); },
-styleBouton: r[3] === 'Proches.dc.html' ? 'display:none' : '',
+styleBouton: porteur || r[3] === 'Proches.dc.html' ? 'display:none' : '',
+styleProposer: porteur ? '' : 'display:none',
+proposer: function () { partagerAction(self, { message: 'Seras-tu là les 18 avril et 2 mai ? Sinon, je peux voter pour toi.' }); },
 styleDetail: 'font-size:15px;line-height:1.4;display:' + (r[1] ? 'block' : 'none'),
 panneau: self.panneau(),
 titre: r[0], detail: r[1], bouton: r[2], lien: r[3], marqueSortie: String(r[2]).indexOf('sur Service-Public') > 0 ? '↗' : 'Site ↗', styleSortie: 'display:' + (String(r[3]).indexOf('http') === 0 ? 'inline-block' : 'none')
