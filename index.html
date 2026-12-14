@@ -418,7 +418,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 /* Haut de la zone qui défile (13 décembre) : sous une bande de couleur, bord net, le contenu glisse dessous (la zone
    monte jusqu'à la bande, les 14 px d'écart passent dedans). Sans bande, bord net aussi (13 décembre, plus de fondu). */
 .fin-affiche>.fin-bande~.defile{margin-top:-14px;padding-top:14px}
-.fin-affiche>.fin-bande~.defile .etiquette{box-shadow:0 -14px 0 var(--fond-ecran,#FFFFFF)}
+.fin-affiche>.fin-bande~.defile::before{content:"";flex:none;position:sticky;top:-14px;z-index:2;height:14px;margin-top:-14px;background:var(--fond-ecran,#FFFFFF)}
 .fin-affiche.fin-jaune .fin-bande{background:#FFCB3D;color:#10312B}
 .fin-affiche.fin-vert .fin-bande{background:#2F7A5E;color:#FFFFFF}
 .fin-affiche .bloc-article,.fin-affiche .article{border-top-color:#B9D3C9}
