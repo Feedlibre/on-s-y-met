@@ -274,7 +274,7 @@ button.tuile{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .tuile-titre{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.2;text-wrap:balance}
 .tuile.rouge>svg{background:#C9281E;color:#FFFFFF}
 .tuile.jaune>svg{background:#FFCB3D}
-.tuile.saumon>svg{background:#FFB9A3}
+.tuile.saumon>svg{background:#CBBBF4}
 .tuile.vert>svg{background:#86CFA3}
 /* Barre du haut de l'accueil (6 décembre) : quatre raccourcis, icône et nom. */
 .barre-haut{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 4px;border-radius:22px;background:#FFFFFF}
@@ -356,7 +356,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche .tuile-titre{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:17px;line-height:1.05;letter-spacing:-.01em}
 .acc-affiche .tuile.rouge{background:#C9281E;color:#FFFFFF}
 .acc-affiche .tuile.jaune{background:#FFCB3D}
-.acc-affiche .tuile.saumon{background:#FFB9A3}
+.acc-affiche .tuile.saumon{background:#CBBBF4}
 .acc-affiche .tuile.vert{background:#86CFA3}
 .acc-affiche-grille .tuile:nth-child(4){background:#FFFFFF}
 .acc-affiche-grille .tuile:nth-child(6){background:#10312B;color:#FFFFFF}
@@ -436,8 +436,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .ouvre-sections .carte[data-ouvre="oui"]{border-top:4px solid #10312B}
 /* Famille « semaine » sur l'encre : le message de partage garde un contour pour se distinguer de la page. */
 .partage{box-shadow:inset 0 0 0 1.5px #285B50}
-/* Grammaire, écrans de navigation (12 décembre) : Arguments dans la couleur de sa tuile de l'accueil. */
-.fin-affiche.fin-saumon .fin-bande{background:#FFB9A3;color:#10312B}
+/* Grammaire, écrans de navigation (12 décembre) : Arguments dans la couleur de sa tuile de l'accueil.
+   Lilas depuis le 14 décembre (lilas-arguments) ; les classes gardent le nom « saumon ». */
+.fin-affiche.fin-saumon .fin-bande{background:#CBBBF4;color:#10312B}
 /* Le champ de recherche dans la bande : blanc, sans contour, comme sur l'accueil. */
 .fin-saumon .fin-bande .champ.cherche{box-shadow:none}
 /* La liste des thèmes : un filet épais encre l'ouvre, des lignes plus hautes. */
@@ -503,6 +504,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 :is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button){transition:transform .1s ease-out}
 :is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button):not([aria-disabled="true"]):not(.voile-fermer):not(.glissable):active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button):active{transform:none}}
+
+/* Réponses à fine bordure (14 décembre, voter-boutons) : des choix encore ouverts. Vert sombre à 55 %. */
+.pastilles.bordees .pastille:not([aria-pressed="true"]){background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10312B8C}
 @media (max-width:819px){
 #barre{bottom:env(safe-area-inset-bottom,0px)}
 #barre::after{content:"";position:absolute;left:0;right:0;top:100%;height:60px;background:#FFFFFF}
@@ -709,7 +713,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
 <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
 <sc-for list="{{comptes}}" as="c" hint-placeholder-count="8">
-<div class="article">
+<div class="article" style="{{ c.styleLigne }}">
 <a class="article-lien" href="{{ c.url }}"><span class="article-source">{{ c.detail }}</span><span class="article-titre">{{ c.nom }}</span></a>
 <button type="button" onClick="{{ c.g.ouvrir }}" aria-label="{{ c.g.aria }}" class="bouton-proche" data-pris="{{ c.g.pris }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.g.trace }}"></path></svg></button>
 </div>
@@ -945,7 +949,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="font-weight: 600; font-size: 18px; line-height: 1.3">{{ q.texte }}</span>
-<div class="pastilles jaune">
+<div class="pastilles jaune bordees">
 <button type="button" onClick="{{ q.oui }}" aria-pressed="{{ q.estOui }}" class="pastille">Oui</button>
 <button type="button" onClick="{{ q.non }}" aria-pressed="{{ q.estNon }}" class="pastille">{{ q.libelleNon }}</button>
 </div>
@@ -959,7 +963,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div data-proches>
 <div class="encart" style="gap: 12px; --fond-proche: #FFFFFF">
 <span style="font-weight: 600; font-size: 18px; line-height: 1.3">Et tes proches ?</span>
-<button type="button" class="bouton" style="background: #FFFFFF" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<button type="button" class="bouton fonce" onClick="{{ basculerAide }}" aria-expanded="{{ aideOuverte }}" aria-controls="aide-proches"><span>Aider mes proches à voter</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="{{ styleFlecheAide }}"><path d="M6 9l6 6 6-6"></path></svg></button>
 <div id="aide-proches" style="{{ styleAide }}">
 <sc-for list="{{conseilsProches}}" as="c" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 6px">
@@ -1237,7 +1241,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 </div>
 </div></template>
-<template id="t-Reponses"><div class="tete-compacte filet-sombre" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; background: #FFB9A3; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
+<template id="t-Reponses"><div class="tete-compacte filet-sombre" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; background: #CBBBF4; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
 <a hidden href="Arguments.dc.html" aria-label="Retour à Arguments" class="rond clair">
@@ -2737,7 +2741,7 @@ return { nom: nom, actif: actif, choisir: function () { self.setState({ reseau: 
 }),
 reseau: reseau,
 panneau: this.panneau(),
-comptes: comptes[reseau].filter(function (c) { return !commun || ['Victoires Populaires', 'FaireVoterLFI', 'Glupatate', 'Idées reçues sur LFI'].indexOf(c.nom) < 0; }).map(function (c) { return Object.assign({}, c, { g: self.garder({ id: c.url, titre: c.nom, source: c.detail + ', ' + reseau, url: c.url }) }); })
+comptes: comptes[reseau].filter(function (c) { return !commun || ['Victoires Populaires', 'FaireVoterLFI', 'Glupatate', 'Idées reçues sur LFI'].indexOf(c.nom) < 0; }).map(function (c, i) { return Object.assign({}, c, { styleLigne: i ? '' : 'border-top-color:transparent', g: self.garder({ id: c.url, titre: c.nom, source: c.detail + ', ' + reseau, url: c.url }) }); })
 };
 }
 }
@@ -4194,7 +4198,7 @@ lignes.push({
 section: premier ? sec[0] : '', note: dernier ? sec[2] : '',
 titre: a.titre, detail: a.detail, sortie: badge(a), url: a.url, fleche: '',
 styleSection: montre(premier && sec[0], 'block') + ';padding:' + (rang === 0 ? '0' : '16px 0 0'), ouvre: premier && sec[0] && ouverte ? 'oui' : 'non',
-ouverte: ouverte, basculer: basculer, styleCarte: montre(ouverte, 'flex'),
+ouverte: ouverte, basculer: basculer, styleCarte: montre(ouverte, 'flex') + (!sec[0] && !lignes.length ? ';border-top-color:transparent' : ''),
 styleRepli: 'font:inherit;letter-spacing:inherit;min-height:52px;padding:6px 0;' + (ouverte ? 'border-bottom:0' : ''),
 styleFleche: 'flex:none;transition:transform .15s;transform:rotate(' + (ouverte ? '180' : '0') + 'deg)',
 styleLien: montre(!deux, 'flex'), styleSeul: montre(deux, 'flex'),
