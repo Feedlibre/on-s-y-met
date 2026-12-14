@@ -191,6 +191,7 @@ button.rond{padding:0;border:0;font-family:inherit;cursor:pointer}
 .choix-proche{box-sizing:border-box;min-height:56px;padding:6px 12px 6px 7px;border:0;border-radius:999px;background:#E6F3EA;color:#10312B;font-family:inherit;font-size:17px;font-weight:600;text-align:left;display:flex;align-items:center;gap:10px;cursor:pointer}
 .choix-proche[aria-pressed="true"]{background:#FFCB3D}
 .choix-proche-rond{flex:none;width:42px;height:42px;border-radius:50%;background:#10312B;color:#FFFFFF;display:grid;place-items:center}
+.panneau-fermer{flex:none;align-self:flex-end;width:44px;height:44px;margin:-14px -8px -14px 0;padding:0;border:0;border-radius:16px;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
 /* Onglets et filtres (5 décembre) : variantes de conteneur pour .pastille. L'état choisi passe par aria-pressed. */
 .pastilles.blanches,.filtres.blanches{--fond-pastille:#FFFFFF}
 .pastilles.sur-fonce,.filtres.sur-fonce{--fond-pastille:#285B50}
@@ -505,9 +506,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 :is(.repli,.sujet,.ligne-pleine):active{box-shadow:-20px 0 0 color-mix(in srgb,currentColor 14%,transparent),20px 0 0 color-mix(in srgb,currentColor 14%,transparent)}
 :is(a[href],button:not(:disabled),summary,[role="button"],[role="tab"]):not(.acc-affiche-article,.rep-lien,.carte-texte,.article-lien,.article,.acc-affiche-tout,.lien-article,.lien-retour):not([aria-disabled="true"]):not(.voile-fermer):not(.glissable):active{background-image:linear-gradient(color-mix(in srgb,currentColor 14%,transparent),color-mix(in srgb,currentColor 14%,transparent))!important}
 :is(.acc-affiche-article,.rep-lien,.carte-texte,.article-lien,.article,.acc-affiche-tout,.lien-article,.lien-retour):active{opacity:.6}
-:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button){transition:transform .1s ease-out}
-:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button):not([aria-disabled="true"]):not(.voile-fermer):not(.glissable):active{transform:scale(.96)}
-@media (prefers-reduced-motion:reduce){:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.barre-haut>a,.barre-haut>button):active{transform:none}}
+:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.panneau-fermer,.barre-haut>a,.barre-haut>button){transition:transform .1s ease-out}
+:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.panneau-fermer,.barre-haut>a,.barre-haut>button):not([aria-disabled="true"]):not(.voile-fermer):not(.glissable):active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){:is(.pastille,.bouton,.rond,.bouton-proche,.case,.choix-proche,.proposer,.onglet,.tuile,.choix-revision,.case-chiffre,.sem-fleche,.recherche-effacer,.filtres-suite,.acc-installer-fermer,.panneau-fermer,.barre-haut>a,.barre-haut>button):active{transform:none}}
 
 /* Réponses à fine bordure (14 décembre, voter-boutons) : des choix encore ouverts. Vert sombre à 55 %. */
 .pastilles.bordees .pastille:not([aria-pressed="true"]){background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #10312B8C}
@@ -637,6 +638,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="En parler à qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
@@ -644,7 +646,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -687,6 +688,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -695,7 +697,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -727,6 +728,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -735,7 +737,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -984,6 +985,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
 <sc-for list="{{panneau.gens}}" as="g" hint-placeholder-count="4">
@@ -992,7 +994,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1193,6 +1194,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -1201,7 +1203,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1225,6 +1226,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -1233,7 +1235,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1272,6 +1273,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -1280,7 +1282,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -1322,6 +1323,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div role="dialog" aria-label="Pour qui ?" onKeyDown="{{ panneau.touche }}" class="voile" style="{{ panneau.style }}">
 <button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
+<button type="button" onClick="{{ panneau.fermer }}" aria-label="Fermer" class="panneau-fermer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
 <button type="button" onClick="{{ panneau.moi.choisir }}" aria-pressed="{{ panneau.moi.actif }}" class="choix-proche"><span aria-hidden="true" class="choix-proche-rond">{{ panneau.moi.initiale }}</span>{{ panneau.moi.nom }}</button>
 <p class="panneau-texte">Noter d’en parler plus tard avec :</p>
 <div class="deux-colonnes">
@@ -1331,7 +1333,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 <div style="{{ panneau.styleAucun }}"><p class="panneau-texte">Ta liste de proches est vide.</p><a href="Proches.dc.html" onClick="{{ panneau.versAjout }}" class="bouton fonce">Ajouter une personne →</a></div>
 <button type="button" onClick="{{ panneau.envoyer }}" class="bouton contour" style="{{ panneau.styleEnvoyer }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4"></path><path d="M15.4 6.5l-6.8 4"></path></svg>Envoyer le lien maintenant</button>
-<button type="button" onClick="{{ panneau.fermer }}" class="bouton fonce">{{ panneau.bouton }}</button>
 </div>
 </div>
 </div></template>
@@ -2419,7 +2420,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -2640,7 +2640,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -2739,7 +2738,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3237,7 +3235,6 @@ var liste = this.lireListe();
 var gens = (function () { var l = null; try { var t = window.memoireDemo.getItem('osm-proches'); if (t) l = JSON.parse(t); } catch (e) {} if (!Array.isArray(l)) return window.osmProchesVide ? [] : [['n', 'Jeanne'], ['t', 'Malik'], ['i', 'Inès'], ['k', 'Karim']]; return l.filter(function (p) { return p && p.id && p.prenom; }).map(function (p) { return [String(p.id), String(p.prenom)]; }); })();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
 envoyer: function () { self.setState({ choisi: null }); if (x) partagerAction(self, x); },
@@ -3823,7 +3820,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -3946,7 +3942,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -4065,7 +4060,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
@@ -4208,7 +4202,6 @@ var x = this.state.choisi;
 var liste = this.lireListe();
 return {
 style: 'display:' + (x ? 'flex' : 'none'),
-bouton: x && liste.some(function (l) { return l.id === x.id; }) ? 'C’est noté' : 'Fermer',
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
