@@ -823,10 +823,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div style="flex: none; display: flex; flex-direction: column; margin-top: 10px">
 <button type="button" onClick="{{ basculerSources }}" aria-expanded="{{ sourcesOuvert }}" class="repli" style="border-bottom: 0; font-size: 17px"><span style="flex: 1; min-width: 0; font-weight: 600">Les sources</span><span aria-hidden="true" style="font-size: 24px; line-height: 1">{{ signeSources }}</span></button>
 <div style="{{ styleSources }}">
-<sc-for list="{{sources}}" as="s" hint-placeholder-count="10">
-<div style="padding: 6px 0; font-size: 17px; line-height: 1.35">{{ s.nom }}<span style="color: #E6F3EA">{{ s.precision }}</span></div>
-</sc-for>
-<button type="button" onClick="{{ basculerToutes }}" aria-expanded="{{ toutes }}" style="{{ styleToutes }}">{{ libelleToutes }}</button>
+<p style="margin: 0; font-size: 17px; line-height: 2"><sc-for list="{{sources}}" as="s" hint-placeholder-count="20"><a href="{{ s.url }}" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap">{{ s.nom }}</a><span>{{ s.apres }}</span> </sc-for></p>
 </div>
 </div>
 <a href="Bienvenue.dc.html" class="bouton contour seul" style="margin-top: 24px">Revoir la présentation <span aria-hidden="true">→</span></a>
@@ -2979,28 +2976,21 @@ return Component;
 })();
 E["APropos"]=(function(){
 // À propos (13 décembre) : ancien onglet de Réglages, devenu un écran ouvert depuis l’accueil.
-// Les sources des onglets Arguments et Agir, une ligne par organisation : [nom, précision].
-// Écrites par variante/sources-bienvenue.py.
-var SOURCES = [["FaireVoterLFI", "collectif militant"], ["YouTube", "plusieurs chaînes"], ["Bon Pote", ""], ["On a déjà essayé", ""], ["Désinfox-Migrations", "association"], ["Rue89", "Bordeaux, Lyon, Strasbourg"], ["L’Astérisque", "média"], ["Victoires Populaires", "boîte à outils"], ["Action populaire", "fiches LFI"], ["Marsactu", ""], ["Made In Perpignan", ""], ["Le Poulpe", ""], ["Mélenchon 2027", "site de la campagne"], ["Policy Options", ""], ["Drees", ""], ["Poum Poume", "Instagram"], ["Gessia Waltz", "Instagram"], ["jlmv.fr", ""], ["gauche2027.fr", ""]];
-var PREMIERES = 10;
+// Les sources des onglets Arguments et Agir : [nom, adresse]. Écrites par variante/a-propos-sources-liens.py.
+var SOURCES = [["FaireVoterLFI", "https://fairevoterlfi.fr/"], ["Sources à l’appui", "https://www.youtube.com/@sourcesalappui"], ["Bon Pote", "https://bonpote.com/"], ["On a déjà essayé", "https://onadejaessaye.fr/"], ["Désinfox-Migrations", "https://desinfoxmigrations.fr/"], ["Rue89 Bordeaux", "https://rue89bordeaux.com/"], ["Rue89 Lyon", "https://www.rue89lyon.fr/"], ["Rue89 Strasbourg", "https://www.rue89strasbourg.com/"], ["L’Astérisque", "https://holding.asterisque.club/"], ["Victoires Populaires", "https://www.victoirespopulaires.fr/"], ["Action populaire", "https://actionpopulaire.fr/"], ["Marsactu", "https://marsactu.fr/"], ["Made In Perpignan", "https://madeinperpignan.com/"], ["Le Poulpe", "https://www.lepoulpe.info/"], ["Mélenchon 2027", "https://melenchon2027.fr/"], ["Policy Options", "https://policyoptions.irpp.org/fr/"], ["Drees", "https://drees.solidarites-sante.gouv.fr/"], ["Poum Poume", "https://www.instagram.com/p/Df1eyoBDfbb/"], ["Gessia Waltz", "https://www.instagram.com/p/DgcrmQ8je6U/"], ["jlmv.fr", "https://jlmv.fr/"], ["gauche2027.fr", "https://gauche2027.fr/"]];
 
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { ouvert: false, toutes: false };
+this.state = { ouvert: false };
 }
 renderVals() {
 var self = this, s = this.state;
-var liste = s.toutes ? SOURCES : SOURCES.slice(0, PREMIERES);
 return {
 sourcesOuvert: s.ouvert, signeSources: s.ouvert ? '−' : '+',
 basculerSources: function () { self.setState({ ouvert: !s.ouvert }); },
 styleSources: 'display:' + (s.ouvert ? 'flex' : 'none') + ';flex-direction:column;padding:12px 0 4px',
-sources: liste.map(function (x) { return { nom: x[0], precision: x[1] ? ' · ' + x[1] : '' }; }),
-toutes: s.toutes,
-libelleToutes: s.toutes ? 'Voir moins' : 'Voir les autres',
-basculerToutes: function () { self.setState({ toutes: !s.toutes }); },
-styleToutes: 'display:' + (SOURCES.length > PREMIERES ? 'flex' : 'none') + ';align-self:flex-start;align-items:center;min-height:44px;padding:0;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:17px;text-decoration:underline;text-underline-offset:4px;cursor:pointer',
+sources: SOURCES.map(function (x, i) { return { nom: x[0], url: x[1], apres: i < SOURCES.length - 1 ? ',' : '' }; }),
 reperes: [
 { titre: 'Indépendante', texte: 'Ni La France insoumise ni la campagne ne la publient. Elle renvoie vers leurs sites et vers d’autres.' },
 { titre: 'Rien ne quitte ton téléphone', texte: 'Pas de compte. Si tu actives les notifications, seule l’adresse d’abonnement de ton téléphone est gardée.' },
