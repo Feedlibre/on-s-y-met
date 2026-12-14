@@ -465,6 +465,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 /* Le premier article porte sa bordure dans son style en ligne : !important pour ne pas doubler le filet. */
 .tete-compacte>.entete+[data-liste]>:first-child{border-top-color:transparent!important}
 .tete-compacte>.entete+[data-corps].en-articles>.carte:nth-child(-n+4){border-top-color:transparent!important}
+.tete-compacte .liste-alire>div:first-of-type{border-top-color:transparent!important}
 /* Financer (« La pastille ») : bande raccourcie ; le thème choisi en pastille foncée, les autres en texte simple, le
    texte du premier aligné sur le titre. */
 .fin-jaune.tete-compacte .fin-bande{padding:8px 20px 10px;gap:6px}
@@ -721,7 +722,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <a hidden data-retour href="Reglages.dc.html" aria-label="Retour aux réglages" class="rond clair" style="{{ styleRetour }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></a> <h1 class="titre-ecran">Réglages</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <button type="button" onClick="{{ retour }}" aria-label="Retour aux réglages" class="rond clair" style="{{ styleRetour }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button> <span aria-hidden="true" class="rond" style="{{ styleIcone }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg></span> <h1 class="titre-ecran">{{ titreEcran }}</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 
 <div style="{{ styleRegler }}">
@@ -739,14 +740,20 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></div>
 <button type="button" onClick="{{ ent.rappel.choisir }}" aria-expanded="{{ ent.rappel.ouverte }}" style="{{ ent.rappel.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.rappel.titre }}</span><span style="{{ ent.rappel.styleDetail }}">{{ ent.rappel.detail }}</span></span><span aria-hidden="true" style="{{ ent.rappel.styleChevron }}">›</span></button>
 <div data-rappels style="{{ vues.rappel }}">
-<div style="display: flex; flex-direction: column">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Rappel</p>
 <div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Un rappel ?">
 <sc-for list="{{rappels}}" as="c" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span></span></button></sc-for>
 </div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Nouveautés</p>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{nouveautes}}" as="c" hint-placeholder-count="1"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #E6F3EA">{{ c.detail }}</span></span></button></sc-for>
+</div></div>
 <div style="{{ styleSuite }}">
-<div style="{{ styleTelDetecte }}"><span style="font-size: 16px"><span style="font-weight: 600">Ton téléphone</span> : {{ nomTelephone }}</span><button type="button" onClick="{{ changerTelephone }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Changer</button></div>
+<div style="{{ styleTelDetecte }}"><span style="font-size: 14px; font-weight: 600; line-height: 1.3; color: #CFE3D8">Activer sur ton {{ nomTelephone }}</span><button type="button" onClick="{{ changerTelephone }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Changer</button></div>
 <div style="{{ styleTelChoix }}">
-<span style="font-size: 16px; font-weight: 600">Ton téléphone</span>
+<span style="font-size: 14px; font-weight: 600; line-height: 1.3; color: #CFE3D8">Activer sur ton téléphone</span>
 <div class="pastilles blanches">
 <sc-for list="{{telephones}}" as="t" hint-placeholder-count="2">
 <button type="button" onClick="{{ t.choisir }}" aria-pressed="{{ t.actif }}" class="pastille">{{ t.nom }}</button>
@@ -834,7 +841,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <div class="entete"><h1 class="titre-ecran">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 </div>
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
+<div class="liste-alire" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
 <p style="{{ styleVide }}">{{ texteVide }}</p>
 <sc-for list="{{aDire}}" as="d" hint-placeholder-count="2">
 <div style="flex: none; padding: 12px 0; border-top: 1px solid #C9D9D0; display: flex; align-items: center; gap: 12px">
@@ -2740,25 +2747,25 @@ try { return 'Notification' in window ? Notification.permission : 'absente'; } c
 }
 function aideRappels(self, s, r, garder, clair) {
 clair = false;
-var ap = appareil(), os = s.os || ap.os, sans = r.rappel === 'jamais';
+var ap = appareil(), os = s.os || ap.os, sans = r.rappel === 'jamais' && r.nouveautes === false;
 var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#E6F3EA' : '#CFE3D8';
 var e = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
-else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, touche d’abord ⋯ pour le trouver.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les rappels.')];
+else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, touche d’abord ⋯ pour le trouver.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les notifications.')];
 else if (os === 'android' && !ap.installee) e = ({
 samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
 firefox: ['Dans Firefox, touche ⋮ pour ouvrir le menu.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
 brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
 autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
-}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les rappels marchent aussi sans installer : touche le bouton ci-dessous.']);
-else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les rappels », puis « Autoriser ».'];
+}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les notifications marchent aussi sans installer : touche le bouton ci-dessous.']);
+else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les notifications », puis « Autoriser ».'];
 var p = s.perm || permission();
 var peutActiver = !sans && !ap.tierce && os && !(os === 'iphone' && !ap.installee);
 var statut = '';
-if (sans) statut = 'Sans rappel, garde au moins l’appli sur ton écran d’accueil.';
+if (sans) statut = 'Sans notification, garde au moins l’appli sur ton écran d’accueil.';
 else if (os === 'iphone' && !ap.installee && !ap.tierce) statut = 'Sur iPhone, les rappels ne marchent qu’avec l’appli sur l’écran d’accueil, à partir d’iOS 16.4.';
-else if (p === 'granted') statut = 'Rappels autorisés sur ce téléphone. Prototype : aucun rappel n’est encore envoyé.';
-else if (p === 'denied') statut = 'Tu les as refusés. Pour changer d’avis, passe par les réglages de notifications du téléphone ou du navigateur.';
+else if (p === 'granted') statut = 'Notifications autorisées sur ce téléphone. Prototype : aucune notification n’est encore envoyée.';
+else if (p === 'denied') statut = 'Tu as refusé les notifications. Pour changer d’avis, passe par les réglages du téléphone ou du navigateur.';
 else if (s.msg) statut = s.msg;
 var invitation = null;
 try { invitation = window.invitationInstaller || null; } catch (x) {}
@@ -2768,7 +2775,7 @@ styleEtapes: 'display:' + (e.length ? 'flex' : 'none') + ';flex-direction:column
 etapes: e.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: e.length > 1 ? String(i + 1) : '', styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }),
 styleInstaller: 'display:' + (invitation && !ap.installee && os === 'android' ? 'flex' : 'none'),
 installer: function () { try { window.invitationInstaller.prompt(); } catch (x) {} },
-libelleActiver: p === 'granted' ? 'Rappels activés' : 'Activer les rappels',
+libelleActiver: p === 'granted' ? 'Notifications activées' : 'Activer les notifications',
 styleActiver: 'display:' + (peutActiver && p !== 'denied' ? 'flex' : 'none'), traitActiver: p === 'granted' ? 'oui' : 'non',
 activer: function () {
 if (p === 'granted') return;
@@ -2838,22 +2845,27 @@ styleCase: 'flex:none;box-sizing:border-box;width:22px;height:22px;border-radius
 styleCoche: 'flex:none;display:' + (a ? 'block' : 'none') }; };
 var buts = [['campagne', 'Soutenir la campagne de La France insoumise', 'Tous les contenus de l’appli seront visibles.'], ['commun', 'Battre l’extrême droite, sans soutenir de candidat', 'Sans les contenus liés à la campagne de La France insoumise.']];
 var facons = [['militants', 'Avec La France insoumise', 'Avec un groupe d’action près de chez toi.'], ['autres', 'Avec un groupe indépendant, comme Victoires Populaires', 'Sur le terrain ou à distance.'], ['seul', 'Seul·e, à mon rythme', 'En ligne et auprès de tes proches, quand tu peux.']];
-var rappels = [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Non merci']];
+var rappels = [['semaine', 'Le dimanche soir'], ['jour', 'Chaque jour'], ['jamais', 'Aucun rappel']];
 var mes = r.facons || (r.facon ? [r.facon] : []);
 if (!mes.length && !r.aucune) mes = ['militants', 'autres', 'seul'];
 var choisis = function (liste, cles) { return liste.filter(function (x) { return cles.indexOf(x[0]) >= 0; }).map(function (x) { return x[1]; }).join(' · ') || 'Aucun choix'; };
-var entrees = [['but', 'Mon but', choisis(buts, [r.objet])], ['facons', 'Comment m’y mettre', choisis(facons, mes)], ['rappel', 'Rappel', choisis(rappels, [r.rappel])]]
+var entrees = [['but', 'Mon but', choisis(buts, [r.objet])], ['facons', 'Comment m’y mettre', choisis(facons, mes)], ['rappel', 'Notifications', [choisis(rappels, [r.rappel]).replace('Aucun choix', ''), r.nouveautes !== false ? 'Nouveautés' : ''].filter(Boolean).join(' · ') || 'Aucun choix']]
 var sans = function (k) { return k === 'facons' && r.objet === 'commun'; }, ent = {};
 entrees.forEach(function (x) { var o = s.vue === x[0] && !sans(x[0]), l = ligne(x[1], x[2], false, false, function () { self.setState({ vue: o ? '' : x[0], confirmer: false }); });
-l.style += (sans(x[0]) ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
-l.styleDetail = 'font-size:14px;line-height:1.35;color:#E6F3EA;display:' + (x[2] && !o ? 'block' : 'none');
-l.styleChevron = 'flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .15s;transform:rotate(' + (o ? '90' : '0') + 'deg)'; ent[x[0]] = l; });
-var vues = {}, voir = function (k, v) { return 'flex-direction:column;margin:0 0 12px 2px;border-left:2px solid #FFFFFF;padding:0 0 ' + (k === 'rappel' ? '6px' : '0') + ' 14px;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
+l.style += (sans(x[0]) || s.vue ? ';display:none' : ''); l.ouverte = o ? 'true' : 'false';
+l.styleDetail = 'font-size:14px;line-height:1.35;color:#E6F3EA;display:' + (x[2] ? 'block' : 'none');
+l.styleChevron = 'flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .15s;transform:none'; ent[x[0]] = l; });
+var vues = {}, voir = function (k, v) { return 'flex-direction:column;padding:0 0 ' + (k === 'rappel' ? '6px' : '0') + ' 0;gap:' + (k === 'rappel' ? '18px' : '0') + ';display:' + (s.vue === v && !sans(k) ? 'flex' : 'none'); };
 ['but', 'facons', 'rappel'].forEach(function (k) { vues[k] = voir(k, k); });
-vues.sommaire = 'display:flex;flex-direction:column';
+vues.sommaire = 'flex-direction:column;display:' + (s.vue ? 'none' : 'flex');
 var bloc = 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:';
-return Object.assign(aideRappels(this, s, r, function (n) { self.garder(n); }, true), {
-styleRetour: 'display:none',
+var actif = (s.perm || permission()) === 'granted', aide = aideRappels(this, s, r, function (n) { self.garder(n); }, true);
+if (actif) { aide.styleEtapes = 'display:none'; aide.styleInstaller = 'display:none'; aide.styleActiver = 'display:none'; aide.statut = 'Notifications activées sur ce téléphone. Prototype : aucune notification n’est encore envoyée.'; }
+return Object.assign(aide, {
+styleRetour: 'display:' + (s.vue ? 'grid' : 'none'),
+retour: function () { self.setState({ vue: '' }); },
+styleIcone: 'background:transparent;color:#FFFFFF;display:' + (s.vue ? 'none' : 'grid'),
+titreEcran: s.vue ? { but: 'Mon but', facons: 'Comment m’y mettre', rappel: 'Notifications' }[s.vue] : 'Réglages',
 ent: ent,
 vues: vues,
 styleRegler: bloc + 'flex',
@@ -2866,10 +2878,11 @@ effacer: function () { self.toutEffacer(); }
 },
 buts: buts.map(function (x) { return ligne(x[1], x[2], r.objet === x[0], true, function () { self.garder({ objet: x[0] }); }); }),
 facons: facons.map(function (x) { var f = mes, a = f.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { var n = f.filter(function (y) { return y !== x[0]; }); if (!a) n.push(x[0]); self.garder({ facons: n, facon: null, aucune: !n.length }); }); }),
+nouveautes: [ligne('Nouveaux contenus et fonctionnalités', 'Quand l’appli s’enrichit, un message te prévient.', r.nouveautes !== false, false, function () { self.garder({ nouveautes: r.nouveautes === false }); })],
 rappels: rappels.map(function (x) { return ligne(x[1], '', r.rappel === x[0], true, function () { self.garder({ rappel: x[0] }); }); }),
-styleSuite: 'flex-direction:column;gap:18px;display:' + (r.rappel ? 'flex' : 'none'),
-styleTelDetecte: 'align-items:center;justify-content:space-between;gap:12px;display:' + (ap.os && !s.telChoix ? 'flex' : 'none'),
-styleTelChoix: 'flex-direction:column;gap:8px;display:' + (ap.os && !s.telChoix ? 'none' : 'flex'),
+styleSuite: 'flex-direction:column;gap:18px;display:' + (r.rappel || r.nouveautes !== false ? 'flex' : 'none'),
+styleTelDetecte: 'align-items:center;justify-content:space-between;gap:12px;display:' + (ap.os && !s.telChoix && !actif ? 'flex' : 'none'),
+styleTelChoix: 'flex-direction:column;gap:8px;display:' + (actif || (ap.os && !s.telChoix) ? 'none' : 'flex'),
 nomTelephone: { iphone: 'iPhone', android: 'Android' }[os] || '',
 changerTelephone: function () { self.setState({ telChoix: true }); }
 });
