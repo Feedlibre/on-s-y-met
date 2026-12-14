@@ -618,16 +618,6 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div>
 
 
-<div role="dialog" aria-modal="true" aria-labelledby="installer-titre" class="voile" style="display: {{ installer.styleFenetre }}">
-<div class="panneau">
-<h2 id="installer-titre" class="panneau-titre">{{ installer.titre }}</h2>
-<p class="panneau-texte">{{ installer.suite }}</p>
-<div class="deux-colonnes">
-<button type="button" onClick="{{ installer.non }}" class="bouton">Non merci</button>
-<a href="Reglages.dc.html" onClick="{{ installer.oui }}" class="bouton fonce">Oui</a>
-</div>
-</div>
-</div>
 <div role="dialog" aria-modal="true" aria-labelledby="aide-titre" class="voile" style="{{ installer.styleAide }}">
 <button type="button" onClick="{{ installer.fermerAide }}" aria-label="Fermer" class="voile-fermer"></button>
 <div class="panneau">
@@ -1628,6 +1618,7 @@ if (android) { var brave = false; try { brave = !!n.brave; } catch (e) {}
 nav = /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : brave ? 'brave' : /Chrome/.test(ua) && !/EdgA|OPR|YaBrowser|UCBrowser|DuckDuckGo|Vivaldi/.test(ua) ? 'chrome' : 'autre'; }
 return { os: ios ? 'iphone' : android ? 'android' : '', nav: nav, installee: installee, tierce: /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|; wv\)/i.test(ua) };
 }
+try { window.addEventListener('appinstalled', function () { try { window.memoireDemo.setItem('osm-installee', '1'); } catch (e) {} }); } catch (e) {}
 // Consignes d’installation, reprises de Réglages par la recette.
 function consignes(ap) {
 var os = ap.os, e = [];
@@ -2421,42 +2412,48 @@ try { window.themeVise = x; } catch (e) {}
 try { window.memoireDemo.setItem('on-s-y-met-theme', JSON.stringify(x)); } catch (e) {}
 try { window.dispatchEvent(new Event('theme-vise')); } catch (e) {}
 }
-// Installation et notifications (7 décembre ; mot « notifications » le 14 décembre). Première visite : le bandeau. Visites suivantes, bouton jamais touché : la fenêtre.
-// Rien une fois l'appli installée et un rappel choisi, ni après « Non merci », ni après deux fermetures du bandeau.
+// Installation et notifications (14 décembre, recette accueil-bandeaux-alternes ; remplace le bandeau et la fenêtre du 7 décembre).
+// Deux bandeaux : « install » (iPhone et Android, appli pas installée) et « notif » (notifications ni accordées ni refusées).
+// Les deux possibles : ils alternent d'une visite à l'autre, l'installation d'abord. Une croix par bandeau, puis il ne revient plus.
+// Une visite : une ouverture de l'accueil après 30 minutes sans l'accueil. Un « Non merci » ou deux croix d'avant restent respectés.
 installer() {
-var self = this, r = {}, b = {}, installee = false, visite = '', ici = false;
+var self = this, r = {}, b = {}, ap = appareil(), installee = ap.installee, maintenant = Date.now(), visite = 'x', perm = 'absente', LIMITE = 1;
 try { r = JSON.parse(window.memoireDemo.getItem('osm-reglages') || '{}') || {}; b = JSON.parse(window.memoireDemo.getItem('osm-bandeau') || '{}') || {}; } catch (e) {}
-try { installee = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch (e) {}
-try { visite = window.sessionStorage.getItem('osm-visite'); if (!visite) { visite = String(Date.now()); window.sessionStorage.setItem('osm-visite', visite); } ici = window.sessionStorage.getItem('osm-bandeau-ferme') === '1'; } catch (e) {}
+// Appli installée : vue une fois en plein écran, ou installation acceptée. Sur iPhone, l'onglet de Safari n'a pas cette mémoire.
+try { if (installee) window.memoireDemo.setItem('osm-installee', '1'); else installee = window.memoireDemo.getItem('osm-installee') === '1'; } catch (e) {}
+try { var v = JSON.parse(window.memoireDemo.getItem('osm-visite') || 'null'); if (!v || !(maintenant - v.t < 1800000)) v = { id: String(maintenant) }; v.t = maintenant; window.memoireDemo.setItem('osm-visite', JSON.stringify(v)); visite = v.id; } catch (e) {}
+try { if (window.Notification) perm = window.Notification.permission; } catch (e) {}
+var croix = b.croix || {}, sans = r.rappel === 'jamais' && r.nouveautes === false, dispo = [], type = '';
 var garder = function (n) { Object.assign(b, n); try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} self.setState({ rev: Date.now() }); };
-var etapes = this.state.aide ? consignes(appareil()) : [];
-var rien = (installee && r.rappel) || b.non || ici || (b.fermes || 0) >= 2;
-if (!rien && !b.premiere) { b.premiere = visite; try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} }
-var fenetre = !rien && !b.clic && b.premiere !== visite;
+if ((ap.os === 'iphone' || ap.os === 'android') && !installee && (croix.install || 0) < LIMITE) dispo.push('install');
+if (perm === 'default' && !sans && !(ap.os === 'iphone' && !installee) && (croix.notif || 0) < LIMITE) dispo.push('notif');
+if (!b.non && (b.fermes || 0) < 2 && b.fermeVisite !== visite) {
+if (b.visite === visite) type = dispo.indexOf(b.type) >= 0 ? b.type : '';
+else if (dispo.length) { type = dispo.length > 1 && b.type === 'install' ? 'notif' : dispo[0]; b.visite = visite; b.type = type; try { window.memoireDemo.setItem('osm-bandeau', JSON.stringify(b)); } catch (e) {} }
+}
+var textes = {
+install: ap.os === 'iphone' ? 'Installe l’appli sur ton écran d’accueil pour recevoir des rappels pour agir et être informé·e des nouveautés.' : 'Installe l’appli sur ton écran d’accueil pour l’avoir toujours à portée de main.',
+notif: 'Reçois des rappels pour agir et les nouveautés de l’appli.'
+};
+var etapes = this.state.aide ? consignes(ap) : [];
 return {
-styleBandeau: rien || fenetre ? 'none' : 'flex',
-styleFenetre: fenetre ? 'flex' : 'none',
-texte: installee ? 'Un petit rappel pour agir ? Tu choisis quand.' : 'Garde l’appli sur ton écran d’accueil : un petit rappel pour agir, quand tu veux.',
-bouton: installee ? 'Choisir' : 'Installer',
-titre: installee ? 'Un petit rappel pour agir ?' : 'Garde l’appli sur ton écran d’accueil',
-suite: installee ? 'Le dimanche soir ou chaque jour, et les nouveautés de l’appli. Tu choisis.' : 'Un petit rappel pour agir, et les nouveautés de l’appli. Tu choisis.',
+styleBandeau: type ? 'flex' : 'none',
+texte: textes[type] || '',
+bouton: type === 'install' ? 'Installer' : 'Choisir',
 styleAide: this.state.aide ? 'display:flex' : 'display:none',
 etapes: etapes.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: String(i + 1), styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (etapes.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:#10312B;color:#FFFFFF' }; }),
 fermerAide: function () { self.setState({ aide: false }); },
-// Appli pas installée : l’invitation du navigateur si elle existe, sinon la consigne du téléphone. Sinon, Réglages.
+// Installer : l'invitation du navigateur si elle existe, sinon la consigne du téléphone. Choisir : Réglages › Notifications.
 oui: function (ev) {
-var inv = null; try { inv = window.invitationInstaller || null; } catch (e) {}
-if (!installee && inv) {
+if (type === 'install') {
 if (ev && ev.preventDefault) ev.preventDefault();
-window.invitationInstaller = null; garder({ clic: true });
-try { inv.prompt(); inv.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { try { window.sessionStorage.setItem('osm-bandeau-ferme', '1'); } catch (e) {} self.setState({ rev: Date.now() }); } }); } catch (e) {}
-return;
+var inv = null; try { inv = window.invitationInstaller || null; } catch (e) {}
+if (inv) { window.invitationInstaller = null; try { inv.prompt(); inv.userChoice.then(function (c) { if (c && c.outcome === 'accepted') { try { window.memoireDemo.setItem('osm-installee', '1'); } catch (e) {} self.setState({ rev: Date.now() }); } }); } catch (e) {} return; }
+self.setState({ aide: true }); return;
 }
-if (!installee && appareil().os) { if (ev && ev.preventDefault) ev.preventDefault(); self.setState({ aide: true }); garder({ clic: true }); return; }
-try { window.memoireDemo.setItem('osm-reglages-voulu', 'rappels'); } catch (e) {} garder({ clic: true });
+try { window.memoireDemo.setItem('osm-reglages-voulu', 'rappels'); } catch (e) {}
 },
-non: function () { garder({ non: true }); },
-fermer: function () { try { window.sessionStorage.setItem('osm-bandeau-ferme', '1'); } catch (e) {} garder({ fermes: (b.fermes || 0) + 1 }); }
+fermer: function () { var c = Object.assign({}, croix); c[type] = (c[type] || 0) + 1; garder({ croix: c, fermeVisite: visite }); }
 };
 }
 renderVals() {
