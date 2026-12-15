@@ -775,20 +775,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></div>
 <button type="button" onClick="{{ ent.rappel.choisir }}" aria-expanded="{{ ent.rappel.ouverte }}" style="{{ ent.rappel.style }}"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{ ent.rappel.titre }}</span><span style="{{ ent.rappel.styleDetail }}">{{ ent.rappel.detail }}</span></span><span aria-hidden="true" style="{{ ent.rappel.styleChevron }}">›</span></button>
 <div data-rappels style="{{ vues.rappel }}">
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Rappel</p>
-<div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Un rappel ?">
-<sc-for list="{{rappels}}" as="c" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span></span></button></sc-for>
-</div></div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Nouveautés</p>
-<div style="display: flex; flex-direction: column">
-<sc-for list="{{nouveautes}}" as="c" hint-placeholder-count="1"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #E6F3EA">{{ c.detail }}</span></span></button></sc-for>
-</div></div>
 <div style="{{ styleSuite }}">
-<div style="{{ styleTelDetecte }}"><span style="font-size: 14px; font-weight: 600; line-height: 1.3; color: #CFE3D8">Activer sur ton {{ nomTelephone }}</span><button type="button" onClick="{{ changerTelephone }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Changer</button></div>
+<div style="{{ styleTelDetecte }}"><h2 style="flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; color: #FFFFFF">Pour recevoir les notifications, active-les d’abord sur ton {{ nomTelephone }}</h2><button type="button" onClick="{{ changerTelephone }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #FFFFFF; font-family: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Changer</button></div>
 <div style="{{ styleTelChoix }}">
-<span style="font-size: 14px; font-weight: 600; line-height: 1.3; color: #CFE3D8">Activer sur ton téléphone</span>
+<h2 style="flex: 1; min-width: 0; margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; color: #FFFFFF">Pour recevoir les notifications, active-les d’abord sur ton téléphone</h2>
 <div class="pastilles blanches">
 <sc-for list="{{telephones}}" as="t" hint-placeholder-count="2">
 <button type="button" onClick="{{ t.choisir }}" aria-pressed="{{ t.actif }}" class="pastille">{{ t.nom }}</button>
@@ -800,10 +790,30 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #FFFFFF"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}<span role="img" aria-label="les trois points" style="display:{{ e.debout }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;color:#10312B;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="12" cy="20" r="2.6"></circle></svg></span><span role="img" aria-label="les trois points" style="display:{{ e.couche }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;color:#10312B;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="20" cy="12" r="2.6"></circle></svg></span>{{ e.apres }}</span></li>
 </sc-for>
 </ol>
-<button type="button" onClick="{{ installer }}" class="bouton trait" style="{{ styleInstaller }}">Installer l’appli</button>
 <button type="button" onClick="{{ activer }}" class="bouton jaune" data-trait="{{ traitActiver }}" style="{{ styleActiver }}">{{ libelleActiver }}</button>
 <p style="{{ styleStatut }}">{{ statut }}</p>
 </div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Rappel</p>
+<div style="display: flex; flex-direction: column" role="radiogroup" aria-label="Un rappel ?">
+<sc-for list="{{rappels}}" as="c" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span></span></button></sc-for>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin:0 0 -8px;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8; margin-bottom: 0">Nouveautés</p>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{nouveautes}}" as="c" hint-placeholder-count="1"><button type="button" role="checkbox" onClick="{{ c.choisir }}" aria-checked="{{ c.actif }}" style="{{ c.style }}"><span aria-hidden="true" style="{{ c.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ c.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="{{ c.styleTitre }}">{{ c.titre }}</span><span style="font-size: 14px; line-height: 1.35; color: #E6F3EA">{{ c.detail }}</span></span></button></sc-for>
+</div></div>
+<div style="{{ styleInstallation }}">
+<p style="{{ styleTitreInstallation }}">Facultatif : mets l’appli sur ton écran d’accueil</p>
+<ol style="{{ styleEtapesInstallation }}">
+<sc-for list="{{etapesInstallation}}" as="e" hint-placeholder-count="3">
+<li style="display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.4; color: #FFFFFF"><span aria-hidden="true" style="{{ e.styleNumero }}">{{ e.numero }}</span><span style="flex: 1; min-width: 0; padding-top: 1px">{{ e.texte }}<span role="img" aria-label="les trois points" style="display:{{ e.debout }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;color:#10312B;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="12" cy="20" r="2.6"></circle></svg></span><span role="img" aria-label="les trois points" style="display:{{ e.couche }};width:26px;height:26px;margin:0 1px;border-radius:8px;background:#E6F3EA;color:#10312B;vertical-align:-7px;place-items:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="4" cy="12" r="2.6"></circle><circle cx="12" cy="12" r="2.6"></circle><circle cx="20" cy="12" r="2.6"></circle></svg></span>{{ e.apres }}</span></li>
+</sc-for>
+</ol>
+<button type="button" onClick="{{ installer }}" class="bouton trait" style="{{ styleInstaller }}">Installer l’appli</button>
+<p style="{{ styleStatutSans }}">{{ statut }}</p>
+</div>
+<p style="{{ styleActivees }}">Notifications activées sur ce téléphone. Prototype : aucune notification n’est encore envoyée.</p>
 </div>
 </div>
 <div style="{{ vues.sommaire }}">
@@ -1043,8 +1053,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <p id="erreur-ajout" aria-live="polite" style="{{ styleErreurAjout }}">{{ texteErreurAjout }}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p id="titre-etape" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Prochaine étape avec cette personne</p>
-<div role="group" aria-labelledby="titre-etape" class="pastilles pastilles-rangs blanches"><sc-for list="{{etapesAjout}}" as="e" hint-placeholder-count="4"><button type="button" onClick="{{ e.choisir }}" aria-pressed="{{ e.actif }}" class="pastille">{{ e.nom }}</button></sc-for></div>
+<p id="titre-etape" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Quelle est la prochaine étape ?</p>
+<div role="radiogroup" aria-labelledby="titre-etape" style="display: flex; flex-direction: column"><sc-for list="{{etapesAjout}}" as="e" hint-placeholder-count="4"><button type="button" role="radio" onClick="{{ e.choisir }}" aria-checked="{{ e.actif }}" class="ligne-pleine" style="{{ e.style }}"><span aria-hidden="true" style="{{ e.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ e.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0">{{ e.nom }}</span></button></sc-for></div>
 </div>
 <div class="deux-colonnes"><button type="button" onClick="{{ fermerAjout }}" class="bouton contour">Annuler</button><button type="button" data-valider-ajout onClick="{{ validerAjout }}" class="bouton fonce">Ajouter</button></div>
 </div>
@@ -1169,8 +1179,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <p id="erreur-modif" aria-live="polite" style="{{ styleErreurModif }}">{{ erreurModif }}</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<p id="titre-etape-modif" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Prochaine étape avec cette personne</p>
-<div role="group" aria-labelledby="titre-etape-modif" class="pastilles pastilles-rangs blanches"><sc-for list="{{etapesModif}}" as="e" hint-placeholder-count="4"><button type="button" onClick="{{ e.choisir }}" aria-pressed="{{ e.actif }}" class="pastille">{{ e.nom }}</button></sc-for></div>
+<p id="titre-etape-modif" style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3">Quelle est la prochaine étape ?</p>
+<div role="radiogroup" aria-labelledby="titre-etape-modif" style="display: flex; flex-direction: column"><sc-for list="{{etapesModif}}" as="e" hint-placeholder-count="4"><button type="button" role="radio" onClick="{{ e.choisir }}" aria-checked="{{ e.actif }}" class="ligne-pleine" style="{{ e.style }}"><span aria-hidden="true" style="{{ e.styleCase }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{ e.styleCoche }}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: 1; min-width: 0">{{ e.nom }}</span></button></sc-for></div>
 </div>
 <div class="deux-colonnes"><button type="button" onClick="{{ fermerModif }}" class="bouton contour">Annuler</button><button type="button" data-valider-modif onClick="{{ validerModif }}" class="bouton fonce">Enregistrer</button></div>
 </div>
@@ -2843,17 +2853,20 @@ function aideRappels(self, s, r, garder, clair) {
 clair = false;
 var ap = appareil(), os = s.os || ap.os, sans = r.rappel === 'jamais' && r.nouveautes === false;
 var fg = clair ? '#10312B' : '#FFFFFF', doux = clair ? '#E6F3EA' : '#CFE3D8';
-var e = [];
+var e = [], f = [];
 if (ap.tierce) e = ['Tu as ouvert le lien depuis une autre appli. Cherche « Ouvrir dans le navigateur » dans son menu, puis reviens ici.'];
 else if (os === 'iphone' && !ap.installee) e = ['Dans Safari, touche Partager : le carré avec une flèche vers le haut. Selon ta version d’iOS, touche d’abord ⋯ pour le trouver.', 'Choisis « Sur l’écran d’accueil », puis « Ajouter ».', 'Ouvre Prendre part depuis ton écran d’accueil' + (sans ? '.' : ', puis reviens ici pour activer les notifications.')];
-else if (os === 'android' && !ap.installee) e = ({
+else if (os === 'android' && !ap.installee) f = ({
 samsung: ['Dans Samsung Internet, touche le menu ≡ en bas à droite.', 'Choisis « Ajouter la page à », puis « Écran d’accueil ».'],
 firefox: ['Dans Firefox, touche ⋮ pour ouvrir le menu.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».'],
 brave: ['Dans Brave, touche le menu ⋮, en haut ou en bas à droite selon ta barre d’outils.', 'Choisis « Installer l’appli » ou « Ajouter à l’écran d’accueil ».', 'Fais un appui prolongé sur l’icône que montre Brave, et place-la sur ton écran d’accueil.'],
 autre: ['Ouvre le menu de ton navigateur.', 'Choisis « Installer » ou « Ajouter à l’écran d’accueil ».']
-}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']).concat(sans ? [] : ['Les notifications marchent aussi sans installer : touche le bouton ci-dessous.']);
+}[ap.nav] || ['Dans Chrome, touche le menu ⋮ en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil » ou « Installer l’appli ».']);
 else if (os && ap.installee) e = sans ? ['L’appli est sur ton écran d’accueil.'] : ['Touche « Activer les notifications », puis « Autoriser ».'];
 var p = s.perm || permission();
+if (sans) { f = f.concat(e); e = []; }
+else if (p === 'denied') e = [];
+else if (f.length) e = ['Touche « Activer les notifications », puis « Autoriser ».'];
 var peutActiver = !sans && !ap.tierce && os && !(os === 'iphone' && !ap.installee);
 var statut = '';
 if (sans) statut = 'Sans notification, garde au moins l’appli sur ton écran d’accueil.';
@@ -2861,12 +2874,16 @@ else if (os === 'iphone' && !ap.installee && !ap.tierce) statut = 'Sur iPhone, l
 else if (p === 'granted') statut = 'Notifications autorisées sur ce téléphone. Prototype : aucune notification n’est encore envoyée.';
 else if (p === 'denied') statut = 'Tu as refusé les notifications. Pour changer d’avis, passe par les réglages du téléphone ou du navigateur.';
 else if (s.msg) statut = s.msg;
+var puces = function (e) { return e.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: e.length > 1 ? String(i + 1) : '', styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }); };
 var invitation = null;
 try { invitation = window.invitationInstaller || null; } catch (x) {}
 return {
 telephones: [['iphone', 'iPhone'], ['android', 'Android']].map(function (x) { return { nom: x[1], actif: os === x[0], choisir: function () { self.setState({ os: x[0] }); } }; }),
+etapesInstallation: puces(f),
+styleEtapesInstallation: 'display:' + (f.length ? 'flex' : 'none') + ';flex-direction:column;gap:10px;margin:0;padding:0;list-style:none',
+facultatif: f.length > 0,
 styleEtapes: 'display:' + (e.length ? 'flex' : 'none') + ';flex-direction:column;gap:10px;margin:0;padding:0;list-style:none',
-etapes: e.map(function (t, i) { var m = t.match(/^(.*?)([⋮⋯])(.*)$/) || [0, t, '', '']; return { texte: m[1], apres: m[3], debout: m[2] === '⋮' ? 'inline-grid' : 'none', couche: m[2] === '⋯' ? 'inline-grid' : 'none', numero: e.length > 1 ? String(i + 1) : '', styleNumero: 'flex:none;width:26px;height:26px;border-radius:50%;display:' + (e.length > 1 ? 'grid' : 'none') + ';place-items:center;font-size:14px;font-weight:700;background:' + (clair ? '#10312B;color:#FFFFFF' : '#FFCB3D;color:#10312B') }; }),
+etapes: puces(e),
 styleInstaller: 'display:' + (invitation && !ap.installee && os === 'android' ? 'flex' : 'none'),
 installer: function () { try { window.invitationInstaller.prompt(); } catch (x) {} },
 libelleActiver: p === 'granted' ? 'Notifications activées' : 'Activer les notifications',
@@ -2956,7 +2973,8 @@ var vues = {}, voir = function (k, v) { return 'flex-direction:column;padding:0 
 vues.sommaire = 'flex-direction:column;display:' + (s.vue ? 'none' : 'flex');
 var bloc = 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:';
 var actif = (s.perm || permission()) === 'granted', aide = aideRappels(this, s, r, function (n) { self.garder(n); }, true);
-if (actif) { aide.styleEtapes = 'display:none'; aide.styleInstaller = 'display:none'; aide.styleActiver = 'display:none'; aide.statut = 'Notifications activées sur ce téléphone. Prototype : aucune notification n’est encore envoyée.'; }
+var sansNotif = r.rappel === 'jamais' && r.nouveautes === false, choix = !!(r.rappel || r.nouveautes !== false);
+if (choix && !sansNotif && !actif) ent.rappel.detail = 'Pas encore activées sur ce téléphone';
 return Object.assign(aide, {
 styleRetour: 'display:' + (s.vue ? 'grid' : 'none'),
 retour: function () { self.setState({ vue: '' }); },
@@ -2976,7 +2994,11 @@ buts: buts.map(function (x) { return ligne(x[1], x[2], r.objet === x[0], true, f
 facons: facons.map(function (x) { var f = mes, a = f.indexOf(x[0]) >= 0; return ligne(x[1], x[2], a, false, function () { var n = f.filter(function (y) { return y !== x[0]; }); if (!a) n.push(x[0]); self.garder({ facons: n, facon: null, aucune: !n.length }); }); }),
 nouveautes: [ligne('Nouveaux contenus et fonctionnalités', 'Quand l’appli s’enrichit, un message te prévient.', r.nouveautes !== false, false, function () { self.garder({ nouveautes: r.nouveautes === false }); })],
 rappels: rappels.map(function (x) { return ligne(x[1], '', r.rappel === x[0], true, function () { self.garder({ rappel: x[0] }); }); }),
-styleSuite: 'flex-direction:column;gap:18px;display:' + (r.rappel || r.nouveautes !== false ? 'flex' : 'none'),
+styleSuite: 'flex-direction:column;gap:12px;padding-top:6px;display:' + (choix && !sansNotif && !actif ? 'flex' : 'none'),
+styleInstallation: 'flex-direction:column;gap:12px;display:' + (choix && !actif && (sansNotif || aide.facultatif) ? 'flex' : 'none'),
+styleTitreInstallation: 'margin:0;font-size:14px;font-weight:600;line-height:1.3;color:#CFE3D8;display:' + (sansNotif ? 'none' : 'block'),
+styleStatutSans: 'margin:0;font-size:14px;line-height:1.4;color:#E6F3EA;display:' + (sansNotif ? 'block' : 'none'),
+styleActivees: 'margin:0;font-size:14px;line-height:1.4;color:#E6F3EA;display:' + (choix && actif ? 'block' : 'none'),
 styleTelDetecte: 'align-items:center;justify-content:space-between;gap:12px;display:' + (ap.os && !s.telChoix && !actif ? 'flex' : 'none'),
 styleTelChoix: 'flex-direction:column;gap:8px;display:' + (actif || (ap.os && !s.telChoix) ? 'none' : 'flex'),
 nomTelephone: { iphone: 'iPhone', android: 'Android' }[os] || '',
@@ -3103,6 +3125,8 @@ self.setState({ idee: '' });
 self.ecrireListe(tout.concat([{ pour: id, id: 'idee-' + Date.now(), titre: v, source: '', url: '', dit: false }]));
 };
 var miens = tout.filter(function (l) { return l.pour === id; });
+// Les lus en bas (15 décembre) : à l'affichage seulement, la liste gardée ne change pas d'ordre.
+miens = miens.filter(function (l) { return !l.dit; }).concat(miens.filter(function (l) { return l.dit; }));
 return {
 texteVide: 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire plus tard ».',
 styleVide: 'margin:6px 0 0;font-size:16px;line-height:1.4;display:' + (miens.length ? 'none' : 'block'),
@@ -3357,6 +3381,13 @@ cleListe() { return 'on-s-y-met-a-lui-dire'; }
 // Mes proches (5 décembre) : la liste est gardée sur le téléphone (osm-proches). Sans liste gardée : les quatre exemples sur la toile,
 // une liste vide sur le téléphone (window.osmProchesVide, posé par construit_mobile.py).
 exemples() { return [{ id: 'n', prenom: 'Jeanne', etape: "Vérifier l'inscription" }, { id: 't', prenom: 'Malik', etape: 'Prévoir une procuration' }, { id: 'i', prenom: 'Inès', etape: 'Choisir une heure pour voter' }, { id: 'k', prenom: 'Karim', etape: 'Prendre des nouvelles' }]; }
+choixEtapes(cle) {
+var self = this, choisie = this.state[cle];
+return this.etapes().map(function (e) { var a = choisie === e; return { nom: e, actif: a ? 'true' : 'false', choisir: function () { var n = {}; n[cle] = e; self.setState(n); },
+style: 'box-sizing:border-box;width:100%;min-height:48px;padding:10px 0;border:0;background:transparent;color:#10312B;font-family:inherit;font-size:16px;line-height:1.3;text-align:left;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:' + (a ? '700' : '400'),
+styleCase: 'flex:none;box-sizing:border-box;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;' + (a ? 'background:#10312B;color:#FFFFFF;border:0' : 'background:#FFFFFF;border:2px solid #10312B'),
+styleCoche: 'flex:none;display:' + (a ? 'block' : 'none') }; });
+}
 etapes() { return ["Vérifier l'inscription", 'Prévoir une procuration', 'Choisir une heure pour voter', 'Prendre des nouvelles']; }
 insecable(x) { return String(x).replace(/(\d) (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)/g, '$1\u00a0$2').replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»'); }
 messageEtape(etape, p) { return this.insecable(this.messageBrut(etape, p)); }
@@ -3565,7 +3596,7 @@ ecrireNouveau: function (e) { self.setState({ nouveauPrenom: e.target.value, err
 toucheNouveau: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.validerAjout(); } if (e.key === 'Escape') self.setState({ ajout: false }); },
 texteErreurAjout: s.erreurAjout,
 styleErreurAjout: 'margin:0;font-size:14px;line-height:1.35;color:#C9281E;font-weight:600;display:' + (s.erreurAjout ? 'block' : 'none'),
-etapesAjout: this.etapes().map(function (e) { return { nom: e, actif: s.nouvelleEtape === e, choisir: function () { self.setState({ nouvelleEtape: e }); } }; }),
+etapesAjout: this.choixEtapes('nouvelleEtape'),
 styleRetirer: 'flex:none;flex-direction:column;gap:12px;padding-top:8px;display:' + (id === 'moi' ? 'none' : 'flex'),
 styleBoutonRetirer: 'display:' + (s.retrait || s.modif ? 'none' : 'flex'),
 styleBoutonModifier: 'display:' + (s.retrait || s.modif ? 'none' : 'flex'),
@@ -3578,7 +3609,7 @@ ecrireModif: function (e) { self.setState({ modifPrenom: e.target.value, erreurM
 toucheModif: function (e) { if (e.key === 'Enter') { e.preventDefault(); self.validerModif(id); } if (e.key === 'Escape') self.setState({ modif: false }); },
 erreurModif: s.erreurModif,
 styleErreurModif: 'margin:0;font-size:14px;line-height:1.35;color:#C9281E;font-weight:600;display:' + (s.erreurModif ? 'block' : 'none'),
-etapesModif: this.etapes().map(function (e) { return { nom: e, actif: s.modifEtape === e, choisir: function () { self.setState({ modifEtape: e }); } }; }),
+etapesModif: this.choixEtapes('modifEtape'),
 texteBoutonRetirer: 'Retirer ' + personne.prenom + ' de mes proches',
 styleConfirmerRetrait: 'display:' + (s.retrait ? 'flex' : 'none'),
 texteRetrait: 'Retirer ' + personne.prenom + ' de tes proches ? Ce que tu as noté pour ' + personne.prenom + ' et les contenus gardés pour ' + personne.prenom + ' seront effacés de ton téléphone.',
