@@ -324,8 +324,8 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 /* Mes proches et À lire avec leur nom, à gauche ; À propos et Réglages à droite. */
 .acc-compte.en-rang .barre-haut.un{grid-template-columns:auto auto 1fr auto;margin-left:-2px;justify-content:stretch}
 .acc-compte.en-rang .barre-haut.un>a:nth-child(3){justify-self:end}
-.acc-compte .barre-haut.un>.avec-nombre{flex-direction:row;gap:15px;padding:0 10px 0 2px;font-size:15px;white-space:nowrap}
-@media (max-width:359px){.acc-compte .barre-haut.un>.avec-nombre{gap:13px;padding-right:4px;font-size:14px}}
+.acc-compte .barre-haut.un>.avec-nombre{flex-direction:row;gap:8px;padding:0 22px 0 2px;font-size:15px;white-space:nowrap}
+@media (max-width:359px){.acc-compte .barre-haut.un>.avec-nombre{gap:7px;padding-right:14px;font-size:14px}}
 .acc-affiche .barre-haut>a,.acc-affiche .barre-haut>button{min-height:48px;color:#FFFFFF}
 .acc-affiche .recherche .champ.cherche{box-shadow:none;padding-right:52px}
 /* Phrase qui décrit la recherche, sous le champ (13 décembre). */
@@ -363,6 +363,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 /* Deux groupes titrés (15 décembre) : le titre prend les deux colonnes, le second est détaché du premier groupe. */
 .acc-groupe{grid-column:1/-1}
 .acc-groupe~.acc-groupe{margin-top:10px}
+/* Trait après le titre (15 décembre) : l'élément vide s'aligne sur la ligne de base, son bord bas est donc au pied des lettres. */
+.acc-groupe{display:flex;align-items:baseline;gap:12px}
+.acc-groupe::after{content:"";flex:1 1 auto;height:9px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
 /* Écrans bas (moins de 700 px) : les écarts d'avant et sans la phrase de la recherche, pour que les dix tuiles tiennent à 48 px. */
 @media (max-height:699px){.acc-affiche{gap:14px!important}.acc-affiche-bande{padding:4px 20px 16px;gap:10px}.recherche-aide{display:none!important}}
 .acc-affiche .tuile{min-height:48px;padding:6px 12px;border-radius:0;gap:10px;background:#E6F3EA}
