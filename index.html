@@ -848,21 +848,21 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">Proposer un lien</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">{{ titre }}</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div style="{{ styleFormulaire }}">
-<p style="margin: 0; font-size: 16px; line-height: 1.4; text-wrap: pretty">Un article, une vidéo, une association ou un compte qui manque ? Chaque lien est lu et vérifié avant d’entrer dans l’appli.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.4; text-wrap: pretty">{{ manque }} qui manque ? Chaque lien est lu et vérifié avant d’entrer dans l’appli.</p>
 <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 600; line-height: 1.25">Le lien</span>
-<input type="url" inputmode="url" enterkeyhint="next" value="{{ lien }}" onChange="{{ ecrireLien }}" placeholder="https://" autocomplete="off" class="champ blanc"></label>
+<span style="display: flex; gap: 8px; align-items: center"><input type="url" inputmode="url" enterkeyhint="next" value="{{ lien }}" onChange="{{ ecrireLien }}" placeholder="https://" autocomplete="off" class="champ blanc" style="flex: 1; box-shadow: inset 0 0 0 1.5px #6F8E83"><button type="button" onClick="{{ coller }}" class="bouton trait" style="{{ styleColler }}">Coller</button></span></label>
 <p role="alert" style="{{ styleErreur }}">{{ erreur }}</p>
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 600; line-height: 1.25">Pour quelle rubrique ?</span>
 <div class="pastilles ligne blanches">
-<sc-for list="{{rubriques}}" as="r" hint-placeholder-count="5"><button type="button" onClick="{{ r.choisir }}" aria-pressed="{{ r.actif }}" class="pastille">{{ r.nom }}</button></sc-for>
+<sc-for list="{{rubriques}}" as="r" hint-placeholder-count="5"><button type="button" onClick="{{ r.choisir }}" aria-pressed="{{ r.actif }}" class="pastille" style="{{ r.style }}">{{ r.nom }}</button></sc-for><button type="button" onClick="{{ deplier }}" class="pastille" style="{{ styleChanger }}">Changer</button>
 </div></div>
 <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 600; line-height: 1.25">Pourquoi ce lien ? <span style="font-weight: 400; color: #47695F">Facultatif</span></span>
-<textarea rows="3" value="{{ pourquoi }}" onChange="{{ ecrirePourquoi }}" class="champ blanc"></textarea></label>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<button type="button" onClick="{{ envoyer }}" class="bouton fonce">Envoyer</button>
+<textarea rows="3" value="{{ pourquoi }}" onChange="{{ ecrirePourquoi }}" placeholder="Ce qu’il apporte, à qui il peut servir" class="champ blanc" style="box-shadow: inset 0 0 0 1.5px #6F8E83"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto">
+<button type="button" onClick="{{ envoyer }}" aria-disabled="{{ inactif }}" class="bouton fonce" style="{{ styleEnvoyer }}">Envoyer</button>
 <p style="margin: 0; font-size: 14px; line-height: 1.35; color: #47695F; text-align: center">Envoyé sans ton nom ni ton adresse.</p>
 </div>
 </div>
@@ -3015,8 +3015,10 @@ reperes: [
 return Component;
 })();
 E["Proposer"]=(function(){
-var VIDE = { lien: '', pourquoi: '', rubrique: null, envoye: false, erreur: '' };
-var RUBRIQUES = [['suivre', 'Comptes à suivre'], ['financer', 'Financer'], ['discuter', 'Arguments'], ['agir', 'Agir'], ['actualite', 'Actualité'], ['autre', 'Autre']];
+var VIDE = { lien: '', pourquoi: '', rubrique: null, envoye: false, erreur: '', deplie: false };
+var RUBRIQUES = [['suivre', 'Comptes à suivre'], ['financer', 'Financer'], ['discuter', 'Arguments'], ['programme', 'Le programme'], ['agir', 'Agir'], ['exemples', 'Ils l’ont fait'], ['actualite', 'Actualité'], ['autre', 'Autre']];
+var MANQUE = { suivre: 'Un compte à suivre', financer: 'Une structure à financer', agir: 'Une action', actualite: 'Un article', exemples: 'Un exemple' };
+var TITRES = { suivre: 'Proposer un compte à suivre', financer: 'Proposer une structure à financer', agir: 'Proposer une action', actualite: 'Proposer un article', exemples: 'Proposer un exemple' };
 class Component extends DCLogic {
 constructor(props) { super(props); this.state = Object.assign({}, VIDE); }
 componentWillUnmount() { Object.assign(this.state, VIDE); }
@@ -3024,19 +3026,29 @@ renderVals() {
 var self = this, s = this.state, lu = '';
 try { lu = window.memoireDemo.getItem('osm-proposer') || ''; } catch (e) {}
 var rub = s.rubrique !== null ? s.rubrique : lu;
+var plie = !!lu && !!rub && !s.deplie;
 var nomRub = (RUBRIQUES.filter(function (r) { return r[0] === rub; })[0] || [])[1];
 return {
 lien: s.lien, pourquoi: s.pourquoi, erreur: s.erreur,
+inactif: !(s.lien || '').trim(),
+styleEnvoyer: 'transition:opacity .15s;opacity:' + ((s.lien || '').trim() ? '1' : '.45'),
+manque: MANQUE[lu] || 'Un article, une vidéo, une association ou un compte',
+styleChanger: 'background:transparent;box-shadow:inset 0 0 0 1.5px #10312B8C;display:' + (plie ? 'block' : 'none'),
+deplier: function () { self.setState({ deplie: true }); },
+titre: TITRES[lu] || 'Proposer un lien ou une source',
+styleColler: 'flex:none;display:' + (!s.collerKO && navigator.clipboard && navigator.clipboard.readText ? 'flex' : 'none'),
+coller: function () { navigator.clipboard.readText().then(function (t) { self.setState({ lien: (t || '').trim(), erreur: '' }); }, function () { self.setState({ collerKO: true }); }); },
 styleErreur: 'margin:-10px 0 0;font-size:14px;line-height:1.35;color:#B3261E;display:' + (s.erreur ? 'block' : 'none'),
 styleFormulaire: 'flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;flex-direction:column;gap:18px;display:' + (s.envoye ? 'none' : 'flex'),
 styleMerci: 'flex:none;flex-direction:column;gap:10px;display:' + (s.envoye ? 'flex' : 'none'),
 recu: 'Dans l’appli, ton lien partirait pour être vérifié' + (nomRub && rub !== 'autre' ? ', pour « ' + nomRub + ' »' : '') + '.',
-rubriques: RUBRIQUES.map(function (r) { var a = rub === r[0]; return { nom: r[1], actif: a, choisir: function () { self.setState({ rubrique: a ? '' : r[0] }); } }; }),
+rubriques: RUBRIQUES.filter(function (r) { return r[0] !== 'exemples' || lu === 'exemples'; }).map(function (r) { var a = rub === r[0]; return { nom: r[1], actif: a, style: plie && !a ? 'display:none' : '', choisir: function () { self.setState({ rubrique: a ? '' : r[0] }); } }; }),
 ecrireLien: function (e) { self.setState({ lien: e.target.value, erreur: '' }); },
 ecrirePourquoi: function (e) { self.setState({ pourquoi: e.target.value }); },
 envoyer: function () {
-if (!/^https?:\/\/[^\s.]+\.[^\s]+$/.test((s.lien || '').trim())) { self.setState({ erreur: 'Colle une adresse complète, qui commence par https://' }); return; }
-self.setState({ envoye: true, rubrique: rub });
+var l = (s.lien || '').trim(); if (!/^https?:\/\//i.test(l) && /^[^\s\/:]+\.[^\s]+$/.test(l)) l = 'https://' + l;
+if (!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(l)) { self.setState({ erreur: 'Colle une adresse complète, qui commence par https://' }); return; }
+self.setState({ envoye: true, rubrique: rub, lien: l });
 },
 encore: function () { self.setState({ lien: '', pourquoi: '', envoye: false, erreur: '' }); }
 };
@@ -4018,7 +4030,7 @@ onglets: D.map(function (sec) { return { nom: sec[1], actif: onglet === sec[0], 
 partie: '',
 cartes: cartes,
 panneau: this.panneau(),
-proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'discuter'); } catch (e) {} },
+proposer: function () { try { window.memoireDemo.setItem('osm-proposer', 'programme'); } catch (e) {} },
 chercher: function () { try { window.chercherVise = true; window.dispatchEvent(new Event('chercher-vise')); } catch (e) {} }
 };
 }
