@@ -347,7 +347,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche-q-titre{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.015em}
 .acc-affiche .bloc-semaine .carte{border-radius:0}
 .acc-affiche-section{flex:none;flex-direction:column;gap:8px}
-.acc-affiche-tete{display:flex;align-items:center;justify-content:space-between}
+.acc-affiche-tete{display:flex;align-items:baseline;gap:12px}
+/* Bande hachurée (15 décembre) : entre le titre et « Tout voir », par l'ordre des éléments du flex. */
+.acc-affiche-tete::after{content:"";order:1;flex:1 1 auto;height:9px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
+.acc-affiche-tete>.acc-affiche-tout{order:2}
 .acc-affiche-tout{flex:none;margin:-10px -8px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;color:#10312B;text-decoration:none}
 .acc-affiche-tout>span:first-child{text-decoration:underline;text-underline-offset:3px}
 .acc-affiche-tout.sur-fonce{color:#FFFFFF}
