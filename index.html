@@ -305,7 +305,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche .barre-haut{padding:0;border-radius:0;background:transparent}
 /* Accueil (13 décembre) : la recherche sort de la barre, trois raccourcis restent. */
 .barre-haut.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* Accueil (13 décembre, dix cases) : À lire plus tard et Mes proches passent dans la grille, Réglages reste seul, à droite. */
+/* Accueil (13 décembre, dix cases) : À lire et Mes proches passent dans la grille, Réglages reste seul, à droite. */
 .barre-haut.un{grid-template-columns:auto;justify-content:end}
 .barre-haut.un>a{padding:0 8px}
 /* Le compte à rebours en haut du bandeau, Réglages posé à droite de « Plus que ». */
@@ -349,7 +349,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-affiche-section{flex:none;flex-direction:column;gap:8px}
 .acc-affiche-tete{display:flex;align-items:baseline;gap:12px}
 /* Bande hachurée (15 décembre) : entre le titre et « Tout voir », par l'ordre des éléments du flex. */
-.acc-affiche-tete::after{content:"";order:1;flex:1 1 auto;height:9px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
+.acc-affiche-tete::after{content:"";order:1;flex:1 1 auto;height:12px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
 .acc-affiche-tete>.acc-affiche-tout{order:2}
 .acc-affiche-tout{flex:none;margin:-10px -8px;min-height:44px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;color:#10312B;text-decoration:none}
 .acc-affiche-tout>span:first-child{text-decoration:underline;text-underline-offset:3px}
@@ -368,7 +368,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .acc-groupe~.acc-groupe{margin-top:10px}
 /* Trait après le titre (15 décembre) : l'élément vide s'aligne sur la ligne de base, son bord bas est donc au pied des lettres. */
 .acc-groupe{display:flex;align-items:baseline;gap:12px}
-.acc-groupe::after{content:"";flex:1 1 auto;height:9px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
+.acc-groupe::after{content:"";flex:1 1 auto;height:12px;background:repeating-linear-gradient(135deg,#10312B 0 2px,transparent 2px 6px)}
 /* Écrans bas (moins de 700 px) : les écarts d'avant et sans la phrase de la recherche, pour que les dix tuiles tiennent à 48 px. */
 @media (max-height:699px){.acc-affiche{gap:14px!important}.acc-affiche-bande{padding:4px 20px 16px;gap:10px}.recherche-aide{display:none!important}}
 .acc-affiche .tuile{min-height:48px;padding:6px 12px;border-radius:0;gap:10px;background:#E6F3EA}
@@ -470,7 +470,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 .tout-vert .bouton.trait,.tout-vert .bouton[data-trait="oui"]{color:#FFFFFF}
 .tout-vert :focus-visible{outline-color:#FFFFFF}
 /* En-tête compact (13 décembre, « Oui, partout ») : écrans marqués tete-compacte. Ronds de 38 px, titre de 22 px, filet
-   permanent sous l'en-tête, aussi quand il est rangé plus bas (À lire plus tard, Voter, fiche de Proches) ; pas de
+   permanent sous l'en-tête, aussi quand il est rangé plus bas (À lire, Voter, fiche de Proches) ; pas de
    filet dans une bande de couleur. */
 .tete-compacte .entete{gap:10px}
 .tete-compacte .entete .rond{width:38px;height:38px}
@@ -540,7 +540,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <script src="actualite.js" defer></script>
 </head>
 <body>
-<nav id="menu" aria-label="Les écrans"><p class="marque">Prendre part</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Reglages" data-n="Reglages">Réglages</a></li><li><a href="#APropos" data-n="APropos">À propos</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire plus tard</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Arguments" data-n="Arguments" class=tete>Arguments</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
+<nav id="menu" aria-label="Les écrans"><p class="marque">Prendre part</p><ul><li><a href="#Main" data-n="Main" class=tete>Accueil</a></li><li><a href="#Actualite" data-n="Actualite">Actualité</a></li><li><a href="#Suivre" data-n="Suivre">Comptes à suivre</a></li><li><a href="#Reglages" data-n="Reglages">Réglages</a></li><li><a href="#APropos" data-n="APropos">À propos</a></li><li><a href="#Proposer" data-n="Proposer">Proposer un lien</a></li><li><a href="#ALire" data-n="ALire">À lire</a></li><li><a href="#Bienvenue" data-n="Bienvenue">Bienvenue</a></li></ul><ul><li><a href="#Voter" data-n="Voter" class=tete>Voter sans obstacle</a></li></ul><ul><li><a href="#Proches" data-n="Proches" class=tete>Mes proches</a></li></ul><ul><li><a href="#Arguments" data-n="Arguments" class=tete>Arguments</a></li><li><a href="#Programme" data-n="Programme">Le programme</a></li><li><a href="#Reponses" data-n="Reponses">Réponses</a></li></ul><ul><li><a href="#Agir" data-n="Agir" class=tete>Agir</a></li></ul><ul><li><a href="#Financer" data-n="Financer" class=tete>Financer</a></li></ul></nav>
 <main>
 <div id="cale"><div id="tel"></div><div id="barre"></div></div>
 </main>
@@ -895,7 +895,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div style="height: 100%; display: flex; flex-direction: column; gap: 18px">
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px">
-<div class="entete"><h1 class="titre-ecran">À lire plus tard</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
+<div class="entete"><h1 class="titre-ecran">À lire</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 </div>
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
 <div class="liste-alire" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
@@ -913,7 +913,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="flex: none; display: flex; gap: 8px">
-<input type="text" aria-label="Une idée à toi" placeholder="Une idée à toi" value="{{ idee }}" onChange="{{ ecrireIdee }}" onKeyDown="{{ toucheIdee }}" autocomplete="off" class="champ etire">
+<input type="text" aria-label="Noter une idée" placeholder="Noter une idée" value="{{ idee }}" onChange="{{ ecrireIdee }}" onKeyDown="{{ toucheIdee }}" autocomplete="off" class="champ etire">
 <button type="button" onClick="{{ ajouterIdee }}" class="bouton fonce">Noter</button>
 </div>
 </div>
@@ -1138,7 +1138,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </sc-for>
 </div>
 <div style="flex: none; display: flex; flex-direction: column; gap: 8px">
-<label for="idee" style="font-size: 14px; font-weight: 600; line-height: 1.3">Une idée à toi</label>
+<label for="idee" style="font-size: 14px; font-weight: 600; line-height: 1.3">Noter une idée</label>
 <div style="flex: none; display: flex; gap: 8px">
 <input type="text" id="idee" value="{{ idee }}" onChange="{{ ecrireIdee }}" onKeyDown="{{ toucheIdee }}" autocomplete="off" class="champ blanc etire">
 <button type="button" onClick="{{ ajouterIdee }}" class="bouton fonce">Noter</button>
@@ -1605,7 +1605,7 @@ function demarrer(){
   taille();selonAdresse();
 }
 
-var ORDRE=["Main", "Actualite", "Suivre", "Reglages", "APropos", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Arguments", "Programme", "Reponses", "Agir", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Reglages": "Réglages", "APropos": "À propos", "Proposer": "Proposer un lien", "ALire": "À lire plus tard", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Arguments": "Arguments", "Programme": "Le programme", "Reponses": "Réponses", "Agir": "Agir", "Financer": "Financer"},E={};
+var ORDRE=["Main", "Actualite", "Suivre", "Reglages", "APropos", "Proposer", "ALire", "Bienvenue", "Voter", "Proches", "Arguments", "Programme", "Reponses", "Agir", "Financer"],TITRES={"Main": "Accueil", "Actualite": "Actualité", "Suivre": "Comptes à suivre", "Reglages": "Réglages", "APropos": "À propos", "Proposer": "Proposer un lien", "ALire": "À lire", "Bienvenue": "Bienvenue", "Voter": "Voter sans obstacle", "Proches": "Mes proches", "Arguments": "Arguments", "Programme": "Le programme", "Reponses": "Réponses", "Agir": "Agir", "Financer": "Financer"},E={};
 E["Main"]=(function(){
 (function () {
 if (window.osmGlisser) return; window.osmGlisser = true;
@@ -2540,7 +2540,7 @@ var picto = 'place-items:center;width:16px;height:16px;margin-right:6px;border-r
 var n = this.lireListe().filter(function (l) { return !l.dit && l.pour !== 'moi'; }).length;
 var nLire = this.lireListe().filter(function (l) { return l.pour === 'moi' && !l.dit; }).length;
 return Object.assign(this.suggestion(), {
-nbALire: nLire, ariaALire: nLire ? 'À lire plus tard, ' + nLire + (nLire > 1 ? ' contenus' : ' contenu') : 'À lire plus tard. Touche + sur un contenu pour le garder',
+nbALire: nLire, ariaALire: nLire ? 'À lire, ' + nLire + (nLire > 1 ? ' contenus' : ' contenu') : 'À lire. Touche + sur un contenu pour le garder',
 styleAideALire: 'font-size:14px;line-height:1.3;color:#47695F;display:' + (nLire ? 'none' : 'block'),
 styleNbALire: 'position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#FFCB3D;color:#10312B;box-shadow:0 0 0 2px #FFFFFF;font-size:13px;font-weight:700;line-height:22px;text-align:center;display:' + (nLire ? 'block' : 'none'),
 styleALire: 'flex:none;box-sizing:border-box;min-height:52px;margin-top:4px;padding:8px 16px;border-radius:20px;background:transparent;color:#10312B;text-decoration:none;align-items:center;gap:12px;display:flex',
@@ -2672,7 +2672,7 @@ style: 'display:' + (x ? 'flex' : 'none'),
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -2770,7 +2770,7 @@ style: 'display:' + (x ? 'flex' : 'none'),
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -3134,7 +3134,7 @@ var miens = tout.filter(function (l) { return l.pour === id; });
 // Les lus en bas (15 décembre) : à l'affichage seulement, la liste gardée ne change pas d'ordre.
 miens = miens.filter(function (l) { return !l.dit; }).concat(miens.filter(function (l) { return l.dit; }));
 return {
-texteVide: 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire plus tard ».',
+texteVide: 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire ».',
 styleVide: 'margin:6px 0 0;font-size:16px;line-height:1.4;display:' + (miens.length ? 'none' : 'block'),
 aDire: miens.map(function (l) {
 var adr = adresse(l);
@@ -3523,7 +3523,7 @@ var s = this.state;
 var tout = this.lireListe();
 var proches = this.lireProches();
 var id = s.choix || (proches[0] ? proches[0].id : 'moi');
-var personne = id === 'moi' ? { id: 'moi', prenom: 'À lire plus tard', etape: 'Pour toi', message: '' } : (proches.filter(function (p) { return p.id === id; })[0] || { id: id, prenom: '', etape: '', message: '' });
+var personne = id === 'moi' ? { id: 'moi', prenom: 'À lire', etape: 'Pour toi', message: '' } : (proches.filter(function (p) { return p.id === id; })[0] || { id: id, prenom: '', etape: '', message: '' });
 var aLire = tout.filter(function (l) { return l.pour === 'moi' && !l.dit; }).length;
 var bloc = 'height:100%;flex-direction:column;display:';
 var changer = function (l, n) { self.ecrireListe(tout.map(function (x) { return x === l ? n : x; }).filter(Boolean)); };
@@ -3589,7 +3589,7 @@ styleVideProches: 'margin:0;font-size:16px;line-height:1.4;display:' + (proches.
 styleBoutonAjout: 'display:' + (s.ajout || s.toutEffacer ? 'none' : 'flex'),
 styleBoutonToutEffacer: 'margin-top:4px;display:' + (proches.length && !s.ajout && !s.toutEffacer ? 'flex' : 'none'),
 styleConfirmerTout: 'display:' + (s.toutEffacer && proches.length ? 'flex' : 'none'),
-texteToutEffacer: (proches.length === 1 ? 'Effacer ' + proches[0].prenom + ', ses notes et les contenus gardés pour cette personne ?' : 'Effacer tes ' + proches.length + ' proches, leurs notes et les contenus gardés pour eux ?') + ' À lire plus tard reste. Rien ne pourra être récupéré.',
+texteToutEffacer: (proches.length === 1 ? 'Effacer ' + proches[0].prenom + ', ses notes et les contenus gardés pour cette personne ?' : 'Effacer tes ' + proches.length + ' proches, leurs notes et les contenus gardés pour eux ?') + ' À lire reste. Rien ne pourra être récupéré.',
 demanderToutEffacer: function () { self.setState({ toutEffacer: true, ajout: false }); setTimeout(function () { try { document.querySelector('[data-confirmer-tout]').scrollIntoView({ block: 'center' }); } catch (e) {} }, 60); },
 annulerToutEffacer: function () { self.setState({ toutEffacer: false }); },
 confirmerToutEffacer: function () { self.toutEffacer(); },
@@ -3638,7 +3638,7 @@ styleNombre: 'position:absolute;top:-8px;right:-4px;box-sizing:border-box;min-wi
 retour: function () { self.setState({ choix: null, idee: '', situation: null, emotion: null, temps: 'avant' }); },
 preparerConseils: function () { try { window.memoireDemo.setItem('osm-reponses-voulue', 'c'); } catch (e) {} },
 lirePlusTard: function () { self.setState({ choix: 'moi', idee: '' }); },
-texteLirePlusTard: 'À lire plus tard' + (aLire ? ' (' + aLire + ')' : ''),
+texteLirePlusTard: 'À lire' + (aLire ? ' (' + aLire + ')' : ''),
 titreListe: id === 'moi' ? 'À lire' : 'À lui dire' + (nDire ? ' (' + nDire + ')' : ''),
 temps: GUIDE.map(function (g) { return { nom: g.nom, actif: g.id === temps.id, choisir: function () { self.remonterGuide(); self.setState({ temps: g.id }); } }; }),
 nomTemps: temps.nom,
@@ -3671,7 +3671,7 @@ styleBoutonsMessage: 'flex:none;gap:8px;display:' + (id === 'moi' ? 'none' : 'fl
 styleRecit: 'flex:none;flex-direction:column;gap:8px;display:' + (id === 'moi' ? 'none' : 'flex'),
 recit: s.recits[id] || '',
 ecrireRecit: function (e) { var o = Object.assign({}, s.recits); o[id] = e.target.value; if (!o[id]) delete o[id]; self.ecrireObjet('osm-recits', o); self.setState({ recits: o }); },
-texteVide: id === 'moi' ? 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire plus tard ».' : 'Rien pour l’instant. Touche + à côté d’un chiffre, d’un article ou d’une vidéo, ou écris une idée ici.',
+texteVide: id === 'moi' ? 'Rien pour l’instant. Touche + à côté d’un contenu, puis « À lire ».' : 'Rien pour l’instant. Touche + à côté d’un chiffre, d’un article ou d’une vidéo, ou écris une idée ici.',
 prenom: personne.prenom,
 etape: personne.etape,
 styleVide: 'margin:6px 0 0;font-size:16px;line-height:1.4;display:' + (miens.length ? 'none' : 'block'),
@@ -3885,7 +3885,7 @@ style: 'display:' + (x ? 'flex' : 'none'),
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4007,7 +4007,7 @@ style: 'display:' + (x ? 'flex' : 'none'),
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4125,7 +4125,7 @@ style: 'display:' + (x ? 'flex' : 'none'),
 titre: x ? x.titre : '',
 fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
@@ -4269,7 +4269,7 @@ fermer: function () { self.setState({ choisi: null }); },
 touche: function (e) { if (e.key === 'Escape') self.setState({ choisi: null }); },
 envoyer: function () { var act = x && x.action; self.setState({ choisi: null }); if (act) partagerAction(self, act); },
 styleEnvoyer: 'display:' + (x && x.action && x.action.url.indexOf('http') === 0 ? 'flex' : 'none'),
-moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire plus tard']].map(function (g) {
+moi: (function (m) { m.initiale = m.actif ? '✓' : '+'; return m; })([['moi', 'À lire']].map(function (g) {
 var pris = !!x && liste.some(function (l) { return l.pour === g[0] && l.id === x.id; });
 return {
 nom: g[1], initiale: pris ? '✓' : g[1].charAt(0), actif: pris,
