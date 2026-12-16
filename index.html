@@ -147,6 +147,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #2C4FA3;outline-off
 .entete{flex:none;display:flex;align-items:center;gap:14px}
 .rond{flex:none;width:46px;height:46px;border-radius:50%;background:#10312B;color:#FFFFFF;display:grid;place-items:center;text-decoration:none}
 .rond.clair{background:#FFFFFF;color:#10312B}
+.rond[hidden]{display:none}
 .rond-droite{margin-left:auto}
 .rond-droite~.rond{margin-left:-4px}
 .titre-ecran{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1;letter-spacing:-.03em;text-wrap:balance}
@@ -671,10 +672,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <template id="t-Actualite"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 0; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<h1 class="titre-ecran">Du nouveau</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<h1 class="titre-ecran">Du nouveau</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 
 <div class="filtres" role="group" aria-label="Afficher" style="margin-top: 14px; margin-bottom: 12px">
@@ -761,9 +762,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></template>
 <template id="t-Reglages"><div class="tout-vert tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<div class="entete"> <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <button type="button" data-retour onClick="{{ retour }}" aria-label="Retour aux réglages" class="rond clair" style="{{ styleRetour }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button> <span aria-hidden="true" class="rond" style="{{ styleIcone }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg></span> <h1 class="titre-ecran">{{ titreEcran }}</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <button type="button" data-retour onClick="{{ retour }}" aria-label="Retour aux réglages" class="rond clair" style="{{ styleRetour }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button> <span aria-hidden="true" class="rond" style="{{ styleIcone }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg></span> <h1 class="titre-ecran">{{ titreEcran }}</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 
 <div style="{{ styleRegler }}">
@@ -838,9 +839,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></template>
 <template id="t-APropos"><div class="tout-vert tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #2F7A5E; --fond-carte: #FFFFFF; color: #FFFFFF; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<div class="entete"> <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">À propos</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">À propos</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column; gap: 0">
 <p style="margin: 0; font-size: 17px; line-height: 1.4; text-wrap: pretty">Prendre part à la campagne d’ici au 2 mai, avec tes proches, à ton rythme.</p>
@@ -862,9 +863,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></template>
 <template id="t-Proposer"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #E6F3EA; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<div class="entete"> <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">{{ titre }}</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">{{ titre }}</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div style="{{ styleFormulaire }}">
 <p style="margin: 0; font-size: 16px; line-height: 1.4; text-wrap: pretty">{{ manque }} qui manque ? Chaque lien est lu et vérifié avant d’entrer dans l’appli.</p>
@@ -895,7 +896,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div style="height: 100%; display: flex; flex-direction: column; gap: 18px">
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px">
-<div class="entete"><h1 class="titre-ecran">À lire</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
+<div class="entete"><a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+</a> <h1 class="titre-ecran">À lire</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a></div>
 </div>
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px">
 <div class="liste-alire" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; display: flex; flex-direction: column">
@@ -964,9 +967,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<div class="entete"> <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">Voter sans obstacle</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">Voter sans obstacle</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 </div>
 
 <div class="defile" style="gap: 18px">
@@ -1030,12 +1033,12 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div style="{{ styleListe }}">
 <div class="entete" style="flex: none; display: flex; align-items: center; gap: 10px">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
 <button type="button" data-preparer-retour data-retour onClick="{{ retourProches }}" aria-label="Retour à la liste de mes proches" class="rond" style="{{ styleRetourPreparer }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button><h1 class="titre-ecran" style="{{ styleTitrePreparer }}">Préparer une conversation</h1><div style="{{ styleTitreProches }}">
 <h1 class="titre-ecran">Mes proches</h1>
-</div> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</div> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <button type="button" data-preparer-ouvrir aria-label="Préparer une conversation" onClick="{{ ouvrirPreparer }}" class="bouton seul" style="{{ styleOuvrirPreparer }}">Préparer une conversation →</button>
 <div data-zone-liste style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 32px; margin: 0 -20px -24px; padding: 8px 20px 24px">
 <div style="{{ stylePrenoms }}">
@@ -1203,10 +1206,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="fin-bande">
 <div class="entete">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<h1 class="titre-ecran">Arguments</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<h1 class="titre-ecran">Arguments</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div class="recherche" style="{{ styleChercher }}"><svg aria-hidden="true" class="recherche-loupe" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.500 16.500L21 21"></path></svg><input id="chercher-discuter" type="text" role="searchbox" enterkeyhint="search" aria-label="Chercher dans les arguments" value="{{ motsCherches }}" onChange="{{ ecrire }}" placeholder="Chercher dans les arguments" autocomplete="off" class="champ cherche"><button type="button" onClick="{{ effacer }}" aria-label="Effacer la recherche" class="recherche-effacer" style="{{ styleEffacer }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
 <div data-theme style="{{ styleTheme }}"><button type="button" class="lien-retour" onClick="{{ toutesThemes }}" style="align-self: flex-start; min-height: 44px; margin-left: -4px; padding: 0 4px; border: 0; background: transparent; color: #10312B; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px"><span aria-hidden="true">←</span><span>Toutes les thématiques</span></button><h2 class="titre-section" style="font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.01em">{{ themeChoisi }}</h2></div>
@@ -1238,10 +1241,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <template id="t-Programme"><div class="tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
+<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<h1 class="titre-ecran">Le programme</h1> <a href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<h1 class="titre-ecran">Le programme</h1> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div data-corps class="en-articles defile">
 <sc-for list="{{cartes}}" as="c" hint-placeholder-count="6">
@@ -1270,7 +1273,7 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 <template id="t-Reponses"><div class="tete-compacte filet-sombre" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; background: #CBBBF4; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 
 <div class="entete">
-<a hidden href="Arguments.dc.html" aria-label="Retour à Arguments" class="rond clair">
+<a href="Arguments.dc.html" aria-label="Retour à Arguments" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
 <a href="Main.dc.html" aria-label="Accueil" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
@@ -1316,9 +1319,9 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 </div></template>
 <template id="t-Agir"><div class="fin-affiche fin-clair tete-compacte" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFFFFF; color: #10312B; font-family: 'Instrument Sans', system-ui, sans-serif; overflow: hidden">
 <div class="fin-bande">
-<div class="entete"> <a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<div class="entete"> <a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
-</a> <h1 class="titre-ecran">Agir</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+</a> <h1 class="titre-ecran">Agir</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 <div role="tablist" class="onglets">
 <sc-for list="{{onglets}}" as="o" hint-placeholder-count="2"><button type="button" role="tab" onClick="{{ o.choisir }}" aria-selected="{{ o.actif }}" class="onglet">{{ o.nom }}</button></sc-for>
 </div>
@@ -1369,10 +1372,10 @@ button.carte{position:relative;width:100%;border:0;font-family:inherit;text-alig
 
 <div class="fin-bande">
 <div class="entete">
-<a hidden href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
+<a href="Main.dc.html" aria-label="Retour à l'accueil" class="rond clair">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </a>
-<h1 class="titre-ecran">Financer</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
+<h1 class="titre-ecran">Financer</h1> <a href="Proposer.dc.html" onClick="{{ proposer }}" aria-label="Proposer un contenu" class="rond clair rond-droite"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg> </a> <a hidden href="Main.dc.html" aria-label="Accueil" class="rond clair"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg> </a> </div>
 
 <div class="filtres-zone" data-fin="{{ themesFin }}">
 <div class="filtres sur-fonce" data-themes>
@@ -1455,13 +1458,14 @@ function joursAvantVote(){var a=new Date();return Math.max(0,Math.round((Date.UT
 function rendre(){
   var d=document.createElement('div'),inutiles=[];
   produire(document.getElementById('t-'+nom).content,Object.assign({joursAvantVote:joursAvantVote()},courant.renderVals?courant.renderVals():{}),d);
-  var dansVue=!!adresse&&adresse!==nom;
+  var dansVue=!!adresse&&adresse!==nom,maisons=Array.prototype.slice.call(d.querySelectorAll('a[aria-label="Accueil"]'));
+  maisons.forEach(function(a){a.removeAttribute('hidden');});
   Array.prototype.forEach.call(d.querySelectorAll('a[href],[data-retour]'),function(a){
     var m=a.hasAttribute('data-retour')?[0,nom]:a.getAttribute('href').match(/^(\w+)\.dc\.html$/);
     if(m&&/^Retour/.test(a.getAttribute('aria-label')||'')){
       if(dansVue&&!a.hasAttribute('data-retour')){inutiles.push(a);return;}
       var p=pas.de||m[1],parent=!pas.de;
-      if(p==='Main'&&d.querySelector('a[aria-label="Accueil"]')){inutiles.push(a);return;}
+      if(p==='Main')inutiles=inutiles.concat(maisons.splice(0)); // la flèche mène à l'accueil : pas de maison (16 décembre)
       a.removeAttribute('hidden');if(a.localName==='a')a.setAttribute('href','#'+p);a.setAttribute('aria-label',p==='Main'?"Retour à l'accueil":'Retour : '+TITRES[p.split('/')[0]]);
       if(parent)a.__h={click:function(e){e.preventDefault();remonte=true;try{sessionStorage.setItem('osm-remonte',p);}catch(x){}try{location.replace('#'+p);}catch(x){location.hash=p;}}};
       else if(pas.fil)a.__h={click:function(e){e.preventDefault();try{location.replace('#'+p);}catch(x){location.hash=p;}}};
